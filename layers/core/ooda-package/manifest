@@ -1,9 +1,9 @@
 name=ooda-package
-version=2.22.6
+version=2.22.7
 caps=FsRead,FsWrite,Net,Process,Env,Ffi,Time
 deps=ooda-standard
 payload=ooda-package.oo
 commit=
-sha256=c41ad415233ae13571a28a26b34bb1fe8de0c015d1631afe9a58c7b9bfddd93f
+sha256=5a95e876c7ca7e3edbcf8363fd2547b7b5e9cc80b7365be54b087c0a125b200c
 sig=
 description=Four-organization openOODA package manager, dependency solver, and verified source builder.
