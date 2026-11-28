@@ -199,11 +199,12 @@ pub fn cat_sums_scan(idx_src: String, sums_src: String) -> Int {
                     hit = true;
                 }
                 if !hit { v = v + 1; }
-                let first: Int = str_index_of(sums_src, "  " + asset);
+                let shay: String = sums_src + "\n";
+                let ndl: String = "  " + asset + "\n";
+                let first: Int = str_index_of(shay, ndl);
                 let mut second: Int = 0 - 1;
                 if first >= 0 {
-                    second = str_index_of(str_slice(sums_src, first + 1,
-                        chars_len(sums_src)), "  " + asset);
+                    second = str_index_of(str_slice(shay, first + 1, chars_len(shay)), ndl);
                 }
                 if second >= 0 { v = v + 1; }
             }
