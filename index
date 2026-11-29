@@ -57,7 +57,7 @@ ooda-standard|2.25.1|||3577b862727da4654b0624101c8cfe6f3591dc17dc9fb5f6d14028b7c
 ooda-start|0.11.1|Process,FsRead,FsWrite,Env,Time,Rand|ooda-standard|b0488746706da05db5d7c37461738f1f5d0428342e1005cae75e7c3c079c1243
 ooda-strike|0.2.2|FsRead,FsWrite,Env|ooda-standard|182ea14fe4ca7582d8ba99de0e250527016b765acb5e3f446692f5c0b213cae8
 ooda-studio|0.5.0|FsRead,FsWrite,Process,Env,Frame|ooda-standard|76234bd9be468c5cd03bfb0e49c56b751946e405483162d0af025c828672bc21
-ooda-terminal|1.1.0|FsRead,FsWrite,Fs,Process,Env,Ffi|ooda-standard|d0d7b6f2f134b35c2c03e91ec7e3399121476c2e187241cfc2ddd695df645545
+ooda-terminal|2.0.0|FsRead,FsWrite,Fs,Process,Env,Ffi|ooda-standard|74e6e22e40e1245b5d7465368c13926f5a0c22afebf2dd093f3e2e8043ba3a98
 ooda-theme|1.0.1|FsRead,FsWrite,Process,Env,Time,Ffi|ooda-standard|d1c30d103f7c2e4018746601fe12e52b4c4f70ef7e97160370b8020418fddb88
 ooda-vault|0.5.1|FsRead,FsWrite,Process,Env,Rand|ooda-standard|f4f5f3c4d050f61c5e0b681cc320b05e906cc664951707674e9362b50445c38c
 ooda-verify|1.1.0|FsRead,FsWrite,Env,Process|ooda-standard|764967b2a859eed983f44a8baea2cb6518324d4366da7f53b845876bab15c5e7

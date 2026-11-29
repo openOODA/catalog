@@ -1,9 +1,9 @@
 name=ooda-terminal
-version=1.1.0
+version=2.0.0
 caps=FsRead,FsWrite,Fs,Process,Env,Ffi
 deps=ooda-standard
 payload=ooda-terminal.oo
 commit=
-sha256=d0d7b6f2f134b35c2c03e91ec7e3399121476c2e187241cfc2ddd695df645545
+sha256=74e6e22e40e1245b5d7465368c13926f5a0c22afebf2dd093f3e2e8043ba3a98
 sig=
-description=apps-layer terminal that turns a program byte stream into a character grid, with a windowed front end, a headless replay verb, a live child verb, kitty and sixel graphics, OSC 133 shell integration, tabs and splits, and configuration
+description=zero-trust native Wayland apps-layer terminal on ooda-standard with live ooda-theme sync, Paste-Guard, VT/OSC firewall, Privacy Veil, secret clipboard burn, split panes/tabs, kitty/sixel graphics, OSC 133, and GNOME desktop integration
