@@ -18,7 +18,7 @@ ooda-compiler|0.31.0|FsRead,FsWrite,Process,Env,Arena,CompilerRead|ooda-standard
 ooda-compositor|0.14.0|Process,FsRead,FsWrite,Env|ooda-standard|3cf30d48d09a439a066f4732276f0cd0dd850f84a4697d66d43799d0c529048b
 ooda-connect|0.10.1|FsRead,FsWrite,Tcp,Bind,Process,Rand,Env|ooda-standard|60a3f5286c3a9af1010091607a46743dac8acd9dd4ca2ca8fe57a8c94707a414
 ooda-container|0.11.0|Process,FsRead,FsWrite,Env,Time|ooda-standard|e1f1373bf507dfbe7a833883cc3dc5b895c62b3dde3a180c83127dbaaf3044bb
-ooda-dashboard|0.1.0|Tcp,Bind,FsRead,FsWrite,Process,Time,Env|ooda-standard|58b6ab9ba777a48b9e9d464f854b662d583d90752fe86fb2e105a6e643f90d62
+ooda-dashboard|0.2.0|Tcp,Bind,FsRead,FsWrite,Process,Time,Env|ooda-standard|d6ce8a65340f46e5c3c1dcae48a7d7be14c116daeb3fbef66162745647430652
 ooda-data|0.5.1|FsRead,FsWrite,Process,Env,Time,Rand|ooda-standard|43656d8f2c2eded3fb8318ff76924cdbc980b4d85f9589ad17ed1062f6e811c1
 ooda-database|0.4.4|FsRead,FsWrite,Net,Process|ooda-standard|f43d16be56f8377d4ad000ab314568868c5470681509660d35ebf14383075922
 ooda-drivers|0.20.0|FsRead,FsWrite,Dma,Mmio,Pci,Irq,Usb,Frame,Rand|ooda-standard|9e8ea78618fe072c8625c2f62aab1e02ab56aae2a9bad37ee1cbbe48988b99f7
