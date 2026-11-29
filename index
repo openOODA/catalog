@@ -15,7 +15,7 @@ ooda-clock|0.1.0|FsRead,FsWrite,Fs,Process,Env,Time,Ffi|ooda-standard|ebc4bd8617
 ooda-code|0.3.1|FsRead,FsWrite,Process,Env,Net,Ffi,Time|ooda-standard|4ba7c47376abb674e7131c358487665a948170e9bf8e3d346536908b36128e83
 ooda-commander|0.6.2|FsRead,FsWrite,Process,Env|ooda-standard|cde905ee0ddf68af34120e32ad1651cdd338deb535d155ccc9d1ab6ec1e0d79c
 ooda-compiler|0.31.0|FsRead,FsWrite,Process,Env,Arena,CompilerRead|ooda-standard|3914f9dec48eae08d281262204c6129356896e0802415c1144d425d1480f4998
-ooda-compositor|0.14.0|Process,FsRead,FsWrite,Env|ooda-standard|3cf30d48d09a439a066f4732276f0cd0dd850f84a4697d66d43799d0c529048b
+ooda-compositor|0.14.1|Process,FsRead,FsWrite,Env|ooda-standard|aa3338a714dba006d6bd6793c1908ca80cc312bfb4db324288a7bc728dd03e52
 ooda-connect|0.10.1|FsRead,FsWrite,Tcp,Bind,Process,Rand,Env|ooda-standard|60a3f5286c3a9af1010091607a46743dac8acd9dd4ca2ca8fe57a8c94707a414
 ooda-container|0.11.0|Process,FsRead,FsWrite,Env,Time|ooda-standard|e1f1373bf507dfbe7a833883cc3dc5b895c62b3dde3a180c83127dbaaf3044bb
 ooda-dashboard|0.2.0|Tcp,Bind,FsRead,FsWrite,Process,Time,Env|ooda-standard|d6ce8a65340f46e5c3c1dcae48a7d7be14c116daeb3fbef66162745647430652
