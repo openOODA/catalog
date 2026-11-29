@@ -6,4 +6,4 @@ payload=ooda-settings.oo
 commit=
 sha256=9d44d3ceced2b7ff23c61e8d2a76659329ac174f14b0a2ca23b65e8471d06a43
 sig=
-description=Unified control center for display layout, themes, audio routing, network, and capability policies
+description=Unified control center for display layout, themes, screensaver, software, packages, audio, and network
