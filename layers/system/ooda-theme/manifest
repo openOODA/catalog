@@ -1,9 +1,9 @@
 name=ooda-theme
-version=0.5.0
-caps=FsRead,FsWrite,Process,Env,Hid,Usb
+version=1.0.0
+caps=FsRead,FsWrite,Process,Env,Time,Ffi
 deps=ooda-standard
 payload=ooda-theme.oo
 commit=
-sha256=18f91445d64eed389b40e71388a52ec567a70728fd0b2c68d45c61d71a92510c
+sha256=3c1777e9566649e03e9cd7f93ca6784f0c907fa08b542958fa6dde788469ad05
 sig=
-description=Unified theme engine, 25+ semantic presets, 48 tokens, and hardware RGB controller
+description=Verifiable OKLCH theme engine (41+ presets, 73 tokens), Studio TUI, 13-target fan-out, and RGB policy
