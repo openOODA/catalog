@@ -1,9 +1,9 @@
 name=ooda-portal
-version=0.8.0
-caps=Process,FsRead,FsWrite,Env
+version=1.0.0
+caps=FsRead,FsWrite,Fs,Env,Bind,Time,Ffi
 deps=ooda-standard
 payload=ooda-portal.oo
 commit=
-sha256=dd104987fd8afd5ef2be2a39834d5ee01576c48335b99343ae172588b4b8fd1a
+sha256=d6cfd78965fa08b78954967fef79f07c98f7e50333633bea78b68b8514a13578
 sig=
-description=Real-time Capability Portal and Privacy HUD for interactive mic, camera, screen, and FS grants
+description=Live Capability Portal, Privacy HUD, OodaTunnel IPC broker, and isolated XDG gateway for openOODA-system
