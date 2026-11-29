@@ -1,9 +1,9 @@
 name=ooda-photos
-version=0.7.0
+version=0.7.1
 caps=FsRead,FsWrite,Fs,Process,Env,Frame,Ffi
 deps=ooda-standard
 payload=ooda-photos.oo
 commit=
-sha256=d52d8cc289c01df7981f6be6aa763ddfcc97c2ab8886243a77665a18cd8824c8
+sha256=3e64af9d0af98dd2e788625cc776de1e9e774a1ffa7fb68a2da19e60c8b84437
 sig=
 description=Native Wayland Photos gallery and image viewer with personal-cloud sync for openOODA

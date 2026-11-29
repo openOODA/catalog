@@ -1,9 +1,9 @@
 name=ooda-clock
-version=0.1.0
+version=0.1.1
 caps=FsRead,FsWrite,Fs,Process,Env,Time,Ffi
 deps=ooda-standard
 payload=ooda-clock.oo
 commit=
-sha256=ebc4bd8617b3cd5003269e96a2e6a9df339207a9ee744a93e57f8ff20738b725
+sha256=5dc31274b01dbec36dc55782c4bd7591b3d48a7e34989d7b20b1d79219817a98
 sig=
 description=Native Wayland Clock, Alarms, Stopwatch, and Timer with personal-cloud sync for openOODA.

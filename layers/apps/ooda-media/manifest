@@ -1,9 +1,9 @@
 name=ooda-media
-version=0.7.0
+version=0.7.1
 caps=FsRead,FsWrite,Fs,Process,Env,Frame,Ffi
 deps=ooda-standard
 payload=ooda-media.oo
 commit=
-sha256=0ca41b9764a510d88c02848b63bc0533370bf954474de44a7a7a450c6d47a841
+sha256=a5f8273cf52b647b02025cc22d8df1b2ee60011e9e7c969445a396898d14dc62
 sig=
 description=Unified Music and Video COSMIC Wayland player with .oot library, codecs, personal-cloud sync, and Feedback

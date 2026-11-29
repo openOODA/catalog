@@ -1,9 +1,9 @@
 name=ooda-passwords
-version=0.5.0
+version=0.5.1
 caps=FsRead,FsWrite,Fs,Process,Env,Time,Frame,Ffi
 deps=ooda-standard
 payload=ooda-passwords.oo
 commit=
-sha256=d90e3e693fee16eda187d8151d257b7d4ccce7c699dbe85fb194693ccc9c5a6f
+sha256=17966aac565b87697939133c6d057620b976be1e7cd76a136975b8958b437739
 sig=
 description=Sealed password vault, TOTP generator, and personal-cloud sync for openOODA

@@ -1,9 +1,9 @@
 name=ooda-software
-version=0.15.0
+version=0.15.1
 caps=FsRead,FsWrite,Fs,Process,Env,Ffi
 deps=ooda-standard
 payload=ooda-software.oo
 commit=
-sha256=fbcb6d9fe94e8c642b75e5890d15bb540996f62f13bf5d773ac4b4bd09fd549f
+sha256=d7361cbe693ff2649333a7107b95b6b55d317c8b95635e5ac76acdabbc840dab
 sig=
 description=Desktop and CLI Software center with WebApp isolation, Bazaar/Flatpak blast-radius inspection, and sync
