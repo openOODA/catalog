@@ -1,9 +1,9 @@
 name=ooda-compositor
-version=0.18.0
+version=1.0.0
 caps=Process,FsRead,FsWrite,Env,Bind,Fs,Ffi,Gpu
 deps=ooda-standard
 payload=ooda-compositor.oo
 commit=
-sha256=55a234b5346f75f57f8e983a8ee6a833365636faf63bde4edd0fdc6f5de061de
+sha256=fbea31599078d5f7abcf3a1c3de9517fd28c207c086b0546d09f95bdfe2bf3ab
 sig=
 description=Pure native VMO tiling and floating compositor with 8-16ms input lane and isolated ooda-gateway-wayland
