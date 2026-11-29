@@ -1,9 +1,9 @@
 name=ooda-panel
-version=0.8.0
-caps=Process,FsRead,FsWrite,Env
+version=1.0.0
+caps=Process,FsRead,FsWrite,Fs,Env,Bind,Time,Ffi
 deps=ooda-standard
 payload=ooda-panel.oo
 commit=
-sha256=793aa52b202e4e75c4166c486792a7d91d3147508b5808e5897b659f47b5a245
+sha256=bdbfdbd49cc8ecc2d2c9f9a44c36915acaf1eb9030317f24c720df0fdb4ce071
 sig=
-description=Top status panel, workspace pill strip, system tray, clock, and active capability indicator bar
+description=Native Wayland status panel, configurable layout studio GUI, DEC 2026 TUI, control daemon, and launcher HUD
