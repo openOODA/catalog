@@ -1,9 +1,9 @@
 name=ooda-files
-version=0.6.1
-caps=Process,FsRead,FsWrite,Env,Rand
+version=0.7.0
+caps=Process,FsRead,FsWrite,Fs,Env,Rand,Ffi
 deps=ooda-standard
 payload=ooda-files.oo
 commit=
-sha256=356fb27e4054de1acc842baa96cdf99228f13e1795a8655a54fbc97d38404592
+sha256=7b3845a8f4fee412a2f4fd7b736e24a8d498eb72814be4cc9ec95a3b0b1d31ac
 sig=
 description=Dual-pane spatial and Miller-column file manager with visual per-directory capability badges
