@@ -1,9 +1,9 @@
 name=ooda-island
-version=0.2.2
+version=0.2.3
 caps=FsRead,FsWrite,Fs,Process,Env,Ffi,Time,Alloc
 deps=ooda-standard
 payload=ooda-island.oo
 commit=
-sha256=e87ce105bd6ae4d671a3fd2bab7663dcff80e59ad16fdc85ac8448acb99e633e
+sha256=7fa21718076e4c5e35f0f0eb8ab7c2905a8b4dd3c36f2a928860226ea58acc7c
 sig=
 description=Deterministic 2.5D Sprite-Stacking Pixel-Art Island Diorama Explorer & Sandbox

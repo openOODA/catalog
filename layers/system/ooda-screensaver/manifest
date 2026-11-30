@@ -1,9 +1,9 @@
 name=ooda-screensaver
-version=5.12.1
+version=5.14.0
 caps=FsRead,FsWrite,Fs,Process,Bind,Time,Ffi,Arena,Gpu
 deps=ooda-standard
 payload=ooda-screensaver.oo
 commit=
-sha256=9dfd9157281c654dcd66ac60895747b92d46a0d5139a5bfec9bf7c3e203b2b75
+sha256=14ee53034fef65236a522536fc4550532b3e9498aba4d83f84ed99dd8ccb8165
 sig=
 description=Capability-secured 51-scene 8-bit ASCII screensaver, display-matched Wayland daemon, and session-lock engine

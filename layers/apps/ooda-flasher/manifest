@@ -1,9 +1,9 @@
 name=ooda-flasher
-version=0.5.1
+version=0.5.2
 caps=FsRead,FsWrite,Fs,Tcp,Process,Env,Frame,Ffi
 deps=ooda-standard
 payload=ooda-flasher.oo
 commit=
-sha256=420570832724bb2b5e74c82e1e71ce1f413e4f6b870e6e5a7081467b4e35eb5c
+sha256=c4d25ac5f7cb2aba2727714c3865575f5e6dc0cd638bc6cd17692d22775689ea
 sig=
 description=bootable ISO/raw USB and SD image flasher (POSIX /dev/sdX and /dev/mmcblkX, host-native physical-drive paths) with SHA-256 + ML-DSA-65 verification, a dual-platform removable-device safety lock, O_DIRECT + fsync raw writes with SHA-256 read-back, managed-runtime raw writes on the non-POSIX host, and drive restore over TUI and Wayland modes

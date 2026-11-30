@@ -1,9 +1,9 @@
 name=ooda-capella
-version=0.1.1
+version=0.1.2
 caps=FsWrite,Fs,Process,Env,Ffi,Time,Thread
 deps=ooda-standard
 payload=ooda-capella.oo
 commit=
-sha256=10181faf9784093672473b281f6bd8bde1b3172bf66fbabbc4d49cf811a516fa
+sha256=7821b2807c42691a3517b4f2b54f98e87d580cde36b035e9f7bf97b674f3e50a
 sig=
 description=Capella Sortie - pixel-art FreeSpace 2 nebula dogfight flying toy, pure openOODA

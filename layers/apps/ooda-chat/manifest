@@ -1,9 +1,9 @@
 name=ooda-chat
-version=0.4.1
+version=0.4.2
 caps=FsRead,FsWrite,Process,Env,Frame
 deps=ooda-standard
 payload=ooda-chat.oo
 commit=
-sha256=9bf320b31e8a44bd924e73bd147c841c9fd5b05c3eb0f0d990e26d5d74354a13
+sha256=521793e5e805e906b0c1f024d0c409f9a393b14892f9610510d7b4873af46a6a
 sig=
 description=chat client with room ring and seals minting FrameCap for openOODA-apps apps layer

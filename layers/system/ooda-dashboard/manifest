@@ -1,9 +1,9 @@
 name=ooda-dashboard
-version=1.0.0
+version=1.0.1
 caps=Tcp,Bind,FsRead,FsWrite,Fs,Process,Env,Ffi,Rand
 deps=ooda-standard
 payload=ooda-dashboard.oo
 commit=
-sha256=a84cfe9b0d304e1083f91f6e292170de73ed3bd1cb8d438917467735165d0797
+sha256=ccf85d8e81710893ce4e9cacac88157c3d753edafad5a3f5d660760aa4794bfd
 sig=
 description=Capability-bounded CLI, DEC 2026 TUI, WebGPU WUI, and native Wayland GUI system dashboard under Tcp,Bind,FsRead,FsWrite,Fs,Process,Env,Ffi,Rand.

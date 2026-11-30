@@ -1,9 +1,9 @@
 name=ooda-bus
-version=0.16.0
+version=0.16.1
 caps=Process,Bind,Tcp,FsRead,FsWrite
 deps=ooda-standard
 payload=ooda-bus.oo
 commit=
-sha256=018a34d47da07ef5420f9dcc16beb03680a1aa076277abe918d275e30b2fbccb
+sha256=a71df821c8d72103e5de5a848fdeaad669c40d041152a3f0104d8be68b44e65d
 sig=
 description=System-wide IPC message broker connecting system daemons, devices, and agents

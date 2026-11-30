@@ -1,9 +1,9 @@
 name=ooda-bridge
-version=0.7.2
+version=0.7.3
 caps=FsRead,FsWrite,Process,Env,Tcp
 deps=ooda-standard
 payload=ooda-bridge.oo
 commit=
-sha256=12ab5e26661d2560b77e8260330866c363345552d69cc30cca9e8176a1d1d9e0
+sha256=ea1e67f16ad3e503f959d86b63e0fccd67f6f677e267df92638bc88bfa51c7d5
 sig=
 description=Capability-gated Model Context Protocol (MCP) broker and AI tool bridge.

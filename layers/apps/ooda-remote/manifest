@@ -1,9 +1,9 @@
 name=ooda-remote
-version=0.5.1
+version=0.5.2
 caps=FsRead,FsWrite,Process,Env,Frame
 deps=ooda-standard
 payload=ooda-remote.oo
 commit=
-sha256=d4905f0aa07bc01f74ac74cc8ebeaa11fa98914461753855088d6598962f0d69
+sha256=b8483c38ee5d3857c1d03980ccd7b0d876bc3246ee19546bd95db3cc1afa300a
 sig=
 description=virtual machine manager UI over compute cells minting FrameCap for openOODA-apps apps layer

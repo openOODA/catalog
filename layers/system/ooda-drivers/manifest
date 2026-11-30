@@ -1,9 +1,9 @@
 name=ooda-drivers
-version=0.20.0
+version=0.20.1
 caps=FsRead,FsWrite,Dma,Mmio,Pci,Irq,Usb,Frame,Rand
 deps=ooda-standard
 payload=ooda-drivers.oo
 commit=
-sha256=9e8ea78618fe072c8625c2f62aab1e02ab56aae2a9bad37ee1cbbe48988b99f7
+sha256=7e0167bbd0773edffa75ba7b3eeddc2018109610ca2dc31e9a724d52dd290d67
 sig=
 description=Unified openOODA hardware driver suite covering I/O, accelerators, networking, cellular baseband modem, storage, and VirtIO
