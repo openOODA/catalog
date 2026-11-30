@@ -49,7 +49,7 @@ ooda-runtime|5.20.0|FsRead,Env|ooda-standard|8a5447fe7ab57e0c97f7ebefc88f58651b7
 ooda-screensaver|5.14.0|FsRead,FsWrite,Fs,Process,Bind,Time,Ffi,Arena,Gpu|ooda-standard|14ee53034fef65236a522536fc4550532b3e9498aba4d83f84ed99dd8ccb8165
 ooda-screenshot|0.2.2|FsRead,FsWrite,Fs,Process,Env,Time,Ffi|ooda-standard|c61c9cdf0f2879907c1aff12718d2e0c54a1effccae2480b6115a46211b67cd5
 ooda-settings|1.1.0|FsRead,FsWrite,Fs,Process,Env,Ffi|ooda-standard|be6385a2df8816eaf030954ac8c4e173d21d5d00c75510d38007a8b98987cda1
-ooda-shell|2.4.0|Bind,FsRead,FsWrite,Process,Sys,Env,Time,Rand,Alloc,Thread,Ffi|ooda-standard|a43f1a596c96b003ad72c5a154928df5ed7024384438a6ac8dbde700a188bf10
+ooda-shell|3.0.0|Bind,FsRead,FsWrite,Process,Sys,Env,Time,Rand,Alloc,Thread,Ffi|ooda-standard|6f9cf7b081e42509bb64ae2febc8d416f3e957d23383b77623c56cd189381dbb
 ooda-sign|0.4.0|FsRead,FsWrite,Process,Env,Time|ooda-standard|7f854670ad98b80f7ed22cd8a61995e843d0c07ffb3b1131f44c511d4ca49b8b
 ooda-ski|0.1.2|FsRead,FsWrite,Fs,Process,Env,Ffi,Time,Thread|ooda-standard|71e38d4bf061233af95258f7ac148d319e640d0575fd1004a189698f65f795df
 ooda-software|0.15.1|FsRead,FsWrite,Fs,Process,Env,Ffi|ooda-standard|d7361cbe693ff2649333a7107b95b6b55d317c8b95635e5ac76acdabbc840dab

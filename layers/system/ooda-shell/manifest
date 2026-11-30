@@ -1,9 +1,9 @@
 name=ooda-shell
-version=2.4.0
+version=3.0.0
 caps=Bind,FsRead,FsWrite,Process,Sys,Env,Time,Rand,Alloc,Thread,Ffi
 deps=ooda-standard
 payload=ooda-shell.oo
 commit=
-sha256=a43f1a596c96b003ad72c5a154928df5ed7024384438a6ac8dbde700a188bf10
+sha256=6f9cf7b081e42509bb64ae2febc8d416f3e957d23383b77623c56cd189381dbb
 sig=
 description=Capability-bounded openOODA native ooda-shell utility with date and tty/clear tools (SH)
