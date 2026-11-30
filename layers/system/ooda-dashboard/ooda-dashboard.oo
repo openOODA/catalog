@@ -16,11 +16,11 @@ pub fn cat_layer() -> String {
 }
 
 pub fn cat_version() -> String {
-    return "0.2.0";
+    return "1.0.0";
 }
 
 pub fn cat_caps() -> String {
-    return "Tcp,Bind,FsRead,FsWrite,Process,Time,Env";
+    return "Tcp,Bind,FsRead,FsWrite,Fs,Process,Env,Ffi,Rand";
 }
 
 pub fn cat_deps() -> String {

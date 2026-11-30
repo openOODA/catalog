@@ -1,9 +1,9 @@
 name=ooda-dashboard
-version=0.2.0
-caps=Tcp,Bind,FsRead,FsWrite,Process,Time,Env
+version=1.0.0
+caps=Tcp,Bind,FsRead,FsWrite,Fs,Process,Env,Ffi,Rand
 deps=ooda-standard
 payload=ooda-dashboard.oo
 commit=
-sha256=d6ce8a65340f46e5c3c1dcae48a7d7be14c116daeb3fbef66162745647430652
+sha256=a84cfe9b0d304e1083f91f6e292170de73ed3bd1cb8d438917467735165d0797
 sig=
-description=Capability-bounded web, TCP port, and ooda-connect-facing system dashboard under explicit TcpCap, BindCap, FsReadCap, FsWriteCap, ProcessCap, TimeCap, and EnvCap.
+description=Capability-bounded CLI, DEC 2026 TUI, WebGPU WUI, and native Wayland GUI system dashboard under Tcp,Bind,FsRead,FsWrite,Fs,Process,Env,Ffi,Rand.
