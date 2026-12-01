@@ -1,4 +1,4 @@
-ooda|2.18.4|FsRead,FsWrite,Process,Env,Time,Alloc,Thread|ooda-standard|8f35d26c5e8f0f6ebf0ad6c1475a368f72d9c09c54652a1ca040927276ed4a12
+ooda|2.18.5|FsRead,FsWrite,Process,Env,Time,Alloc,Thread|ooda-standard|cb6b73ab26690cf3eb7437730cb1a088409fb5081cbca9ff6d555f8c6b68a852
 ooda-arcade|0.2.2|FsRead,FsWrite,Process,Env|ooda-standard|b2bea6fa18b61aff91d9fe69ee67293dddb8ae062ba6d7f5525df158b9090dea
 ooda-archive|0.3.3|FsRead,FsWrite,Process,Env|ooda-standard|79420d4ab5a3f2290260f5e73680899f33cd8703c6d6a0e41194671c8db65f4a
 ooda-authority|0.7.1|Process,FsRead,FsWrite,Env|ooda-standard|070f3d0eb7d721d6e85a0e420b808c27b1a6d1cebd29403439c40d8db51053b9
