@@ -1,9 +1,9 @@
 name=ooda-start
-version=0.12.0
+version=0.13.0
 caps=Process,FsRead,FsWrite,Env,Time,Rand
 deps=ooda-standard
 payload=ooda-start.oo
 commit=
-sha256=ec9b17606979c14c0d8ae1701df68dca9b1c2cfcc17ab25d612ab654f7b67548
+sha256=0e8ab48b50b3ce18a8f368a0d48bf8244adb0b319e87d4ab7c95969f9129c1b4
 sig=
 description=PID 1 system supervisor, capability service manager, logs, power, cron, clock, and watch

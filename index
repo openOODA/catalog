@@ -1,4 +1,4 @@
-ooda|2.18.5|FsRead,FsWrite,Process,Env,Time,Alloc,Thread|ooda-standard|cb6b73ab26690cf3eb7437730cb1a088409fb5081cbca9ff6d555f8c6b68a852
+ooda|2.19.0|FsRead,FsWrite,Process,Env,Time,Alloc,Thread|ooda-standard|391f5bfd62c5678ef219ef85f2fd1888c13e5942dda0cda064a094b4c86a8359
 ooda-arcade|0.2.2|FsRead,FsWrite,Process,Env|ooda-standard|b2bea6fa18b61aff91d9fe69ee67293dddb8ae062ba6d7f5525df158b9090dea
 ooda-archive|0.3.3|FsRead,FsWrite,Process,Env|ooda-standard|79420d4ab5a3f2290260f5e73680899f33cd8703c6d6a0e41194671c8db65f4a
 ooda-authority|0.7.1|Process,FsRead,FsWrite,Env|ooda-standard|070f3d0eb7d721d6e85a0e420b808c27b1a6d1cebd29403439c40d8db51053b9
@@ -14,7 +14,7 @@ ooda-chat|0.4.2|FsRead,FsWrite,Process,Env,Frame|ooda-standard|521793e5e805e906b
 ooda-clock|0.1.2|FsRead,FsWrite,Fs,Process,Env,Time,Ffi|ooda-standard|9a340a25c96088f1f9072c0226cb3b16446ff6607f1204dcbac38bd9e09026c6
 ooda-code|0.3.1|FsRead,FsWrite,Process,Env,Net,Ffi,Time|ooda-standard|4ba7c47376abb674e7131c358487665a948170e9bf8e3d346536908b36128e83
 ooda-commander|0.6.2|FsRead,FsWrite,Process,Env|ooda-standard|cde905ee0ddf68af34120e32ad1651cdd338deb535d155ccc9d1ab6ec1e0d79c
-ooda-compiler|0.36.0|FsRead,FsWrite,Process,Env,Arena,CompilerRead|ooda-standard|24d8d5627caea613faa211a6edb0c0f5b4bedb1b085dd1e12ec4c99556956792
+ooda-compiler|0.38.0|FsRead,FsWrite,Process,Env,Arena,CompilerRead|ooda-standard|e3880385f15a4f65bb0a899188806893db453538b2c5a9fd88390ee4665abedd
 ooda-compositor|1.0.1|Process,FsRead,FsWrite,Env,Bind,Fs,Ffi,Gpu|ooda-standard|1a19addf8b6fa2ee343e817c9f4f8914664a657bf355318d69527faa21c271c7
 ooda-connect|0.10.1|FsRead,FsWrite,Tcp,Bind,Process,Rand,Env|ooda-standard|60a3f5286c3a9af1010091607a46743dac8acd9dd4ca2ca8fe57a8c94707a414
 ooda-container|0.11.1|Process,FsRead,FsWrite,Env,Time|ooda-standard|a7dccdb75a86cbe3e8fab877ae179921bd5130741bed7f32e5700ff36bf7d71e
@@ -45,7 +45,7 @@ ooda-photos|0.7.2|FsRead,FsWrite,Fs,Process,Env,Frame,Ffi|ooda-standard|e6754208
 ooda-portal|1.0.1|FsRead,FsWrite,Fs,Env,Bind,Time,Ffi|ooda-standard|86eba383ba9d75072108de9d48fa5554214a6c1e0eef07da9d634343393e649f
 ooda-remote|0.5.2|FsRead,FsWrite,Process,Env,Frame|ooda-standard|b8483c38ee5d3857c1d03980ccd7b0d876bc3246ee19546bd95db3cc1afa300a
 ooda-retro|0.2.2|FsRead,FsWrite,Process,Env|ooda-standard|9a223e6defc87100c2060be186d4144707c46c377f93ce7fa741435a86903bcd
-ooda-runtime|6.1.0|FsRead,Env|ooda-standard|938cac3f27e6915b59bc04397e19fc6650cf1b4fb974d1a2c2a3891ffd5b6b98
+ooda-runtime|6.2.0|FsRead,Env|ooda-standard|ba9221de6ea401225d2b554199028b7c82a250cbd641a9908641ba862ebbd0df
 ooda-screensaver|5.14.0|FsRead,FsWrite,Fs,Process,Bind,Time,Ffi,Arena,Gpu|ooda-standard|14ee53034fef65236a522536fc4550532b3e9498aba4d83f84ed99dd8ccb8165
 ooda-screenshot|0.2.2|FsRead,FsWrite,Fs,Process,Env,Time,Ffi|ooda-standard|c61c9cdf0f2879907c1aff12718d2e0c54a1effccae2480b6115a46211b67cd5
 ooda-settings|1.1.0|FsRead,FsWrite,Fs,Process,Env,Ffi|ooda-standard|be6385a2df8816eaf030954ac8c4e173d21d5d00c75510d38007a8b98987cda1
@@ -54,7 +54,7 @@ ooda-sign|0.4.0|FsRead,FsWrite,Process,Env,Time|ooda-standard|7f854670ad98b80f7e
 ooda-ski|0.1.2|FsRead,FsWrite,Fs,Process,Env,Ffi,Time,Thread|ooda-standard|71e38d4bf061233af95258f7ac148d319e640d0575fd1004a189698f65f795df
 ooda-software|0.15.1|FsRead,FsWrite,Fs,Process,Env,Ffi|ooda-standard|d7361cbe693ff2649333a7107b95b6b55d317c8b95635e5ac76acdabbc840dab
 ooda-standard|2.28.0|||ed1b7b76fb2c762eb8cccf47762bec9dd5ac179ca45cbc4f050b3f8333a9450e
-ooda-start|0.12.0|Process,FsRead,FsWrite,Env,Time,Rand|ooda-standard|ec9b17606979c14c0d8ae1701df68dca9b1c2cfcc17ab25d612ab654f7b67548
+ooda-start|0.13.0|Process,FsRead,FsWrite,Env,Time,Rand|ooda-standard|0e8ab48b50b3ce18a8f368a0d48bf8244adb0b319e87d4ab7c95969f9129c1b4
 ooda-strike|0.2.2|FsRead,FsWrite,Env|ooda-standard|182ea14fe4ca7582d8ba99de0e250527016b765acb5e3f446692f5c0b213cae8
 ooda-studio|0.5.1|FsRead,FsWrite,Process,Env,Frame|ooda-standard|822c30ceac40a406c37386129d2e4bf06ed8ac777336f3bf7550264948538dd6
 ooda-terminal|2.0.0|FsRead,FsWrite,Fs,Process,Env,Ffi|ooda-standard|74e6e22e40e1245b5d7465368c13926f5a0c22afebf2dd093f3e2e8043ba3a98
