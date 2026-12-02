@@ -1,9 +1,9 @@
 name=ooda-boot
-version=0.12.0
+version=0.13.0
 caps=FsReadCap,FsWriteCap,EnvCap,FrameCap,DmaCap,TpmCap,BlockCap,SignCap
 deps=ooda-standard
 payload=ooda-boot.oo
 commit=
-sha256=c1c6ce25f010c7033c03cede28c06b6696fdb83c2d45bbe8e1d93cfb976a3f19
+sha256=b7eff2342f4f8e31ec119bf2902acc133dfe36c453bdfc2a2feb904892d12bb0
 sig=
 description=UEFI PE32+ bootloader (BOOTX64.EFI), GOP/ACPI/DTB loader, and ELF64 physical segment stager (consolidating ooda-kernel-boot)
