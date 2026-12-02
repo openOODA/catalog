@@ -1,0 +1,8 @@
+name=ooda-firmware
+version=0.1.0
+caps=FsRead,FsWrite,Process,Env,Time
+deps=ooda-standard
+payload=ooda-firmware.oo
+commit=
+sha256=d4a18da40b0df8dc61a0994ab7caf0a116f5140e4b340b1f3add6ce08731c05d
+sig=
