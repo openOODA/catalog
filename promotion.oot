@@ -7,3 +7,18 @@
 # `stable` resolves only promoted rows (soak satisfied, zero rollbacks);
 # `pinned` resolves the user-selected version. Promotion metadata is
 # written by the catalog verifier after the soak window checks.
+#
+# Row format (tab-separated):
+#   name<TAB>version<TAB>epoch<TAB>publish_day<TAB>rollbacks<TAB>promoted
+#
+# Soak windows:
+#   boot-critical (ooda-boot, ooda-kernel, ooda-start): 14 days
+#   everything else: 7 days
+#   security epoch expedited: 24 hours with an explicit promote record
+#
+# Rules:
+#   any recorded auto-rollback makes the version never promote
+#   epoch floor only moves forward on installed systems
+#   promotion is automatic once time and zero-rollback both hold
+#   `pinned` ignores soak entirely; the fleet owner decides
+#   `current` ignores soak; it is the newest published row
