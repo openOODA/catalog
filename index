@@ -39,7 +39,7 @@ ooda-media|0.7.2|FsRead,FsWrite,Fs,Process,Env,Frame,Ffi|ooda-standard|7e07cc03a
 ooda-network|0.12.0|Process,Bind,Tcp,Udp,FsRead,FsWrite,Env|ooda-standard|87d4705cb5c79aaf6047b5bfc07505f117f315895de7ba3e699462a16c9b7f38
 ooda-notepad|0.6.6|Process,FsRead,FsWrite,Fs,Env,Time,Ffi|ooda-standard|dd408375956a6c10b2e164d756916df5c18a692e4d1112e587ebb218f6e47ade
 ooda-office|0.4.1|FsRead,FsWrite,Process,Env,Frame|ooda-standard|f06c13732d0f22cb19543c48443014c34d5a49c9f74bd2d7867a328b298e75e9
-ooda-os|0.3.0|FsRead,FsWrite,Process,Env,Time|ooda-standard|72c87b6de0d59966ad2260f261bf1a6b31efe11b7df337aab648d41a732ec0dc
+ooda-os|0.3.0|FsRead,FsWrite,Process,Env,Time|ooda-standard|774001387d18e209c311e539c6f2103e27822766695aae1c6329c14ceb00a30f
 ooda-package|2.28.1|FsRead,FsWrite,Net,Process,Env,Ffi,Time|ooda-standard|1812a941af7e4902124010b0d1eeef05f0bc377f46dad9d481e64780d8411aa4
 ooda-panel|1.0.1|Process,FsRead,FsWrite,Fs,Env,Bind,Time,Ffi|ooda-standard|87835fa847c980361eb5ca4f0ab1e8a1821fe7ba82dec65a70dac6bf5146d0a4
 ooda-passwords|0.5.2|FsRead,FsWrite,Fs,Process,Env,Time,Frame,Ffi|ooda-standard|77cd23c3f4b0034baa5e7419a374f69aef673c0232fdaf2da9bc76ed613bbdce

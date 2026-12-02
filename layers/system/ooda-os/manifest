@@ -1,8 +1,8 @@
 name=ooda-os
-version=0.2.1
+version=0.3.0
 caps=FsRead,FsWrite,Process,Env,Time
 deps=ooda-standard
 payload=ooda-os.oo
 commit=
-sha256=72c87b6de0d59966ad2260f261bf1a6b31efe11b7df337aab648d41a732ec0dc
+sha256=774001387d18e209c311e539c6f2103e27822766695aae1c6329c14ceb00a30f
 sig=
