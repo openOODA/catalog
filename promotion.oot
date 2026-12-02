@@ -1,0 +1,9 @@
+# promotion.oot — stable channel promotion ledger for the openOODA hub.
+#
+# File: catalog/promotion.oot
+#
+# One row per shipped version: name, version, epoch, publish day,
+# rollback count, promoted flag. `current` resolves the newest row;
+# `stable` resolves only promoted rows (soak satisfied, zero rollbacks);
+# `pinned` resolves the user-selected version. Promotion metadata is
+# written by the catalog verifier after the soak window checks.
