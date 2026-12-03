@@ -68,3 +68,10 @@ ooda-package install @games
 ooda-package install @workstation
 ooda-package install @all
 ```
+
+## About & Links
+
+- **Website**: [openooda.org](https://openooda.org) · **Specs & Governance**: [`openOODA/openOODA`](https://github.com/openOODA/openOODA) · **Release Hub**: [`openOODA/install@hub`](https://github.com/openOODA/install/releases/tag/hub)
+- **Security Challenge**: [`openOODA/challenge`](https://github.com/openOODA/challenge) · **License**: [`LICENSE`](LICENSE)
+- **Organizations**: [`@openOODA`](https://github.com/openOODA) · [`@openOODA-core`](https://github.com/openOODA-core) · [`@openOODA-system`](https://github.com/openOODA-system) · [`@openOODA-apps`](https://github.com/openOODA-apps) · [`@openOODA-games`](https://github.com/openOODA-games)
+- **Issues, Discussions & Advisories**: [Issues](https://github.com/openOODA/openOODA/issues) · [Discussions](https://github.com/openOODA/openOODA/discussions) · [Security Advisories](https://github.com/openOODA/openOODA/security/advisories/new)
