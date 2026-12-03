@@ -1,7 +1,7 @@
 # catalog (openOODA) — Signed Package Index & Group Profiles
 
-Canonical signed registry of the openOODA 5-organization, 66-package set
-(`openOODA-core` 11, `openOODA-system` 26, `openOODA-apps` 19, `openOODA-games` 9), queried by
+Canonical signed registry of the openOODA 5-organization, 68-package set
+(`openOODA-core` 11, `openOODA-system` 29, `openOODA-apps` 19, `openOODA-games` 9), queried by
 [`ooda-package`](https://github.com/openOODA-core/ooda-package) resolve/install
 and mirrored onto the `openOODA/install@hub` release. `catalog` is an
 index/profile/manifest repository — it signs *package descriptors*, never
@@ -11,15 +11,16 @@ surface that binds them.
 
 ## Exact Boundary
 
-`catalog` owns exactly these 15 root entries, and nothing else:
+`catalog` owns exactly these 17 root entries, and nothing else:
 
-- `AGENTS.md`, `README.md`, `Makefile`, `ooda.pkg`, `anchor.oo` — repo surface.
-- `COMMIT_LEDGER` — canonical commit SHA map across all 66 product repos.
-- `index` — one `name|version|caps|deps|sha256` row per active package (66 rows).
+- `AGENTS.md`, `README.md`, `LICENSE`, `Makefile`, `ooda.pkg`, `anchor.oo` — repo surface.
+- `COMMIT_LEDGER` — canonical commit SHA map across all 68 product repos.
+- `index` — one `name|version|caps|deps|sha256` row per active package (68 rows).
 - `index.sig` — HMAC-SHA256 (`ooda-local-pm`) over the `index` body bytes.
 - `registry.pub` — registry verification public key (minisign).
 - `groups.oot` — `@group` selection profiles (`@core @system @apps @games @desktop @workstation @all`).
 - `SHA256SUMS` — master checksums mirrored from the published `install@hub` release assets.
+- `promotion.oot` — stable channel promotion ledger for hub releases.
 - `layers/` — exactly 4 layer dirs (`core/`, `system/`, `apps/`, `games/`), `<pkg>/{manifest,<pkg>.oo}` per package.
 - `cli/main.oo` — the `catalog` binary (`verify`, `sync`, `theme`, `about`).
 - `core/cat_manifest.oo`, `core/cat_index.oo`, `core/sums_sib.oo` — manifest + index conformance checkers.
@@ -70,6 +71,6 @@ files/dir + fns/file + params/fn, `16` min lines/file (import shims exempt),
 make build && make test            # bin/catalog + functional/refusal suites + verify
 make verify                        # full page/file/academy/shape/link/ooda-compiler + catalog gates
 make sync                          # regenerate descriptors/manifests/index/index.sig
-./bin/catalog verify .             # PASS: catalog verify (66 packages)
+./bin/catalog verify .             # PASS: catalog verify (68 packages)
 ~/.openooda/bin/ooda-verify cycle . --json   # quorum_mask=255 required
 ```

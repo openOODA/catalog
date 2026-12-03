@@ -1,6 +1,6 @@
 # `@openOODA/catalog`
 
-Signed package registry and layer manifest index (`66` packages across `openOODA-core`, `openOODA-system`, `openOODA-apps`, and `openOODA-games`) queried by [`ooda-package`](https://github.com/openOODA-core/ooda-package) for [openOODA](https://openooda.org).
+Signed package registry and layer manifest index (`68` packages across `openOODA-core`, `openOODA-system`, `openOODA-apps`, and `openOODA-games`) queried by [`ooda-package`](https://github.com/openOODA-core/ooda-package) for [openOODA](https://openooda.org).
 
 ## Structure
 
@@ -8,10 +8,11 @@ Signed package registry and layer manifest index (`66` packages across `openOODA
 catalog/
 ├── AGENTS.md
 ├── README.md
+├── LICENSE         # Project license
 ├── Makefile        # build / verify / test / sync / sums gates
 ├── ooda.pkg        # catalog package manifest (name=catalog, version=2.10.0)
 ├── anchor.oo       # root anchor re-exporting core/ conformance pages
-├── COMMIT_LEDGER   # canonical commit SHA ledger across all 66 product repos
+├── COMMIT_LEDGER   # canonical commit SHA ledger across all 68 product repos
 ├── cli/
 │   └── main.oo     # catalog binary: verify, sync, theme, about
 ├── core/
@@ -26,9 +27,10 @@ catalog/
 ├── index.sig       # HMAC-SHA256 signature over index
 ├── registry.pub    # Registry verification public key
 ├── SHA256SUMS      # Master checksums mirrored from the install@hub release
+├── promotion.oot   # Stable channel promotion ledger
 └── layers/
     ├── core/       # 11 @openOODA-core packages (incl. ooda, ooda-compiler, ooda-runtime, ooda-standard, ooda-package, ooda-language, ooda-bridge, ooda-verify, ooda-version)
-    ├── system/     # 27 @openOODA-system OS, kernel, driver, desktop, cloud & AI inference packages
+    ├── system/     # 29 @openOODA-system OS, kernel, driver, desktop, cloud & AI inference packages
     ├── apps/       # 19 @openOODA-apps native desktop & terminal applications
     └── games/      # 9 @openOODA-games engine & native games titles
 ```
