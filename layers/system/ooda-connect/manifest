@@ -1,9 +1,14 @@
 name=ooda-connect
-version=0.10.3
+version=0.10.4
 caps=FsRead,FsWrite,Tcp,Bind,Process,Rand,Env
 deps=ooda-standard
 payload=ooda-connect.oo
 commit=
-sha256=e7f5db39aee2c232fecb370b5dd976b8f5f242b4c2581b2a805b469cc7eb6273
+sha256=98052b278337cdade6869469cd17ed2061ea81ac21e99d6124140d7677440f11
 sig=
+targets=linux,openooda
+sha256.linux=47d193e70d8f994c53a02cd4f10ae25e8578ce08a2f127141ee557f4d330b760
+sig.linux=3e80afb558acc7fa617ea08e6c035bce627b64ea48ca0f0ba043dc6f040fa79a
+sha256.openooda=818e00d1ea1dc0f866c962bd10f8f3c4e81aa7b8346a26cd827498fdcd7241f0
+sig.openooda=7b137e28ade5e5dbc24297185cd3ba04b1643f75490fd484fc8e38a0aa6630ce
 description=Unified forward-secret OOH2 ssh/scp/sftp, OOM2 mesh/relay/dns/quorum, service connector, and OOCAP1 ownership tool
