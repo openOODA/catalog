@@ -13,6 +13,7 @@
 
 import "core/cat_manifest.oo";
 import "core/cat_index.oo";
+import "core/cat_targets.oo";
 
 fn t_expect(cond: Bool, label: String, p: Int) -> Int {
     if cond {
@@ -51,12 +52,45 @@ fn t_manifest(fs: &FsReadCap) -> Int {
     return p;
 }
 
+fn t_multi_man() -> String {
+    let z: String = "0000000000000000000000000000000000000000000000000000000000000000";
+    let ao: String = cat_target_asset("ooda", "openooda");
+    let al: String = cat_target_asset("ooda", "linux");
+    let aw: String = cat_target_asset("ooda", "windows");
+    return "name=ooda\nversion=1.0.0\ntargets=openooda,linux,windows\n" +
+        "sha256.openooda=" + z + "\n" +
+        "sig.openooda=" + cat_target_sig("ooda", "1.0.0", ao, z) + "\n" +
+        "sha256.linux=" + z + "\n" +
+        "sig.linux=" + cat_target_sig("ooda", "1.0.0", al, z) + "\n" +
+        "sha256.windows=" + z + "\n" +
+        "sig.windows=" + cat_target_sig("ooda", "1.0.0", aw, z) + "\n";
+}
+
+fn t_targets(idx: String) -> Int {
+    let mut p: Int = 0;
+    let a_ok: Bool = cat_target_asset("ooda", "openooda") == "ooda-openooda-x86_64" &&
+        cat_target_asset("ooda", "linux") == "ooda-linux-x86_64" &&
+        cat_target_asset("ooda", "windows") == "ooda-windows-x86_64.exe";
+    p = t_expect(a_ok, "openooda linux windows target assets", p);
+    let man: String = t_multi_man();
+    p = t_expect(cat_targets_manifest_ok(man), "multi-target manifest accepted", p);
+    let z: String = "0000000000000000000000000000000000000000000000000000000000000000";
+    let sums: String = z + "  ooda-openooda-x86_64\n" +
+        z + "  ooda-linux-x86_64\n" +
+        z + "  ooda-windows-x86_64.exe\n";
+    p = t_expect(cat_target_verify_sums(man, sums), "multi-target sums accepted", p);
+    p = t_expect(cat_sums_scan(idx, sums) == 0, "multi-target sums assets indexed", p);
+    return p;
+}
+
 pub fn main(fs: &FsReadCap, _args: List[String]) -> Result[Int, String] {
-    let p: Int = t_manifest(fs);
-    if p == 11 {
-        println("PASS: functional suite (11/11 assertions)");
+    let ix: Result[String, String] = oo_read_file(fs, "index");
+    let idx: String = match ix { Ok(s) => s, Err(_) => "" };
+    let p: Int = t_manifest(fs) + t_targets(idx);
+    if p == 15 {
+        println("PASS: functional suite (15/15 assertions)");
         return Ok(0);
     }
-    println("FAIL: functional suite (" + p.to_string() + "/11 assertions)");
+    println("FAIL: functional suite (" + p.to_string() + "/15 assertions)");
     return Ok(2);
 }

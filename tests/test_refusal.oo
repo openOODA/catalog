@@ -12,6 +12,7 @@
 
 import "core/cat_manifest.oo";
 import "core/cat_index.oo";
+import "core/cat_targets.oo";
 
 fn t_expect(cond: Bool, label: String, p: Int) -> Int {
     if cond {
@@ -63,12 +64,39 @@ fn t_refuse(fs: &FsReadCap) -> Int {
     return p;
 }
 
+fn t_valid_target_man() -> String {
+    let z: String = "0000000000000000000000000000000000000000000000000000000000000000";
+    let asset: String = cat_target_asset("ooda", "linux");
+    return "name=ooda\nversion=1.0.0\ntargets=linux\nsha256.linux=" + z + "\n" +
+        "sig.linux=" + cat_target_sig("ooda", "1.0.0", asset, z) + "\n";
+}
+
+fn t_target_refusals(idx: String) -> Int {
+    let mut p: Int = 0;
+    let z: String = "0000000000000000000000000000000000000000000000000000000000000000";
+    let base: String = "name=ooda\nversion=1.0.0\n";
+    p = t_expect(!cat_targets_manifest_ok(base + "targets=darwin\n"), "unknown target refused", p);
+    p = t_expect(!cat_targets_manifest_ok(base + "targets=linux,linux\n"), "duplicate target refused", p);
+    let missing: String = base + "targets=linux\nsig.linux=" + z + "\n";
+    p = t_expect(!cat_targets_manifest_ok(missing), "missing target sha256 refused", p);
+    let forged: String = base + "targets=linux\nsha256.linux=" + z + "\nsig.linux=" + z + "\n";
+    p = t_expect(!cat_targets_manifest_ok(forged), "forged target sig refused", p);
+    let man: String = t_valid_target_man();
+    let badsums: String = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff  ooda-linux-x86_64\n";
+    p = t_expect(!cat_target_verify_sums(man, badsums), "mismatched target sums refused", p);
+    let bsd: String = z + "  ooda-bsd-x86_64\n";
+    p = t_expect(cat_sums_scan(idx, bsd) > 0, "unauthorized target suffix refused", p);
+    return p;
+}
+
 pub fn main(fs: &FsReadCap, _args: List[String]) -> Result[Int, String] {
-    let p: Int = t_refuse(fs);
-    if p == 11 {
-        println("PASS: refusal suite (11/11 assertions)");
+    let ix: Result[String, String] = oo_read_file(fs, "index");
+    let idx: String = match ix { Ok(s) => s, Err(_) => "" };
+    let p: Int = t_refuse(fs) + t_target_refusals(idx);
+    if p == 17 {
+        println("PASS: refusal suite (17/17 assertions)");
         return Ok(0);
     }
-    println("FAIL: refusal suite (" + p.to_string() + "/11 assertions)");
+    println("FAIL: refusal suite (" + p.to_string() + "/17 assertions)");
     return Ok(2);
 }

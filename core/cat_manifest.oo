@@ -9,6 +9,7 @@
 //   3. cat_pkgs + cat_scan walk layers/<layer>/<pkg> and count conforming manifests.
 
 import "ooda-standard/sec/hash/sha256.oo";
+import "core/cat_targets.oo";
 
 pub fn cat_field(src: String, key: String) -> String {
     let ls: List[String] = str_split(src, "\n");
@@ -42,7 +43,7 @@ pub fn cat_manifest_ok(fs: &FsReadCap, dir: String, man: String) -> Bool {
     let sha: String = cat_field(man, "sha256");
     if name == "" || pay == "" || sha == "" { return false; }
     if cat_tail(dir) != name { return false; }
-    return cat_body_sha(fs, dir, pay, sha);
+    return cat_body_sha(fs, dir, pay, sha) && cat_targets_manifest_ok(man);
 }
 
 fn cat_layer_pkgs(fs: &FsReadCap, ldir: String, acc: List[String]) -> List[String] {

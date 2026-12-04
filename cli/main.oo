@@ -15,6 +15,7 @@ import "ooda-standard/sec/mac/hmac.oo";
 import "ooda-standard/core/app/ui/ootheme.oo";
 import "core/cat_manifest.oo";
 import "core/cat_index.oo";
+import "core/cat_targets.oo";
 import "ooda-standard/core/app/feedback_grp/fb_schema.oo";
 import "ooda-standard/core/app/feedback_grp/fb_cli.oo";
 
@@ -56,9 +57,20 @@ fn cat_theme(args: List[String]) -> Int {
     return 0;
 }
 
-fn cat_manifest_text(name: String, ver: String, caps: String, deps: String, sha: String, desc: String) -> String {
+fn cat_manifest_text(name: String, ver: String, caps: String, deps: String, sha: String, oldman: String) -> String {
     let mut out: String = "name=" + name + "\nversion=" + ver + "\ncaps=" + caps + "\ndeps=" + deps +
         "\npayload=" + name + ".oo\ncommit=\nsha256=" + sha + "\nsig=\n";
+    let ls: List[String] = str_split(oldman, "\n");
+    let mut i: Int = 0;
+    while i < list_len(ls) {
+        let ln: String = list_get(ls, i);
+        let keep_t: Bool = str_starts_with(ln, "targets=");
+        let keep_sha: Bool = str_starts_with(ln, "sha256.") && chars_len(ln) > 7;
+        let keep_sig: Bool = str_starts_with(ln, "sig.") && chars_len(ln) > 4;
+        if keep_t || keep_sha || keep_sig { out = out + ln + "\n"; }
+        i = i + 1;
+    }
+    let desc: String = cat_field(oldman, "description");
     if chars_len(desc) > 0 { out = out + "description=" + desc + "\n"; }
     return out;
 }
@@ -84,6 +96,20 @@ fn cat_verify(fs: &FsReadCap, root: String) -> Int {
     let ss: String = match sr { Ok(s) => s, Err(_) => "" };
     let sv: Int = cat_sums_scan(idx, ss);
     println("sums violations=" + sv.to_string());
+    let mut tv: Int = 0;
+    let tpkgs: List[String] = cat_pkgs(fs, root + "/layers");
+    let mut ti: Int = 0;
+    while ti < list_len(tpkgs) {
+        let td: String = list_get(tpkgs, ti);
+        let tr: Result[String, String] = oo_read_file(fs, td + "/manifest");
+        if tr.is_err() { tv = tv + 1; }
+        if tr.is_ok() {
+            let tm: String = match tr { Ok(s) => s, Err(_) => "" };
+            if !cat_target_verify_sums(tm, ss) { tv = tv + 1; }
+        }
+        ti = ti + 1;
+    }
+    println("target sums violations=" + tv.to_string());
     let sigr: Result[String, String] = oo_read_file(fs, root + "/index.sig");
     let sigs: String = match sigr { Ok(s) => s, Err(_) => "" };
     let sig_ok: Bool = cat_sig_ok(idx, sigs);
@@ -92,7 +118,7 @@ fn cat_verify(fs: &FsReadCap, root: String) -> Int {
     } else {
         println("index.sig ok=0");
     }
-    if n_ok == n && miss == 0 && gok == n && sv == 0 && sig_ok {
+    if n_ok == n && miss == 0 && gok == n && sv == 0 && tv == 0 && sig_ok {
         println("PASS: catalog verify (" + n.to_string() + " packages)");
         return 0;
     }
@@ -119,13 +145,15 @@ fn cat_sync_pkg(fs: &FsReadCap, fw: &FsWriteCap, lroot: String, f: List[String])
     let pay: String = cat_descriptor(name, layer, ver, caps, deps);
     let sha: String = sha256_hex(pay);
     let omr: Result[String, String] = oo_read_file(fs, dir + "/manifest");
-    let desc: String = cat_field(match omr { Ok(s) => s, Err(_) => "" }, "description");
+    let oldman: String = match omr { Ok(s) => s, Err(_) => "" };
     let w1: Result[Void, String] = oo_write_file(fw, dir + "/" + name + ".oo", pay);
     if w1.is_err() { return ""; }
     let w2: Result[Void, String] = oo_write_file(fw, dir + "/manifest",
-        cat_manifest_text(name, ver, caps, deps, sha, desc));
+        cat_manifest_text(name, ver, caps, deps, sha, oldman));
     if w2.is_err() { return ""; }
-    return name + "|" + ver + "|" + caps + "|" + deps + "|" + sha;
+    let mut nr: String = name + "|" + ver + "|" + caps + "|" + deps + "|" + sha;
+    if list_len(f) == 6 { nr = nr + "|" + list_get(f, 5); }
+    return nr;
 }
 
 fn cat_sync(fs: &FsReadCap, fw: &FsWriteCap, root: String) -> Int {
@@ -138,7 +166,7 @@ fn cat_sync(fs: &FsReadCap, fw: &FsWriteCap, root: String) -> Int {
     let mut i: Int = 0;
     while i < list_len(rows) {
         let f: List[String] = cat_idx_fields(list_get(rows, i));
-        if list_len(f) != 5 {
+        if list_len(f) != 5 && list_len(f) != 6 {
             println("FAIL malformed index row " + i.to_string());
             return 1;
         }

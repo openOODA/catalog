@@ -15,6 +15,7 @@
 import "ooda-standard/sec/hash/sha256.oo";
 import "ooda-standard/sec/mac/hmac.oo";
 import "core/cat_manifest.oo";
+import "core/cat_targets.oo";
 import "core/sums_sib.oo";
 
 pub fn cat_idx_fields(row: String) -> List[String] {
@@ -60,7 +61,7 @@ pub fn cat_descriptor(name: String, layer: String, ver: String, caps: String, de
 
 pub fn cat_index_ok(fs: &FsReadCap, lroot: String, row: String) -> Bool {
     let f: List[String] = cat_idx_fields(row);
-    if list_len(f) != 5 { return false; }
+    if list_len(f) != 5 && list_len(f) != 6 { return false; }
     let name: String = list_get(f, 0);
     let caps: String = list_get(f, 2);
     let deps: String = list_get(f, 3);
@@ -83,6 +84,11 @@ pub fn cat_index_ok(fs: &FsReadCap, lroot: String, row: String) -> Bool {
     let man: String = match mr { Ok(s) => s, Err(_) => "" };
     if cat_field(man, "version") != list_get(f, 1) { return false; }
     if cat_field(man, "caps") != caps || cat_field(man, "deps") != deps { return false; }
+    if list_len(f) == 6 {
+        if cat_field(man, "targets") != list_get(f, 5) { return false; }
+        let tp: Result[List[String], String] = cat_targets_parse(list_get(f, 5));
+        if tp.is_err() { return false; }
+    }
     if cat_field(man, "sha256") != sha || !cat_manifest_ok(fs, dir, man) { return false; }
     let pr: Result[String, String] = oo_read_file(fs, dir + "/" + name + ".oo");
     if pr.is_err() { return false; }
@@ -172,17 +178,7 @@ pub fn cat_sums_scan(idx_src: String, sums_src: String) -> Int {
             if !okhex { v = v + 1; }
             if okshape {
                 let asset: String = str_slice(ln, 66, chars_len(ln));
-                let mut stem: String = "";
-                if str_ends_with(asset, "-linux-x86_64.tar.gz") {
-                    stem = str_slice(asset, 0, chars_len(asset) - 20);
-                }
-                if str_ends_with(asset, "-linux-x86_64") {
-                    stem = str_slice(asset, 0, chars_len(asset) - 13);
-                }
-                let is_rt: Bool = str_starts_with(asset, "libooda-runtime");
-                if is_rt && str_ends_with(asset, ".a") {
-                    stem = "ooda-runtime";
-                }
+                let stem: String = cat_sums_asset_stem(asset);
                 let aux: Bool = asset == "ooda-os-x86_64.iso" ||
                     asset == "ooda-buildbox-x86_64.tar.gz" ||
                     asset == "openooda-codex-linux-x86_64.tar.gz" ||
