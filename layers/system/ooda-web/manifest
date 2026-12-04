@@ -1,9 +1,9 @@
 name=ooda-web
-version=0.8.0
+version=0.8.2
 caps=Net,Tcp,Bind,FsRead,FsWrite,Process,Time,Env
 deps=ooda-standard
 payload=ooda-web.oo
 commit=
-sha256=39a272ae3101de0b308af39333b9ebb3f154250f5d6a751c2ac94ff2058d730d
+sha256=4c0c8edaee9a6391b23553f6b4741613f9240b1572643d92e8b7dafc8945c624
 sig=
 description=Unified capability-bounded HTTP/WebSocket/GraphQL/server/CDN/gateway CLI under explicit NetCap, TcpCap, BindCap, FsReadCap, FsWriteCap, ProcessCap, TimeCap, and EnvCap.

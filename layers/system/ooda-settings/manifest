@@ -1,9 +1,9 @@
 name=ooda-settings
-version=1.1.0
+version=1.1.2
 caps=FsRead,FsWrite,Fs,Process,Env,Ffi
 deps=ooda-standard
 payload=ooda-settings.oo
 commit=
-sha256=be6385a2df8816eaf030954ac8c4e173d21d5d00c75510d38007a8b98987cda1
+sha256=576c212cefbc048676c6da261c34e72f1d64c90693922405c52bef0a895609f5
 sig=
 description=Unified control center for display layout, themes, screensaver, software, packages, audio, and network

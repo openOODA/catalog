@@ -1,9 +1,9 @@
 name=ooda-authority
-version=0.7.1
+version=0.7.3
 caps=Process,FsRead,FsWrite,Env
 deps=ooda-standard
 payload=ooda-authority.oo
 commit=
-sha256=070f3d0eb7d721d6e85a0e420b808c27b1a6d1cebd29403439c40d8db51053b9
+sha256=9cbf8b23cc835e6827fdf9d38c86bf35b8a47670f44e2aad712472a89e3a872c
 sig=
 description=Seat sessions, capability policy, admin elevation, federated identity, and consent governance

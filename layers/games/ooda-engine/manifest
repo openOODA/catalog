@@ -1,9 +1,9 @@
 name=ooda-engine
-version=0.3.4
+version=0.3.6
 caps=FsRead,FsWrite,Process,Env
 deps=ooda-standard
 payload=ooda-engine.oo
 commit=
-sha256=915e30b26fc8a7758df282f00bfe87443323508f1e3901a086a7c96e26bdc5d0
+sha256=f5fea3a03454b0c1d16851bcce17acc7a4e3e501f2019c888f12daf13e51555b
 sig=
 description=Deterministic 2D/3D/Voxel/6-DoF simulation, procgen, rollback netcode and multimodal AI engine.

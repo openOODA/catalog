@@ -1,9 +1,9 @@
 name=ooda-health
-version=0.7.1
+version=0.7.3
 caps=Process,FsRead,FsWrite,Env,Time,Rand
 deps=ooda-standard
 payload=ooda-health.oo
 commit=
-sha256=9c5502007bec18f7b2d3627c929fa5af046c9780baecae47600bfc1d9c3d9251
+sha256=2f442edbcc4756add66d27b654cd82a6bc25abab374178df3d05aac29660e7bd
 sig=
 description=Autonomous health watchdog, latency probes, telemetry metrics/spans, scrubbing, fencing, and process ops

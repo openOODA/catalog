@@ -1,9 +1,9 @@
 name=ooda-notepad
-version=0.6.6
+version=0.6.8
 caps=Process,FsRead,FsWrite,Fs,Env,Time,Ffi
 deps=ooda-standard
 payload=ooda-notepad.oo
 commit=
-sha256=dd408375956a6c10b2e164d756916df5c18a692e4d1112e587ebb218f6e47ade
+sha256=4be8d95a63c44cdc187703a8b6ff4e9a0facb831a478c109c08ec569235a5d1d
 sig=
 description=openOODA Notepad GUI, terminal text/code buffer editor, and interactive fuzzy finder

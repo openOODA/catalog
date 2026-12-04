@@ -1,9 +1,9 @@
 name=ooda-camera
-version=0.6.2
+version=0.6.4
 caps=FsRead,FsWrite,Fs,Process,Env,Time,Frame,Ffi
 deps=ooda-standard
 payload=ooda-camera.oo
 commit=
-sha256=f2622f20213a68821062f70253f9fb3f08270e7197a440e11dc0de24b44e123f
+sha256=539af6df93d8ac83ed11ff1200525dc9c765c6db78d4dbf841ac3e047ef53e94
 sig=
 description=COSMIC Wayland Camera app with Photo/Video/QR modes, automatic EXIF/GPS scrub, ISP pipeline, and Feedback

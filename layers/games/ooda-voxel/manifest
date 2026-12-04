@@ -1,9 +1,9 @@
 name=ooda-voxel
-version=0.3.2
+version=0.3.4
 caps=FsRead,FsWrite,Fs,Process,Env,Ffi,Time,Alloc
 deps=ooda-standard
 payload=ooda-voxel.oo
 commit=
-sha256=cbac9d29bd4876ab2e1c7c68832d20d8c6754d7bb9a4f0336b351251a756524a
+sha256=eb71deb6aaeb9be5d1c2c87dfc634d70746a2c741abffbf7107d1ffc1ba59089
 sig=
 description=Original 3D Voxel Sandbox, 144+ Hz Arena FPS & Co-op Raid Shooter

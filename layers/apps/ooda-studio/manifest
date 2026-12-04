@@ -1,9 +1,9 @@
 name=ooda-studio
-version=0.5.1
+version=0.5.3
 caps=FsRead,FsWrite,Process,Env,Frame
 deps=ooda-standard
 payload=ooda-studio.oo
 commit=
-sha256=822c30ceac40a406c37386129d2e4bf06ed8ac777336f3bf7550264948538dd6
+sha256=9ed26251d34ea50e70453e69dda8bc7d0ea6e49df39fb59773a57951fd36a904
 sig=
 description=pure-.oo IDE workbench with LSP panel minting FrameCap for openOODA-apps apps layer

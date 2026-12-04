@@ -1,9 +1,9 @@
 name=ooda-screenshot
-version=0.2.2
+version=0.2.4
 caps=FsRead,FsWrite,Fs,Process,Env,Time,Ffi
 deps=ooda-standard
 payload=ooda-screenshot.oo
 commit=
-sha256=c61c9cdf0f2879907c1aff12718d2e0c54a1effccae2480b6115a46211b67cd5
+sha256=3ffae5fcd775102e62e0d455026b4d2cdd0bc583ae06246a0beef51c9660a660
 sig=
 description=Native Wayland Screenshot capture tool (Screen/Window/Region, timer delay) for openOODA.

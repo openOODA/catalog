@@ -1,9 +1,9 @@
 name=ooda-panel
-version=1.0.2
+version=1.0.4
 caps=Process,FsRead,FsWrite,Fs,Env,Bind,Time,Ffi
 deps=ooda-standard
 payload=ooda-panel.oo
 commit=
-sha256=b79a62be13299de7566902958e3b60236f98a070f1309248161033f88f23bcf4
+sha256=a86fdfdc153d5ea1049de111167327f263f3f9574c033f652cf8c9a2c37aa48e
 sig=
 description=Native Wayland status panel, configurable layout studio GUI, DEC 2026 TUI, control daemon, and launcher HUD

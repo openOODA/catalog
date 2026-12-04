@@ -1,9 +1,9 @@
 name=ooda-archive
-version=0.3.3
+version=0.3.5
 caps=FsRead,FsWrite,Process,Env
 deps=ooda-standard
 payload=ooda-archive.oo
 commit=
-sha256=79420d4ab5a3f2290260f5e73680899f33cd8703c6d6a0e41194671c8db65f4a
+sha256=3da3b90e2410dc8b2afc1d19f18597cea33316d177beafc67c1ae4d8e754fe5c
 sig=
 description=Deterministic reproducible archive builder, compressor, ZipSlip-safe extractor, and structured binary pack suite

@@ -1,9 +1,9 @@
 name=ooda-browser
-version=0.8.2
+version=0.8.4
 caps=FsRead,FsWrite,Fs,Tcp,Process,Env,Ffi
 deps=ooda-standard
 payload=ooda-browser.oo
 commit=
-sha256=5e455334133c93522b6f10a5dced29f711800f104aaf26126381cedd75eb0d08
+sha256=d78f4294a78aed559fbc12839d1e768424802ad1186da42b1f7e907d2b5340c0
 sig=
 description=Capability-secured document browser with a COSMIC Wayland window for local files and http or https pages

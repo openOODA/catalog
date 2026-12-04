@@ -1,9 +1,9 @@
 name=ooda-interface
-version=0.8.1
+version=0.8.4
 caps=FsRead,FsWrite,Fs,Process,Env,Time,Ffi
 deps=ooda-standard
 payload=ooda-interface.oo
 commit=
-sha256=4ac620c4470e7e0f4ad512aad30f9d4dc9065080db37a153bdd151e117cf5a2c
+sha256=4fa4c268079b04782b78059ef89baac30d620295ac5f6f239cdcb7f5090c17eb
 sig=
 description=Unified declarative and immediate-mode 4-surface UI and accessibility toolkit.

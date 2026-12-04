@@ -1,9 +1,9 @@
 name=ooda-calculator
-version=0.3.2
+version=0.3.4
 caps=FsRead,FsWrite,Fs,Process,Env,Ffi
 deps=ooda-standard
 payload=ooda-calculator.oo
 commit=
-sha256=c5844a585fef9cc8f81475f3df7ed4b8f612af9b989d3c151731d2c4a2290697
+sha256=e94e56c82b59aa5157255e22a3bd9cc73b3c5827fe81dda0b4569202f6b5b7b0
 sig=
 description=Exact decimal calculator with native Wayland GUI: eval, hex/bits, unit converter, and stats.

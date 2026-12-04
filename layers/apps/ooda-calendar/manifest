@@ -1,9 +1,9 @@
 name=ooda-calendar
-version=0.1.1
+version=0.1.3
 caps=FsRead,FsWrite,Fs,Process,Env,Time,Ffi
 deps=ooda-standard
 payload=ooda-calendar.oo
 commit=
-sha256=5450e73d428960d7ef1e41ac3f8ad59e098376531e92947ec774bac14a026332
+sha256=82b3401fe1a65a544132c76341b8512c1825017950d72724cb813df5d4b10e2a
 sig=
 description=Native Wayland Month/Week/Agenda Calendar with .oot persistence and personal-cloud sync for openOODA.

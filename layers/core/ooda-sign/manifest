@@ -1,9 +1,9 @@
 name=ooda-sign
-version=0.4.0
+version=0.5.0
 caps=FsRead,FsWrite,Process,Env,Time
 deps=ooda-standard
 payload=ooda-sign.oo
 commit=
-sha256=7f854670ad98b80f7ed22cd8a61995e843d0c07ffb3b1131f44c511d4ca49b8b
+sha256=84d3df66409255109ee7fc9f34bdcba416c5fc6f1d820ac7dc4c4898d18386fd
 sig=
 description=Signs software packages, install scripts, and releases with detached signatures.

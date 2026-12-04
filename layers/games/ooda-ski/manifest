@@ -1,9 +1,9 @@
 name=ooda-ski
-version=0.1.2
+version=0.1.4
 caps=FsRead,FsWrite,Fs,Process,Env,Ffi,Time,Thread
 deps=ooda-standard
 payload=ooda-ski.oo
 commit=
-sha256=71e38d4bf061233af95258f7ac148d319e640d0575fd1004a189698f65f795df
+sha256=4e9c9c84b5d16b18a76b8cff82c73b33c6fd8d805bb1accaa1b9ff03e2abe3ab
 sig=
 description=ooda-ski - pixel-art alpine downhill survival toy, pure openOODA

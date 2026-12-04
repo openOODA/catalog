@@ -1,9 +1,9 @@
 name=ooda-container
-version=0.11.1
+version=0.11.3
 caps=Process,FsRead,FsWrite,Env,Time
 deps=ooda-standard
 payload=ooda-container.oo
 commit=
-sha256=a7dccdb75a86cbe3e8fab877ae179921bd5130741bed7f32e5700ff36bf7d71e
+sha256=bd6519bbd622ede68d4567f9b26441715fc5ae31ac478d97053040f664be6971
 sig=
 description=Rootless containers, OCI tiers, compatibility realms, deployment rollouts, provisioning, and cluster orchestration

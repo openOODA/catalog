@@ -1,9 +1,9 @@
 name=ooda-commander
-version=0.6.2
+version=0.6.4
 caps=FsRead,FsWrite,Process,Env
 deps=ooda-standard
 payload=ooda-commander.oo
 commit=
-sha256=cde905ee0ddf68af34120e32ad1651cdd338deb535d155ccc9d1ab6ec1e0d79c
+sha256=6dc764735561ba1bd5a2fdf53c3f9df37a6ee2325af434bbbfc8c31df8c8d3c8
 sig=
 description=Deterministic RTS, factory automation, and board strategy suite.

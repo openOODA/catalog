@@ -1,9 +1,9 @@
 name=ooda-language
-version=0.5.1
+version=0.6.0
 caps=FsRead,FsWrite,Process,Env,CompilerRead
 deps=ooda-standard
 payload=ooda-language.oo
 commit=
-sha256=02be62e1ced5dc39a8d3974ae22d9df7146338b5b2150365f945886879d7228d
+sha256=1c3bd9afef34340dafcb3b9e4fd1fe610ad7f1f1e3527404621660347ebdc02e
 sig=
 description=Language Server Protocol (LSP) diagnostics, completion, and symbol intelligence for .oo source.

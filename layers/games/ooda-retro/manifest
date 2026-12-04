@@ -1,9 +1,9 @@
 name=ooda-retro
-version=0.2.2
+version=0.2.4
 caps=FsRead,FsWrite,Process,Env
 deps=ooda-standard
 payload=ooda-retro.oo
 commit=
-sha256=9a223e6defc87100c2060be186d4144707c46c377f93ce7fa741435a86903bcd
+sha256=2a60d8c45f3763da12890139a7bff9ffc756241ff9a620f8edcf9cac6cb2ee06
 sig=
 description=Capability-jailed multi-system ROM & homebrew emulator powered by ooda-interface/ooda-engine

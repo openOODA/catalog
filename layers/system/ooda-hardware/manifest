@@ -1,9 +1,9 @@
 name=ooda-hardware
-version=0.14.0
+version=0.15.2
 caps=FsReadCap,FsWriteCap,EnvCap,RandCap,FrameCap,DmaCap,MmioCap,IrqCap
 deps=ooda-standard
 payload=ooda-hardware.oo
 commit=
-sha256=eeb2a89f83ec5bd72ce6ae3b8532b52467401856905608d9caa73604b9e1c51e
+sha256=d7daae87556a965ecad2f3ee5d41fba06b5cd818a5363f36cc528e415182a6fb
 sig=
 description=openOODA HAL (x86_64/ARM64/RISC-V) and FsReadCap hardware inventory (hw,audio,battery,bt,dmesg,lspci,lsusb,sensors)
