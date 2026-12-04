@@ -1,9 +1,9 @@
 name=ooda-vault
-version=0.5.2
+version=0.6.0
 caps=FsRead,FsWrite,Process,Env,Rand
 deps=ooda-standard
 payload=ooda-vault.oo
 commit=
-sha256=64093a29cde038e54fe19769d5e5cb08edb9857540b7f14a1666c81a3ea63949
+sha256=8a585c41c9834a6a4c5aedd3c9aaff91996f072ce1451d8628284e3312ead2df
 sig=
 description=TPM2/Shamir encrypted secret vault, cryptographic shredder, and PII/secret redactor

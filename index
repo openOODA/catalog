@@ -61,7 +61,7 @@ ooda-strike|0.2.2|FsRead,FsWrite,Env|ooda-standard|182ea14fe4ca7582d8ba99de0e250
 ooda-studio|0.5.1|FsRead,FsWrite,Process,Env,Frame|ooda-standard|822c30ceac40a406c37386129d2e4bf06ed8ac777336f3bf7550264948538dd6
 ooda-terminal|2.0.0|FsRead,FsWrite,Fs,Process,Env,Ffi|ooda-standard|74e6e22e40e1245b5d7465368c13926f5a0c22afebf2dd093f3e2e8043ba3a98
 ooda-theme|1.2.0|FsRead,FsWrite,Process,Env,Time,Ffi|ooda-standard|ba11bdaca65fd7d76e2e0e7db13615652296d0dd7db5c8d64ae4d13872e77258
-ooda-vault|0.5.2|FsRead,FsWrite,Process,Env,Rand|ooda-standard|64093a29cde038e54fe19769d5e5cb08edb9857540b7f14a1666c81a3ea63949
+ooda-vault|0.6.0|FsRead,FsWrite,Process,Env,Rand|ooda-standard|8a585c41c9834a6a4c5aedd3c9aaff91996f072ce1451d8628284e3312ead2df
 ooda-verify|1.1.1|FsRead,FsWrite,Env,Process|ooda-standard|e66d17be92c17ca4d6e7c626db0ab6ce7e8782245fdebe436d52c5c2791c77ed
 ooda-version|0.2.3|FsRead,FsWrite,Net,Tcp,Process,Env,Time|ooda-standard|13d20df2f0c347c9a9b511ed49047dfc321f02d6292d5c65fbc0cb213b56c0d1
 ooda-voxel|0.3.2|FsRead,FsWrite,Fs,Process,Env,Ffi,Time,Alloc|ooda-standard|cbac9d29bd4876ab2e1c7c68832d20d8c6754d7bb9a4f0336b351251a756524a
