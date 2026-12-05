@@ -1,9 +1,14 @@
 name=ooda-archive
-version=0.3.5
-caps=FsRead,FsWrite,Process,Env
+version=0.3.6
+caps=FsRead,FsWrite,Process,Env,Time,Rand
 deps=ooda-standard
 payload=ooda-archive.oo
 commit=
-sha256=3da3b90e2410dc8b2afc1d19f18597cea33316d177beafc67c1ae4d8e754fe5c
+sha256=befe90e619a6ae702d6047b65422b7f46649bf551899769dc02b98f3791918f3
 sig=
+targets=linux,openooda
+sha256.linux=271335eb8e1a1e848d0fdf75511c73cc98a45ec11b6f79a84cfc2d080624b4be
+sig.linux=e129ae12af727dc835f862918e3121b910a0e703e39641c6349487fdeec77a81
+sha256.openooda=96e6c8d8f50a7bdca456438cb5b9fe0b564abdbc52b70be10984059a6d21fd44
+sig.openooda=712c0b181065bd09931074278b46768e52a160791824b783bf17879f6a392c0b
 description=Deterministic reproducible archive builder, compressor, ZipSlip-safe extractor, and structured binary pack suite
