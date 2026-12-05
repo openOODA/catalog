@@ -45,7 +45,7 @@ jobs:
           # dir whose manifest and payload digest match the row. Deriving the
           # set from the index keeps the gate honest when packages come and go.
           rows=0
-          while IFS='|' read -r name ver caps deps sha; do
+          while IFS='|' read -r name ver caps deps sha _targets; do
             [ -n "$name" ] || continue
             rows=$((rows + 1))
             hits=$(ls -d layers/*/"$name" 2>/dev/null | wc -l)
