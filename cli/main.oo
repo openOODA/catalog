@@ -1,20 +1,21 @@
 // # catalog — Signed Package Index Verifier & Sync CLI
 //
 // Logline: Zero-ambient-authority CLI: verify recomputes every manifest, descriptor, index digest,
-//          group token, sums asset, and the index.sig oracle; sync re-derives the canonical tree.
+//          group token, sums asset, and the index.sig minisign gate; sync re-derives the canonical tree.
 // Setup: FsReadCap bounds the walk; FsWriteCap is exercised only by sync; ootheme drives the cards.
 // Beats:
 //   1. verify — index row -> dir -> manifest -> payload -> digest plus the reverse dir->index
-//      bijection, group-token coverage, SHA256SUMS parity, and index.sig HMAC; exit 1 on any gap.
-//   2. sync — regenerates each payload descriptor + manifest via cat_descriptor and rewrites
-//      index + index.sig so the signed surfaces can never drift from the emitted bytes.
+//      bijection, group-token coverage, SHA256SUMS parity, the registry.pub pin, and the
+//      index.sig legacy-minisign gate; exit 1 on any gap.
+//   2. sync — regenerates each payload descriptor + manifest via cat_descriptor and rewrites index;
+//      index.sig is never minted here because only the registry secret key can sign it.
 //   3. about/theme — canonical capability card rendered through ooda-standard ootheme.
 
 import "ooda-standard/sec/hash/sha256.oo";
-import "ooda-standard/sec/mac/hmac.oo";
 import "ooda-standard/core/app/ui/ootheme.oo";
 import "core/cat_manifest.oo";
 import "core/cat_index.oo";
+import "core/cat_sig.oo";
 import "core/cat_targets.oo";
 import "ooda-standard/core/app/feedback_grp/fb_schema.oo";
 import "ooda-standard/core/app/feedback_grp/fb_cli.oo";
@@ -23,7 +24,7 @@ fn cat_help() -> String {
     return "catalog 2.10.0 - openOODA signed package index & group profile verifier\n" +
         "usage: catalog <verify|sync|about|theme> [root]\n\n" +
         "  verify [root]   check index->dirs->manifests->payloads->digests, groups, sums, sig\n" +
-        "  sync   [root]   regenerate descriptors, manifests, index, index.sig from index rows\n" +
+        "  sync   [root]   regenerate descriptors, manifests, index (never index.sig)\n" +
         "  theme <name>    render the about card in an ootheme palette\n" +
         "  about           print the canonical capability card\n" +
         "  -h, --help      display this help and exit\n";
@@ -110,9 +111,13 @@ fn cat_verify(fs: &FsReadCap, root: String) -> Int {
         ti = ti + 1;
     }
     println("target sums violations=" + tv.to_string());
+    let pkr: Result[String, String] = oo_read_file(fs, root + "/registry.pub");
+    let pkt: String = match pkr { Ok(s) => s, Err(_) => "" };
+    let pub_ok: Bool = str_trim(pkt) == str_trim(cat_sig_pub());
+    if !pub_ok { println("registry.pub does not match the pinned registry key"); }
     let sigr: Result[String, String] = oo_read_file(fs, root + "/index.sig");
     let sigs: String = match sigr { Ok(s) => s, Err(_) => "" };
-    let sig_ok: Bool = cat_sig_ok(idx, sigs);
+    let sig_ok: Bool = pub_ok && cat_sig_ok(idx, sigs);
     if sig_ok {
         println("index.sig ok=1");
     } else {
@@ -181,10 +186,9 @@ fn cat_sync(fs: &FsReadCap, fw: &FsWriteCap, root: String) -> Int {
     }
     let w3: Result[Void, String] = oo_write_file(fw, root + "/index", body);
     if w3.is_err() { return 1; }
-    let w4: Result[Void, String] = oo_write_file(fw, root + "/index.sig",
-        hmac_sha256("ooda-local-pm", body) + "\n");
-    if w4.is_err() { return 1; }
     println("synced " + n.to_string() + " package entries");
+    println("index.sig is not minted here: only the registry secret key can sign it");
+    println("  minisign -S -l -s <registry.key> -m " + root + "/index -x " + root + "/index.sig -t file:index");
     return cat_verify(fs, root);
 }
 

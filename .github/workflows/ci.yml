@@ -104,17 +104,18 @@ jobs:
               sys.exit('ERR @all must expand all 4 layer groups')
           print(f'[groups OK] {len(idx)} packages covered across 4 layer groups + desktop/workstation/all')
           PYEOF
-      - name: index.sig HMAC check (fail closed)
+      - name: index.sig minisign check (fail closed)
         run: |
           set -euo pipefail
-          python3 <<'EOF'
-          import hmac
-          body = open('index','rb').read()
-          sig = open('index.sig').read().strip()
-          calc = hmac.new(b'ooda-local-pm', body, 'sha256').hexdigest()
-          assert hmac.compare_digest(calc, sig), 'index.sig HMAC mismatch'
-          print('[hmac-oracle OK] index.sig matches index body')
-          EOF
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq minisign
+          minisign -Vm index -P "$(tail -n1 registry.pub)" -x index.sig
+          # core/cat_sig.oo verifies only the legacy (Ed) form because ooda-standard
+          # ships no BLAKE2b-512. A prehashed ED blob would satisfy minisign but fail
+          # `catalog verify .`, so pin the algorithm here to stop CI drifting.
+          alg=$(sed -n 2p index.sig | base64 -d | head -c2)
+          test "$alg" = "Ed" || { echo "ERR index.sig must use the legacy Ed form (got: $alg)"; exit 1; }
+          echo "[minisign OK] index.sig verifies against registry.pub in legacy Ed form"
       - name: page rule + SHA256SUMS shape
         run: |
           set -euo pipefail

@@ -5,13 +5,15 @@
 //        audited byte-exact by core/ and tests/; cli/main.oo is the catalog verifier binary.
 // Beats:
 //   1. core/cat_manifest.oo owns the bounded two-level walk and field-level manifest checks.
-//   2. core/cat_index.oo owns the canonical descriptor emitter and index/groups/sums/sig gates.
-//   3. tests/test_functional.oo proves the whole registry conforms byte-exact.
-//   4. tests/test_refusal.oo proves forged, missing, and tampered entries fail closed.
-//   5. Stay comment-only: no code lives on this page.
-//   6. Hold the sixteen-line page floor with these doc beats.
+//   2. core/cat_index.oo owns the canonical descriptor emitter and index/groups/sums gates.
+//   3. core/cat_sig.oo owns the pinned registry key and the legacy-minisign index.sig gate.
+//   4. tests/test_functional.oo proves the whole registry conforms byte-exact.
+//   5. tests/test_refusal.oo proves forged, missing, and tampered entries fail closed.
+//   6. Stay comment-only: no code lives on this page.
+//   7. Hold the sixteen-line page floor with these doc beats.
 
 import "core/cat_manifest.oo";
 import "core/cat_index.oo";
+import "core/cat_sig.oo";
 
 // The anchor stays import-only.

@@ -1,7 +1,7 @@
 // # Catalog Index Conformance Checker
 //
 // Logline: Verify every index row resolves to one layers dir whose manifest + canonical descriptor +
-//          digest match; then prove the index<->dirs bijection, group coverage, sums parity, index.sig.
+//          digest match; then prove the index<->dirs bijection, group coverage, and sums parity.
 // Setup: Explicit FsReadCap; cat_descriptor is the single authority for canonical payload bytes.
 // Beats:
 //   1. cat_idx_fields parses one name|version|caps|deps|sha256 row.
@@ -10,10 +10,9 @@
 //   4. cat_index_scan + cat_dirs_indexed prove both directions of the index bijection.
 //   5. cat_groups_scan proves every package token sits in its layer group line; cat_sums_scan proves
 //      every package names exactly one SHA256SUMS asset and no retired or foreign asset survives.
-//   6. cat_sig_ok re-derives the HMAC-SHA256 index.sig oracle tag over the index body.
+//   6. core/cat_sig.oo owns the index.sig minisign gate; this page never mints or re-derives a tag.
 
 import "ooda-standard/sec/hash/sha256.oo";
-import "ooda-standard/sec/mac/hmac.oo";
 import "core/cat_manifest.oo";
 import "core/cat_targets.oo";
 import "core/sums_sib.oo";
@@ -208,8 +207,4 @@ pub fn cat_sums_scan(idx_src: String, sums_src: String) -> Int {
         j = j + 1;
     }
     return v;
-}
-
-pub fn cat_sig_ok(idx_src: String, sig_src: String) -> Bool {
-    return hmac_sha256("ooda-local-pm", idx_src) == str_trim(sig_src);
 }

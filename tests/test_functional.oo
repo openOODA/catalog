@@ -2,17 +2,19 @@
 //
 // Logline: Positive assertions that every catalog package manifest names its directory, points at a
 //          real payload, and carries that payload's byte-exact sha256 — and that the signed index,
-//          group profiles, release sums, and index.sig oracle all agree with the layers/ tree.
+//          group profiles, release sums, and index.sig minisign signature all agree with the layers/ tree.
 // Setup: Imports the manifest + index conformance checkers; FsReadCap bounds the walk inside the jail.
 // Beats:
 //   1. cat_field extracts key=value fields from manifest text.
 //   2. cat_tail returns the last path component for name==dir matching.
 //   3. cat_scan walks layers/ and counts conforming package manifests.
 //   4. cat_index_scan/cat_dirs_indexed prove both directions of the index bijection.
-//   5. cat_groups_scan + cat_sums_scan + cat_sig_ok prove group, sums, and oracle-tag conformance.
+//   5. cat_groups_scan + cat_sums_scan + cat_sig_ok prove group, sums, and minisign conformance.
+//   6. t_sig proves a real minisign CLI legacy Ed blob verifies, including under CRLF line endings.
 
 import "core/cat_manifest.oo";
 import "core/cat_index.oo";
+import "core/cat_sig.oo";
 import "core/cat_targets.oo";
 
 fn t_expect(cond: Bool, label: String, p: Int) -> Int {
@@ -48,7 +50,7 @@ fn t_manifest(fs: &FsReadCap) -> Int {
     p = t_expect(cat_sums_scan(idx, ss) == 0, "sums parity", p);
     let sigr: Result[String, String] = oo_read_file(fs, "index.sig");
     let sg: String = match sigr { Ok(s) => s, Err(_) => "" };
-    p = t_expect(cat_sig_ok(idx, sg), "index.sig oracle", p);
+    p = t_expect(cat_sig_ok(idx, sg), "published index.sig verifies under the pinned registry key", p);
     return p;
 }
 
@@ -83,14 +85,33 @@ fn t_targets(idx: String) -> Int {
     return p;
 }
 
+// Real minisign 0.12 CLI output over one index row, signed with a throwaway key.
+fn t_sig() -> Int {
+    let mut p: Int = 0;
+    let kpub: String = "untrusted comment: minisign public key 3027ACF5187D8E05\n" +
+        "RWQFjn0Y9awnMAHJDL3zCGppPMQ9aFybjDEQqgccKsZazs5TspnWWDd1\n";
+    let z: String = "0000000000000000000000000000000000000000000000000000000000000000";
+    let msg: String = "ooda|1.0.0|FsRead||" + z + "\n";
+    let l0: String = "untrusted comment: signature from minisign secret key";
+    let l1: String = "RWQFjn0Y9awnMNh11YX/7KfaiaLLuGJydxrcgj14/DCk0qTiG8rP77XavSThB1CXC3z5IjrZokNS0/XrXjxFHQ+" +
+        "sRcLm44GVhg8=";
+    let l2: String = "trusted comment: file:index";
+    let l3: String = "pXyTgSJM3SACAJpRJjK9XgCoY48iTuOII6zVsCb40u2WzOAylOBDF6nSFQO4MZjJzqj+aC8bw6A7FxM5DBvgDg==";
+    let lf: String = l0 + "\n" + l1 + "\n" + l2 + "\n" + l3 + "\n";
+    let cr: String = l0 + "\r\n" + l1 + "\r\n" + l2 + "\r\n" + l3 + "\r\n";
+    p = t_expect(cat_sig_verify(kpub, msg, lf), "legacy Ed minisign KAT verifies", p);
+    p = t_expect(cat_sig_verify(kpub, msg, cr), "CRLF legacy Ed minisign KAT verifies", p);
+    return p;
+}
+
 pub fn main(fs: &FsReadCap, _args: List[String]) -> Result[Int, String] {
     let ix: Result[String, String] = oo_read_file(fs, "index");
     let idx: String = match ix { Ok(s) => s, Err(_) => "" };
-    let p: Int = t_manifest(fs) + t_targets(idx);
-    if p == 15 {
-        println("PASS: functional suite (15/15 assertions)");
+    let p: Int = t_manifest(fs) + t_targets(idx) + t_sig();
+    if p == 17 {
+        println("PASS: functional suite (17/17 assertions)");
         return Ok(0);
     }
-    println("FAIL: functional suite (" + p.to_string() + "/15 assertions)");
+    println("FAIL: functional suite (" + p.to_string() + "/17 assertions)");
     return Ok(2);
 }

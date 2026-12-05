@@ -1,0 +1,100 @@
+// # Catalog Index Signature Gate - Legacy Minisign Verifier
+//
+// Logline: Verify index.sig as a detached legacy (Ed) minisign signature over the index body against the
+//          pinned registry public key, so only the registry secret-key holder can mint a trusted tag.
+// Setup: Pure compute over ooda-standard Ed25519 + base64 + hex; zero caps; pins the registry.pub key.
+// Beats:
+//   1. cs_strip_cr normalizes CRLF so a Windows-authored blob still verifies byte-exact.
+//   2. cs_parse_pub decodes a 2-line minisign .pub into key-id hex plus Ed25519 public-key hex.
+//   3. cs_global_ok proves the trusted-comment global signature over sig || trusted comment.
+//   4. cat_sig_verify is the explicit-key gate: legacy Ed body signature, key-id match, global signature.
+//   5. cat_sig_pub pins the registry key; cat_sig_ok is the pinned-key gate used by verify and tests.
+//   6. Prehashed "ED" is refused on purpose: ooda-standard ships no BLAKE2b-512, so it cannot be checked here.
+
+import "ooda-standard/core/encoding/base64/base64.oo";
+import "ooda-standard/core/encoding/hex.oo";
+import "ooda-standard/sec/asymmetric/ecc/ed25519/ed25519.oo";
+
+fn cs_strip_cr(s: String) -> String {
+    let n: Int = bytes_len(s);
+    if n > 0 && byte_at(s, n - 1) == 13 {
+        return byte_slice(s, 0, n - 1);
+    }
+    return s;
+}
+
+fn cs_parse_pub(pub_text: String) -> Result[String, String] {
+    let raw_lines: List[String] = str_split(pub_text, "\n");
+    let mut lines: List[String] = list_new();
+    let mut i: Int = 0;
+    while i < list_len(&raw_lines) {
+        let ln: String = str_trim(cs_strip_cr(list_get(&raw_lines, i)));
+        if ln != "" { lines = list_push(lines, ln); }
+        i = i + 1;
+    }
+    let mut b64: String = "";
+    if list_len(&lines) == 1 {
+        b64 = list_get(&lines, 0);
+    } else if list_len(&lines) == 2 && str_starts_with(list_get(&lines, 0), "untrusted comment:") {
+        b64 = list_get(&lines, 1);
+    } else {
+        return Err("bad pubkey format");
+    }
+    if chars_len(b64) != 56 { return Err("bad pubkey len"); }
+    let dec: Result[String, String] = base64_decode(b64);
+    if dec.is_err() { return Err("bad pubkey b64"); }
+    let raw: String = match dec { Ok(s) => s, Err(_) => "" };
+    if bytes_len(raw) != 42 || byte_at(raw, 0) != 69 || byte_at(raw, 1) != 100 {
+        return Err("bad pubkey header");
+    }
+    return Ok(hex_encode(byte_slice(raw, 2, 10)) + "|" + hex_encode(byte_slice(raw, 10, 42)));
+}
+
+fn cs_global_ok(pk_hex: String, sig_raw: String, tc_line: String, gsig_b64: String) -> Bool {
+    if !str_starts_with(tc_line, "trusted comment: ") { return false; }
+    let tc_text: String = byte_slice(tc_line, 17, bytes_len(tc_line));
+    let gb: String = str_trim(gsig_b64);
+    if chars_len(gb) != 88 { return false; }
+    let gdec: Result[String, String] = base64_decode(gb);
+    if gdec.is_err() { return false; }
+    let graw: String = match gdec { Ok(s) => s, Err(_) => "" };
+    if bytes_len(graw) != 64 { return false; }
+    return ed25519_verify_hex(pk_hex, hex_encode(sig_raw) + hex_encode(tc_text), hex_encode(graw));
+}
+
+pub fn cat_sig_verify(pub_text: String, msg: String, sig_text: String) -> Bool {
+    let pr: Result[String, String] = cs_parse_pub(pub_text);
+    if pr.is_err() { return false; }
+    let parsed: String = match pr { Ok(s) => s, Err(_) => "" };
+    let pub_kid: String = byte_slice(parsed, 0, 16);
+    let pk_hex: String = byte_slice(parsed, 17, 81);
+    let lines: List[String] = str_split(sig_text, "\n");
+    if list_len(&lines) < 4 { return false; }
+    let mut k: Int = 4;
+    while k < list_len(&lines) {
+        if cs_strip_cr(list_get(&lines, k)) != "" { return false; }
+        k = k + 1;
+    }
+    let l0: String = cs_strip_cr(list_get(&lines, 0));
+    let l1: String = str_trim(cs_strip_cr(list_get(&lines, 1)));
+    let l2: String = cs_strip_cr(list_get(&lines, 2));
+    let l3: String = cs_strip_cr(list_get(&lines, 3));
+    if !str_starts_with(l0, "untrusted comment:") || chars_len(l1) != 100 { return false; }
+    let sdec: Result[String, String] = base64_decode(l1);
+    if sdec.is_err() { return false; }
+    let sraw: String = match sdec { Ok(s) => s, Err(_) => "" };
+    if bytes_len(sraw) != 74 || byte_at(sraw, 0) != 69 || byte_at(sraw, 1) != 100 { return false; }
+    if hex_encode(byte_slice(sraw, 2, 10)) != pub_kid { return false; }
+    let sig_raw: String = byte_slice(sraw, 10, 74);
+    if !ed25519_verify_hex(pk_hex, hex_encode(msg), hex_encode(sig_raw)) { return false; }
+    return cs_global_ok(pk_hex, sig_raw, l2, l3);
+}
+
+pub fn cat_sig_pub() -> String {
+    return "untrusted comment: minisign public key 039CC46D8F643413\n" +
+        "RWQTNGSPbcScA6IEX1B/JAb9qX8Iq1vKAIYG+Js8bxqjFO+EtMmLWndI\n";
+}
+
+pub fn cat_sig_ok(idx_src: String, sig_src: String) -> Bool {
+    return cat_sig_verify(cat_sig_pub(), idx_src, sig_src);
+}

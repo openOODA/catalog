@@ -1,7 +1,7 @@
 // # Catalog Manifest Refusal Suite - Negative-Trust Assertions
 //
 // Logline: Negative-trust assertions that forged fields, missing payloads, wrong digests, forged
-//          index rows, stale release assets, forged oracle tags, and path traversal are refused.
+//          index rows, stale release assets, forged signature tags, and path traversal are refused.
 // Setup: Imports the manifest + index conformance checkers; FsReadCap bounds reads inside the jail.
 // Beats:
 //   1. A manifest whose name does not match its directory is refused.
@@ -9,9 +9,13 @@
 //   3. Traversal-shaped payload names and parent-directory reads are refused.
 //   4. Forged index digests, unindexed rows, empty group coverage, stale sums assets, and forged
 //      index.sig tags are refused.
+//   5. The retired hardcoded-key HMAC tag, public-key forgeries, tampered bodies, wrong keys, and
+//      prehashed ED blobs are all refused by the minisign gate.
 
+import "ooda-standard/sec/mac/hmac.oo";
 import "core/cat_manifest.oo";
 import "core/cat_index.oo";
+import "core/cat_sig.oo";
 import "core/cat_targets.oo";
 
 fn t_expect(cond: Bool, label: String, p: Int) -> Int {
@@ -89,14 +93,42 @@ fn t_target_refusals(idx: String) -> Int {
     return p;
 }
 
+fn t_sig_refusals(idx: String) -> Int {
+    let mut p: Int = 0;
+    let z: String = "0000000000000000000000000000000000000000000000000000000000000000";
+    p = t_expect(!cat_sig_ok(idx, hmac_sha256("ooda-local-pm", idx)),
+        "the retired hardcoded-key HMAC tag is refused", p);
+    let evil: String = idx + "evil|9.9.9|FsRead||" + z + "\n";
+    p = t_expect(!cat_sig_ok(evil, hmac_sha256("ooda-local-pm", evil)),
+        "a public-key HMAC over a tampered index is refused", p);
+    p = t_expect(!cat_sig_ok(idx, "") && !cat_sig_ok(idx, "untrusted comment: x\nAAAA\n"),
+        "empty and truncated index.sig blobs are refused", p);
+    let kpub: String = "untrusted comment: minisign public key 3027ACF5187D8E05\n" +
+        "RWQFjn0Y9awnMAHJDL3zCGppPMQ9aFybjDEQqgccKsZazs5TspnWWDd1\n";
+    let msg: String = "ooda|1.0.0|FsRead||" + z + "\n";
+    let lf: String = "untrusted comment: signature from minisign secret key\n" +
+        "RWQFjn0Y9awnMNh11YX/7KfaiaLLuGJydxrcgj14/DCk0qTiG8rP77XavSThB1CXC3z5IjrZokNS0/XrXjxFHQ+" +
+        "sRcLm44GVhg8=\ntrusted comment: file:index\n" +
+        "pXyTgSJM3SACAJpRJjK9XgCoY48iTuOII6zVsCb40u2WzOAylOBDF6nSFQO4MZjJzqj+aC8bw6A7FxM5DBvgDg==\n";
+    let pre: String = "untrusted comment: signature from minisign secret key\n" +
+        "RUQFjn0Y9awnMIg/dkRvOZTVmTcURoC4xRHJLJa9bYF57AA6To1AiDEsCQ0DwH1TqXFR9U/+aXIXE0xauOa1o9UzMBBr4F+FIQE=\n" +
+        "trusted comment: file:index\n" +
+        "2gw0JqZJtQOs54oGxq6fqESCFuy8mAnS9InrEXSgmBaugJLI5lxHECa+9EDm5iJnsJxNaq2RYmvGfJd0onldDg==\n";
+    p = t_expect(!cat_sig_verify(kpub, msg + "tamper\n", lf),
+        "a valid signature over a different index body is refused", p);
+    p = t_expect(!cat_sig_verify(kpub, msg, pre),
+        "a prehashed ED blob is refused because ooda-standard ships no BLAKE2b-512", p);
+    return p;
+}
+
 pub fn main(fs: &FsReadCap, _args: List[String]) -> Result[Int, String] {
     let ix: Result[String, String] = oo_read_file(fs, "index");
     let idx: String = match ix { Ok(s) => s, Err(_) => "" };
-    let p: Int = t_refuse(fs) + t_target_refusals(idx);
-    if p == 17 {
-        println("PASS: refusal suite (17/17 assertions)");
+    let p: Int = t_refuse(fs) + t_target_refusals(idx) + t_sig_refusals(idx);
+    if p == 22 {
+        println("PASS: refusal suite (22/22 assertions)");
         return Ok(0);
     }
-    println("FAIL: refusal suite (" + p.to_string() + "/17 assertions)");
+    println("FAIL: refusal suite (" + p.to_string() + "/22 assertions)");
     return Ok(2);
 }
