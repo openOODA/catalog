@@ -1,9 +1,14 @@
 name=ooda-terminal
-version=2.0.2
+version=2.1.0
 caps=FsRead,FsWrite,Fs,Process,Env,Ffi
 deps=ooda-standard
 payload=ooda-terminal.oo
 commit=
-sha256=d5efce886d1bb2e80d8af36e9fcd8f7045fd7034cdc07dd3795d7dc2937bb88f
+sha256=b236f619f57efae565f66fdf9e9033e148f88e2c969db8a4d849832e9554e50a
 sig=
+targets=linux,openooda
+sha256.linux=0cd680de48fac6810485657ced93bf8cc6f5bf9a61e91df5750480dc443040be
+sig.linux=0804712755ecf872347e693341b17c48611df9c7b2aa7fa9fb7791848372f9eb
+sha256.openooda=820560bf642acafd783794e36bc2b95361219441de70de26d4aa4d2ca6f39d52
+sig.openooda=2504b25c6103ffbacb660ba8fbab051324219105a79396af9f4b25f62734610f
 description=zero-trust native Wayland apps-layer terminal on ooda-standard with live ooda-theme sync, Paste-Guard, VT/OSC firewall, Privacy Veil, secret clipboard burn, split panes/tabs, kitty/sixel graphics, OSC 133, and GNOME desktop integration
