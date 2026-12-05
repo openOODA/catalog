@@ -44,7 +44,7 @@ ooda-package|2.30.0|FsRead,FsWrite,Net,Process,Env,Ffi,Time|ooda-standard|d277d1
 ooda-panel|1.0.4|Process,FsRead,FsWrite,Fs,Env,Bind,Time,Ffi|ooda-standard|a86fdfdc153d5ea1049de111167327f263f3f9574c033f652cf8c9a2c37aa48e
 ooda-passwords|0.5.4|FsRead,FsWrite,Fs,Process,Env,Time,Frame,Ffi|ooda-standard|baee74738663eab9e43778d5aa7e9333dfe1a4984218d466f9035cb1f0851977
 ooda-photos|0.7.4|FsRead,FsWrite,Fs,Process,Env,Frame,Ffi|ooda-standard|2460a36740bfbc4938aca814b15f9af2170fbb10bead3cf250047145efe0b43a
-ooda-portal|1.0.3|FsRead,FsWrite,Fs,Env,Bind,Time,Ffi|ooda-standard|14787940a94096c2fce658db16231f2f831a358935a22af4f20c39c0d4affd0e
+ooda-portal|1.0.4|FsRead,FsWrite,Fs,Env,Bind,Time,Ffi|ooda-standard|eda871362152717f47f6edc9b79fda88a68619b9cedbbdacd895ba2ed965076e|linux,openooda
 ooda-remote|0.5.4|FsRead,FsWrite,Process,Env,Frame|ooda-standard|67a35a2d112bbfa643a41ee801aa1af6e82818843107dc657af02256eedfb087
 ooda-retro|0.2.4|FsRead,FsWrite,Process,Env|ooda-standard|2a60d8c45f3763da12890139a7bff9ffc756241ff9a620f8edcf9cac6cb2ee06
 ooda-runtime|6.4.4|FsRead,Env|ooda-standard|958fb9373ff76d06c9e7f8c17d605ea3468ce72b6bf4617a152090c3b9f873c8

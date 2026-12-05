@@ -1,9 +1,14 @@
 name=ooda-portal
-version=1.0.3
+version=1.0.4
 caps=FsRead,FsWrite,Fs,Env,Bind,Time,Ffi
 deps=ooda-standard
 payload=ooda-portal.oo
 commit=
-sha256=14787940a94096c2fce658db16231f2f831a358935a22af4f20c39c0d4affd0e
+sha256=eda871362152717f47f6edc9b79fda88a68619b9cedbbdacd895ba2ed965076e
 sig=
+targets=linux,openooda
+sha256.linux=1cc9dff019d60fa10b13b9b1c7a66f5f3d5a7b39761f310c663b1e72f557f9cc
+sig.linux=2ed28306047cf44b1881f9cb46d2ea89c5dfb731e2617c8ce625a6e8766243a8
+sha256.openooda=636dcb2e2eb6fd8c25e605e5d6177f1b64700cb1476e84c45d14a81aa01bd10a
+sig.openooda=14f185e2eef13dcf9d9d223cd37668ba807976cd61ad17fb4a99da0134e24411
 description=Live Capability Portal, Privacy HUD, OodaTunnel IPC broker, and isolated XDG gateway for openOODA-system
