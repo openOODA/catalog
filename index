@@ -47,7 +47,7 @@ ooda-photos|0.7.4|FsRead,FsWrite,Fs,Process,Env,Frame,Ffi|ooda-standard|2460a367
 ooda-portal|1.0.4|FsRead,FsWrite,Fs,Env,Bind,Time,Ffi|ooda-standard|eda871362152717f47f6edc9b79fda88a68619b9cedbbdacd895ba2ed965076e|linux,openooda
 ooda-remote|0.5.4|FsRead,FsWrite,Process,Env,Frame|ooda-standard|67a35a2d112bbfa643a41ee801aa1af6e82818843107dc657af02256eedfb087
 ooda-retro|0.2.4|FsRead,FsWrite,Process,Env|ooda-standard|2a60d8c45f3763da12890139a7bff9ffc756241ff9a620f8edcf9cac6cb2ee06
-ooda-runtime|6.4.4|FsRead,Env|ooda-standard|958fb9373ff76d06c9e7f8c17d605ea3468ce72b6bf4617a152090c3b9f873c8
+ooda-runtime|6.6.0|FsRead,Env|ooda-standard|5d5e1be8bb1dc03d3d691d3cec8c0b9ef3f58a55d188699f34d7a5ebb941ee98
 ooda-screensaver|5.14.2|FsRead,FsWrite,Fs,Process,Bind,Time,Ffi,Arena,Gpu|ooda-standard|90b61b32a669b4e659a0257960f62fcaab0b836f9de52028834c5d17e48fcc28
 ooda-screenshot|0.2.4|FsRead,FsWrite,Fs,Process,Env,Time,Ffi|ooda-standard|3ffae5fcd775102e62e0d455026b4d2cdd0bc583ae06246a0beef51c9660a660
 ooda-settings|1.1.2|FsRead,FsWrite,Fs,Process,Env,Ffi|ooda-standard|576c212cefbc048676c6da261c34e72f1d64c90693922405c52bef0a895609f5
