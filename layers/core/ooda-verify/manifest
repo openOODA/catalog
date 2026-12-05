@@ -1,9 +1,9 @@
 name=ooda-verify
-version=1.1.4
+version=1.1.6
 caps=FsRead,FsWrite,Env,Process
 deps=ooda-standard
 payload=ooda-verify.oo
 commit=
-sha256=15fe260df16fc6f0c79feaeb6e5fb5ad49484f202bd8e4aba18d9a26a1667a9f
+sha256=6dba2c15258265cc6f8918e11ac92210803d9c6aa207f41a00b5687ff8d329e9
 sig=
 description=Canonical 8-Hat Zero-Trust Capability-Attenuated OODA Verification & Debugger Host (white, gray, blue, purple, green, black, red, yellow, cycle, dbg, trace, replay)
