@@ -1,9 +1,9 @@
 name=ooda-filesystem
-version=0.11.3
+version=0.12.0
 caps=Process,FsRead,FsWrite,Env,Time,Rand
 deps=ooda-standard
 payload=ooda-filesystem.oo
 commit=
-sha256=336d4dc3b1563cbaee336dcaf4b456318f15b839e2bb00d4790c263073dc8012
+sha256=ca32f3281244311eda5c62fe2583a8da658b8b511e27fa4ef69828b06ed95b9f
 sig=
 description=Unified capability filesystem, OOVFS-v2 CoW store, OODA-Pool NAS, directory discovery/sync, block/mount/fsck/fs ops, and CapReg64 ACL suite
