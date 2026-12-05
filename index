@@ -41,13 +41,13 @@ ooda-notepad|0.6.8|Process,FsRead,FsWrite,Fs,Env,Time,Ffi|ooda-standard|4be8d95a
 ooda-office|0.4.3|FsRead,FsWrite,Process,Env,Frame|ooda-standard|a1ea56d8b52de999c030795937ce45eee22c28e53c5a69bdd4ae26e424bba94f
 ooda-os|0.6.6|FsRead,FsWrite,Process,Env,Time|ooda-standard|87cf55ecd6c2fba9c04c79ba3e7091c9f0bd81fae91e72514e5c0869957c9578
 ooda-package|2.30.0|FsRead,FsWrite,Net,Process,Env,Ffi,Time|ooda-standard|d277d1c3f63cbcb44ca87319fc84ca0e6c572aaa67139039b5773bd75b3d6b8a
-ooda-panel|1.1.2|Process,FsRead,FsWrite,Fs,Env,Bind,Time,Ffi|ooda-standard|2c490510c52e1fb243931e2d5342dad4130c9beae9f3263dcb51c5732f3e043b|linux,openooda
+ooda-panel|1.2.0|Process,FsRead,FsWrite,Fs,Env,Bind,Time,Ffi|ooda-standard|1d62594f8375afcac23135932983bc1119690e0f2643c039aade438b36f78561|linux,openooda
 ooda-passwords|0.5.4|FsRead,FsWrite,Fs,Process,Env,Time,Frame,Ffi|ooda-standard|baee74738663eab9e43778d5aa7e9333dfe1a4984218d466f9035cb1f0851977
 ooda-photos|0.7.4|FsRead,FsWrite,Fs,Process,Env,Frame,Ffi|ooda-standard|2460a36740bfbc4938aca814b15f9af2170fbb10bead3cf250047145efe0b43a
 ooda-portal|1.0.4|FsRead,FsWrite,Fs,Env,Bind,Time,Ffi|ooda-standard|eda871362152717f47f6edc9b79fda88a68619b9cedbbdacd895ba2ed965076e|linux,openooda
 ooda-remote|0.5.4|FsRead,FsWrite,Process,Env,Frame|ooda-standard|67a35a2d112bbfa643a41ee801aa1af6e82818843107dc657af02256eedfb087
 ooda-retro|0.2.4|FsRead,FsWrite,Process,Env|ooda-standard|2a60d8c45f3763da12890139a7bff9ffc756241ff9a620f8edcf9cac6cb2ee06
-ooda-runtime|6.6.0|FsRead,Env|ooda-standard|5d5e1be8bb1dc03d3d691d3cec8c0b9ef3f58a55d188699f34d7a5ebb941ee98
+ooda-runtime|6.6.1|FsRead,Env|ooda-standard|45fe55990080123096d578f5483cd7e428715471359da7f4104ab5f58578617f
 ooda-screensaver|5.14.2|FsRead,FsWrite,Fs,Process,Bind,Time,Ffi,Arena,Gpu|ooda-standard|90b61b32a669b4e659a0257960f62fcaab0b836f9de52028834c5d17e48fcc28
 ooda-screenshot|0.2.4|FsRead,FsWrite,Fs,Process,Env,Time,Ffi|ooda-standard|3ffae5fcd775102e62e0d455026b4d2cdd0bc583ae06246a0beef51c9660a660
 ooda-settings|1.1.2|FsRead,FsWrite,Fs,Process,Env,Ffi|ooda-standard|576c212cefbc048676c6da261c34e72f1d64c90693922405c52bef0a895609f5
