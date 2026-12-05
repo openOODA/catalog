@@ -1,9 +1,14 @@
 name=ooda-data
-version=0.5.3
+version=0.5.4
 caps=FsRead,FsWrite,Process,Env,Time,Rand
 deps=ooda-standard
 payload=ooda-data.oo
 commit=
-sha256=378a692b8e9df4a999a3da511c8cdb2a6e5cbfdaaa66395675bdb885df438dd5
+sha256=d5095a4655aa27e3937867a847629d70c3bbf3ee35afe716eafdc5329404cfd5
 sig=
+targets=linux,openooda
+sha256.linux=e3bfa081c8c69f650c01b75c54a11d3cc0248c74e5da0db67e503cfda3ca9935
+sig.linux=e078b7bd8a19cee6828fa57f4c75d50a38983b82d5b21a205737f9ad72aea249
+sha256.openooda=1e10ca049d37ab4d8e51342426e5bdab3d971181308100caadadf3847fdbcc58
+sig.openooda=31c6f71400ddf395cd7688c2567be65c92ed4a8bc91a37f90be99349578d7e4f
 description=Consolidated data query, CSV, XML, template, codec, digest, grep, sort, diff, patch, and stream reader engine

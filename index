@@ -19,7 +19,7 @@ ooda-compositor|1.0.5|Process,FsRead,FsWrite,Env,Bind,Fs,Ffi,Gpu|ooda-standard|c
 ooda-connect|0.10.4|FsRead,FsWrite,Tcp,Bind,Process,Rand,Env|ooda-standard|98052b278337cdade6869469cd17ed2061ea81ac21e99d6124140d7677440f11
 ooda-container|0.11.3|Process,FsRead,FsWrite,Env,Time|ooda-standard|bd6519bbd622ede68d4567f9b26441715fc5ae31ac478d97053040f664be6971
 ooda-dashboard|1.0.3|Tcp,Bind,FsRead,FsWrite,Fs,Process,Env,Ffi,Rand|ooda-standard|a4423021f44804908d97a04a5e4de6e96ff0f8ab41a164511100d315d0b28b96
-ooda-data|0.5.3|FsRead,FsWrite,Process,Env,Time,Rand|ooda-standard|378a692b8e9df4a999a3da511c8cdb2a6e5cbfdaaa66395675bdb885df438dd5
+ooda-data|0.5.4|FsRead,FsWrite,Process,Env,Time,Rand|ooda-standard|d5095a4655aa27e3937867a847629d70c3bbf3ee35afe716eafdc5329404cfd5|linux,openooda
 ooda-database|0.4.6|FsRead,FsWrite,Net,Process|ooda-standard|738e97394ec10d7abce19501b274f6c1426b032351e47c7a8c69d69e0c593d0b
 ooda-drivers|0.21.2|FsRead,FsWrite,Dma,Mmio,Pci,Irq,Usb,Frame,Rand|ooda-standard|d8a3959de377bedd72e63ab57c9797fb36865cbd6d1ecf31edf964b1babe5929
 ooda-engine|0.3.6|FsRead,FsWrite,Process,Env|ooda-standard|f5fea3a03454b0c1d16851bcce17acc7a4e3e501f2019c888f12daf13e51555b
