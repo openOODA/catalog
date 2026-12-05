@@ -50,7 +50,7 @@
   "openOODA-system/ooda-database": "ffe29c5b5be467ec44a54a262d3bd67b7ee10cb3",
   "openOODA-system/ooda-drivers": "15cacf99aa61bc2b5cba175fbad52e3442a0b264",
   "openOODA-system/ooda-filesystem": "8ad11f1a257c9358b329f5d484d096e533ea3186",
-  "openOODA-system/ooda-firewall": "1148a628bb7fbe987210c2bdcf26b6c8c505ab83",
+  "openOODA-system/ooda-firewall": "bb574300c9ba470899825109c521aaea16abfef6",
   "openOODA-system/ooda-firmware": "ce70b872306a365e4c5f6850f4bd737a3daf7b06",
   "openOODA-system/ooda-hardware": "edd7bf60a463277b23ba9240f33e45fc688e7b94",
   "openOODA-system/ooda-health": "7c99a8d065ee24bfbc9d5e0001f2eef9c4bea8c0",
