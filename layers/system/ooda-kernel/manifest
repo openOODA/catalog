@@ -1,9 +1,9 @@
 name=ooda-kernel
-version=0.29.1
+version=0.30.1
 caps=FsReadCap,FsWriteCap,EnvCap,FrameCap,DmaCap,MmioCap,IrqCap
 deps=ooda-standard
 payload=ooda-kernel.oo
 commit=
-sha256=8a65d99afb8a46c8bd38680e5e5eb5f1083a442d0b01d662a7a89d23822e47e3
+sha256=df66160b7837f562951bcb73ecc5f24b5afac825f2389afcf1aba0ec17e70147
 sig=
 description=openOODA Exokernel CPU & Memory Multiplexer (shared-memory OODA upcall scheduler, CSpace/CDT, badged IPC, W^X MMU/IOMMU, microVM/trace)
