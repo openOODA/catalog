@@ -1,6 +1,6 @@
 {
   "openOODA-apps/ooda-browser": "ad332f3c35f32a88e40f1f9b5c29e9700b11ab28",
-  "openOODA-apps/ooda-calculator": "23aea79fd0e66e10fc95c6be51787f14bfa46daf",
+  "openOODA-apps/ooda-calculator": "a050477df39ce610e12d12469b58a87c988aad90",
   "openOODA-apps/ooda-calendar": "57750e85e2dba45d491f5ea2171e9ad0c02001b9",
   "openOODA-apps/ooda-camera": "e3c4865bdeb0c5871a0e680cceb195ce9d2e45b2",
   "openOODA-apps/ooda-chat": "77b8ca7e4105a64f56546d6083bcfb9bd2923dc9",
@@ -25,7 +25,7 @@
   "openOODA-core/ooda-language": "6a1008338a0ded4e6138c06c832107a82ea4212e",
   "openOODA-core/ooda-package": "632efa54cd42dc581d5ea66223f48a9e1eb4aa7e",
   "openOODA-core/ooda-runtime": "9e76e2e6f67528227c81207d936aa077bccea463",
-  "openOODA-core/ooda-sign": "beca54131f200a612087b2fe054525f4fd312190",
+  "openOODA-core/ooda-sign": "ba4d123df8bc53c1ac77ad96707a5015d9a7a489",
   "openOODA-core/ooda-standard": "45f993065d86b2075011c1b638876bf0a1c70388",
   "openOODA-core/ooda-verify": "e164f89d77085d0acdd149860be2af68d6d2df93",
   "openOODA-core/ooda-version": "0ffda8f6ef12499896a2ef5ebd19288e3d4d6aa7",
@@ -38,8 +38,8 @@
   "openOODA-games/ooda-ski": "da8ec2a4ceedef42c81b3d631e19dc600e521e2f",
   "openOODA-games/ooda-strike": "21a501a51aad6487b9cf9e12f5560f3d08a909ca",
   "openOODA-games/ooda-voxel": "9bafa0b485af73e5c016be69672fd0572079c6c8",
-  "openOODA-system/ooda-archive": "d3f1b5bfebeb9d1f7ed3e186c389f1ed586116c7",
-  "openOODA-system/ooda-authority": "99f0e2b18761b75e6a83cd4311ee682e57a14093",
+  "openOODA-system/ooda-archive": "0111f69ca1a5ea198abada4d86c0b4afd4b47d4e",
+  "openOODA-system/ooda-authority": "5784f67db9148420d31d4cb2c2ace609e97af30c",
   "openOODA-system/ooda-boot": "d250dad361d3e0cad0dca97f278bcb0f2c415b34",
   "openOODA-system/ooda-bus": "460b84d90c25663e2b2fd688919601d8989ed43e",
   "openOODA-system/ooda-compositor": "9d0344a70a04fd5b687ae6d20142b69f66464920",
@@ -50,8 +50,8 @@
   "openOODA-system/ooda-database": "ffe29c5b5be467ec44a54a262d3bd67b7ee10cb3",
   "openOODA-system/ooda-drivers": "15cacf99aa61bc2b5cba175fbad52e3442a0b264",
   "openOODA-system/ooda-filesystem": "8ad11f1a257c9358b329f5d484d096e533ea3186",
-  "openOODA-system/ooda-firewall": "bb574300c9ba470899825109c521aaea16abfef6",
-  "openOODA-system/ooda-firmware": "ce70b872306a365e4c5f6850f4bd737a3daf7b06",
+  "openOODA-system/ooda-firewall": "1d24892bf9eea8fe973cf9a221731c5629b557db",
+  "openOODA-system/ooda-firmware": "158e1fb21f4cb14f7d9e046f83cc2d6c4c6ab01929fa3ac5785e24926eb30c2c",
   "openOODA-system/ooda-hardware": "edd7bf60a463277b23ba9240f33e45fc688e7b94",
   "openOODA-system/ooda-health": "7c99a8d065ee24bfbc9d5e0001f2eef9c4bea8c0",
   "openOODA-system/ooda-inference": "f6e3b7251fa63908b51f66f919c798ec0182762d",
@@ -65,5 +65,5 @@
   "openOODA-system/ooda-start": "dbffbb2551c1b6ae4cd7b70c943c7670ef2bbf4f",
   "openOODA-system/ooda-theme": "615708384748a4b6cb5772cbdfdb8c99e1da60ab",
   "openOODA-system/ooda-vault": "c8ce040a16b53d9db0ab8f56c8aae0e7bf5d1df1",
-  "openOODA-system/ooda-web": "2c4ce2a7c893bd20e913a9a360bccd5f08d3639e"
+  "openOODA-system/ooda-web": "0a0d97828db6d6a05b576f958f3be89e1ca53716"
 }
