@@ -1,9 +1,14 @@
 name=ooda-database
-version=0.4.6
-caps=FsRead,FsWrite,Net,Process
+version=0.4.7
+caps=FsRead,FsWrite,Net,Process,Time,Rand
 deps=ooda-standard
 payload=ooda-database.oo
 commit=
-sha256=738e97394ec10d7abce19501b274f6c1426b032351e47c7a8c69d69e0c593d0b
+sha256=23784d2e0d4116c66c99f5991e6b401cc196e297bd781eb6ad50579fc1dbe1bc
 sig=
+targets=linux,openooda
+sha256.linux=847b75bb6adb1d7dff06f3d7f0c26f77ba31b8b21a486674142079fde0560711
+sig.linux=87b1d3f23552776bc45be78b9175f85cd093e169f4f2666d92881431c87caf6b
+sha256.openooda=53609728b0814c404ff90dcf3d08f624dfd252c93006f6564abadb0c649c8bcf
+sig.openooda=bacb2f60e8e5c8044e178fce8f3843b06ccca39f455e16e8f22f6bfa307f6031
 description=Distributed database with embedded SQL engine and bounded key-value storage

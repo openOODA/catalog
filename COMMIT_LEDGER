@@ -47,7 +47,7 @@
   "openOODA-system/ooda-container": "1565c3f66e4333c3780f3677117b67e2940e797a",
   "openOODA-system/ooda-dashboard": "b34d413cb49638c2c1c74048367b380edb018564",
   "openOODA-system/ooda-data": "fed7e4c1d30468b6ea641b1bd92a3c25a48e83d1",
-  "openOODA-system/ooda-database": "89bfba0e47aaad4176c208137b6a07d0581416d7",
+  "openOODA-system/ooda-database": "d71ebe78fd3197b2f6b087accf4363fc5a8ba2c7",
   "openOODA-system/ooda-drivers": "15cacf99aa61bc2b5cba175fbad52e3442a0b264",
   "openOODA-system/ooda-filesystem": "bf682c9d3fe9aa1173522e4a72e0bc8723563d72",
   "openOODA-system/ooda-firewall": "1148a628bb7fbe987210c2bdcf26b6c8c505ab83",
