@@ -1,9 +1,9 @@
 name=ooda-network
-version=0.12.5
+version=0.13.0
 caps=Process,Bind,Tcp,Udp,FsRead,FsWrite,Env
 deps=ooda-standard
 payload=ooda-network.oo
 commit=
-sha256=2a65aaab520467ac3508d687369f640b9b647347d8dd3bd9a965a41e857ce4f2
+sha256=463492006c6faa59610c37a80b72c54fc92fcf17e327195bba4e0eaf2034568d
 sig=
 description=Unified network daemon, interface/routing/socket/DNS CLI tools, and PCAP inspector
