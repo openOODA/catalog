@@ -1,9 +1,14 @@
 name=ooda-bridge
-version=0.8.2
+version=0.9.0
 caps=FsRead,FsWrite,Process,Env,Tcp
 deps=ooda-standard
 payload=ooda-bridge.oo
 commit=
-sha256=843bf2c0b0b744ec8e2acf362b49f82ec9ca4f852a0062050d5c31264f4b2084
+sha256=707fd2ff3b4fef340ad561440d87f6764d029f26ad031fd4f3234f6e7e738497
 sig=
+targets=linux,openooda
+sha256.linux=75ee6ce177e01d9949fc6df27fe4d76ab47d57bb4aa2861d69a20731719ddc3e
+sig.linux=f6015505774310505403062bb750ca45679e6b3780f818143983b4eb4d23a04d
+sha256.openooda=b9c1b98efda7cc83e73a82411bd57c16c7acda0d97b14732fc00e6867166e1a8
+sig.openooda=95bb84577606cc147b1bbd91a825e3b0381d4a5ffa21c4f4e360d3b40c84e379
 description=Capability-gated Model Context Protocol (MCP) broker and AI tool bridge.
