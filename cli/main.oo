@@ -2,17 +2,17 @@
 //
 // Logline: Zero-ambient-authority CLI: verify recomputes every manifest, descriptor, index digest,
 //          group token, sums asset, and the index.sig oracle; sync re-derives the canonical tree.
-// Setup: FsReadCap bounds the walk; FsWriteCap is exercised only by sync; ootheme drives the cards.
+// Setup: FsReadCap bounds the walk; FsWriteCap is exercised only by sync; ooda-theme drives the cards.
 // Beats:
 //   1. verify — index row -> dir -> manifest -> payload -> digest plus the reverse dir->index
 //      bijection, group-token coverage, SHA256SUMS parity, and index.sig HMAC; exit 1 on any gap.
 //   2. sync — regenerates each payload descriptor + manifest via cat_descriptor and rewrites
 //      index + index.sig so the signed surfaces can never drift from the emitted bytes.
-//   3. about/theme — canonical capability card rendered through ooda-standard ootheme.
+//   3. about/theme — canonical capability card rendered through ooda-standard ooda-theme.
 
 import "ooda-standard/sec/hash/sha256.oo";
 import "ooda-standard/sec/mac/hmac.oo";
-import "ooda-standard/core/app/ui/ootheme.oo";
+import "ooda-standard/core/app/ui/theme.oo";
 import "core/cat_manifest.oo";
 import "core/cat_index.oo";
 import "core/cat_targets.oo";
@@ -24,7 +24,7 @@ fn cat_help() -> String {
         "usage: catalog <verify|sync|about|theme> [root]\n\n" +
         "  verify [root]   check index->dirs->manifests->payloads->digests, groups, sums, sig\n" +
         "  sync   [root]   regenerate descriptors, manifests, index, index.sig from index rows\n" +
-        "  theme <name>    render the about card in an ootheme palette\n" +
+        "  theme <name>    render the about card in an ooda-theme palette\n" +
         "  about           print the canonical capability card\n" +
         "  -h, --help      display this help and exit\n";
 }
@@ -48,12 +48,12 @@ fn cat_theme(args: List[String]) -> Int {
         i = i + 1;
     }
     if chars_len(tn) == 0 { tn = "ooda-dark"; }
-    if !ootheme_known(tn) {
+    if !theme_known(tn) {
         println("ERR unknown theme " + tn);
         return 2;
     }
-    let p: OoThemePalette = ootheme_resolve(tn);
-    println(ootheme_tui_frame(p, "catalog", "2.10.8", "catalog", "signed index verifier"));
+    let p: ThemePalette = theme_resolve(tn);
+    println(theme_tui_frame(p, "catalog", "2.10.8", "catalog", "signed index verifier"));
     return 0;
 }
 
@@ -76,7 +76,7 @@ fn cat_manifest_text(name: String, ver: String, caps: String, deps: String, sha:
 }
 
 fn cat_verify(fs: &FsReadCap, root: String) -> Int {
-    let ix: Result[String, String] = oo_read_file(fs, root + "/index");
+    let ix: Result[String, String] = ooda_read_file(fs, root + "/index");
     if ix.is_err() {
         println("FAIL index unreadable");
         return 2;
@@ -88,11 +88,11 @@ fn cat_verify(fs: &FsReadCap, root: String) -> Int {
     let miss: Int = cat_dirs_indexed(fs, root + "/layers", idx);
     println("index rows=" + n.to_string() + " conforming=" + n_ok.to_string() +
         " unindexed_dirs=" + miss.to_string());
-    let gr: Result[String, String] = oo_read_file(fs, root + "/groups.oot");
+    let gr: Result[String, String] = ooda_read_file(fs, root + "/groups.oot");
     let gs: String = match gr { Ok(s) => s, Err(_) => "" };
     let gok: Int = cat_groups_scan(fs, root + "/layers", gs);
     println("group coverage=" + gok.to_string() + "/" + n.to_string());
-    let sr: Result[String, String] = oo_read_file(fs, root + "/SHA256SUMS");
+    let sr: Result[String, String] = ooda_read_file(fs, root + "/SHA256SUMS");
     let ss: String = match sr { Ok(s) => s, Err(_) => "" };
     let sv: Int = cat_sums_scan(idx, ss);
     println("sums violations=" + sv.to_string());
@@ -101,7 +101,7 @@ fn cat_verify(fs: &FsReadCap, root: String) -> Int {
     let mut ti: Int = 0;
     while ti < list_len(tpkgs) {
         let td: String = list_get(tpkgs, ti);
-        let tr: Result[String, String] = oo_read_file(fs, td + "/manifest");
+        let tr: Result[String, String] = ooda_read_file(fs, td + "/manifest");
         if tr.is_err() { tv = tv + 1; }
         if tr.is_ok() {
             let tm: String = match tr { Ok(s) => s, Err(_) => "" };
@@ -110,7 +110,7 @@ fn cat_verify(fs: &FsReadCap, root: String) -> Int {
         ti = ti + 1;
     }
     println("target sums violations=" + tv.to_string());
-    let sigr: Result[String, String] = oo_read_file(fs, root + "/index.sig");
+    let sigr: Result[String, String] = ooda_read_file(fs, root + "/index.sig");
     let sigs: String = match sigr { Ok(s) => s, Err(_) => "" };
     let sig_ok: Bool = cat_sig_ok(idx, sigs);
     if sig_ok {
@@ -144,11 +144,11 @@ fn cat_sync_pkg(fs: &FsReadCap, fw: &FsWriteCap, lroot: String, f: List[String])
     let layer: String = list_get(parts, list_len(parts) - 2);
     let pay: String = cat_descriptor(name, layer, ver, caps, deps);
     let sha: String = sha256_hex(pay);
-    let omr: Result[String, String] = oo_read_file(fs, dir + "/manifest");
+    let omr: Result[String, String] = ooda_read_file(fs, dir + "/manifest");
     let oldman: String = match omr { Ok(s) => s, Err(_) => "" };
-    let w1: Result[Void, String] = oo_write_file(fw, dir + "/" + name + ".oo", pay);
+    let w1: Result[Void, String] = ooda_write_file(fw, dir + "/" + name + ".oo", pay);
     if w1.is_err() { return ""; }
-    let w2: Result[Void, String] = oo_write_file(fw, dir + "/manifest",
+    let w2: Result[Void, String] = ooda_write_file(fw, dir + "/manifest",
         cat_manifest_text(name, ver, caps, deps, sha, oldman));
     if w2.is_err() { return ""; }
     let mut nr: String = name + "|" + ver + "|" + caps + "|" + deps + "|" + sha;
@@ -157,7 +157,7 @@ fn cat_sync_pkg(fs: &FsReadCap, fw: &FsWriteCap, lroot: String, f: List[String])
 }
 
 fn cat_sync(fs: &FsReadCap, fw: &FsWriteCap, root: String) -> Int {
-    let ix: Result[String, String] = oo_read_file(fs, root + "/index");
+    let ix: Result[String, String] = ooda_read_file(fs, root + "/index");
     if ix.is_err() { return 2; }
     let idx: String = match ix { Ok(s) => s, Err(_) => "" };
     let rows: List[String] = cat_index_rows(idx);
@@ -179,9 +179,9 @@ fn cat_sync(fs: &FsReadCap, fw: &FsWriteCap, root: String) -> Int {
         n = n + 1;
         i = i + 1;
     }
-    let w3: Result[Void, String] = oo_write_file(fw, root + "/index", body);
+    let w3: Result[Void, String] = ooda_write_file(fw, root + "/index", body);
     if w3.is_err() { return 1; }
-    let w4: Result[Void, String] = oo_write_file(fw, root + "/index.sig",
+    let w4: Result[Void, String] = ooda_write_file(fw, root + "/index.sig",
         hmac_sha256("ooda-local-pm", body) + "\n");
     if w4.is_err() { return 1; }
     println("synced " + n.to_string() + " package entries");

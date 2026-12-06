@@ -37,9 +37,9 @@ fn t_refuse(fs: &FsReadCap) -> Int {
     p = t_expect(!cat_manifest_ok(fs, dir, "name=ooda\n"), "truncated manifest refused", p);
     let zeros: String = "0000000000000000000000000000000000000000000000000000000000000000";
     p = t_expect(!cat_body_sha(fs, dir, ".." + "/x", zeros), "traversal payload refused", p);
-    let r: Result[String, String] = oo_read_file(fs, ".." + "/.." + "/etc/" + "passwd");
+    let r: Result[String, String] = ooda_read_file(fs, ".." + "/.." + "/etc/" + "passwd");
     p = t_expect(r.is_err(), "traversal read refused", p);
-    let ix: Result[String, String] = oo_read_file(fs, "index");
+    let ix: Result[String, String] = ooda_read_file(fs, "index");
     let idx: String = match ix { Ok(s) => s, Err(_) => "" };
     let rows: List[String] = cat_index_rows(idx);
     let mut orow: String = "";
@@ -90,7 +90,7 @@ fn t_target_refusals(idx: String) -> Int {
 }
 
 pub fn main(fs: &FsReadCap, _args: List[String]) -> Result[Int, String] {
-    let ix: Result[String, String] = oo_read_file(fs, "index");
+    let ix: Result[String, String] = ooda_read_file(fs, "index");
     let idx: String = match ix { Ok(s) => s, Err(_) => "" };
     let p: Int = t_refuse(fs) + t_target_refusals(idx);
     if p == 17 {

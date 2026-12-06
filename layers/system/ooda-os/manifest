@@ -1,8 +1,15 @@
 name=ooda-os
-version=0.6.6
+version=0.7.1
 caps=FsRead,FsWrite,Process,Env,Time
 deps=ooda-standard
 payload=ooda-os.oo
 commit=
-sha256=87cf55ecd6c2fba9c04c79ba3e7091c9f0bd81fae91e72514e5c0869957c9578
+sha256=d9ede3489a992b8e79e00efedc531ffb57c36a948364cbd430fdbf672e14c145
 sig=
+targets=openooda,linux,windows
+sha256.openooda=8817ce8667fbe4263be0e2491e4c67cc1331fa969409fc017402deae2506e484
+sig.openooda=fe2b5f18cb7198d6c35d8336de57238e471d885bace1de1492dc77b3cd78e450
+sha256.linux=04e263e19714bc2a554a3e8ef6978dc8e8dbbd82d859fd2185ce66312fc94c6e
+sig.linux=27a3265ba78ab076d4a7f97cc5b619e5d16dafe758c7584d113056b805c3fc66
+sha256.windows=5903f0cbeb26a9f6779a794ce4cb654c79000a68998402c055d0ba26c1e1dd4b
+sig.windows=81b55cf7564b159c5eff93693e193b3e64d4012214342af9cb6b0c48d9150f16

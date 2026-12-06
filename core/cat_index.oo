@@ -79,7 +79,7 @@ pub fn cat_index_ok(fs: &FsReadCap, lroot: String, row: String) -> Bool {
         i = i + 1;
     }
     if hits != 1 { return false; }
-    let mr: Result[String, String] = oo_read_file(fs, dir + "/manifest");
+    let mr: Result[String, String] = ooda_read_file(fs, dir + "/manifest");
     if mr.is_err() { return false; }
     let man: String = match mr { Ok(s) => s, Err(_) => "" };
     if cat_field(man, "version") != list_get(f, 1) { return false; }
@@ -90,7 +90,7 @@ pub fn cat_index_ok(fs: &FsReadCap, lroot: String, row: String) -> Bool {
         if tp.is_err() { return false; }
     }
     if cat_field(man, "sha256") != sha || !cat_manifest_ok(fs, dir, man) { return false; }
-    let pr: Result[String, String] = oo_read_file(fs, dir + "/" + name + ".oo");
+    let pr: Result[String, String] = ooda_read_file(fs, dir + "/" + name + ".oo");
     if pr.is_err() { return false; }
     let pay: String = match pr { Ok(s) => s, Err(_) => "" };
     let parts: List[String] = str_split(dir, "/");

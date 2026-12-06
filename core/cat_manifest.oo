@@ -31,7 +31,7 @@ pub fn cat_tail(path: String) -> String {
 
 pub fn cat_body_sha(fs: &FsReadCap, dir: String, pay: String, sha: String) -> Bool {
     if str_contains(pay, "..") || chars_len(sha) != 64 { return false; }
-    let r: Result[String, String] = oo_read_file(fs, dir + "/" + pay);
+    let r: Result[String, String] = ooda_read_file(fs, dir + "/" + pay);
     if r.is_err() { return false; }
     let body: String = match r { Ok(s) => s, Err(_) => "" };
     return sha256_hex(body) == sha;
@@ -48,14 +48,14 @@ pub fn cat_manifest_ok(fs: &FsReadCap, dir: String, man: String) -> Bool {
 
 fn cat_layer_pkgs(fs: &FsReadCap, ldir: String, acc: List[String]) -> List[String] {
     let mut out: List[String] = acc;
-    let pkgs: List[String] = oo_fs_read_dir(fs, ldir);
+    let pkgs: List[String] = ooda_fs_read_dir(fs, ldir);
     let mut i: Int = 0;
     while i < list_len(pkgs) {
         let name: String = list_get(pkgs, i);
         i = i + 1;
         if name != "." && name != ".." && !str_starts_with(name, ".") {
             let p: String = ldir + "/" + name;
-            if oo_fs_is_dir(fs, p) { out = list_push(out, p); }
+            if ooda_fs_is_dir(fs, p) { out = list_push(out, p); }
         }
     }
     return out;
@@ -63,14 +63,14 @@ fn cat_layer_pkgs(fs: &FsReadCap, ldir: String, acc: List[String]) -> List[Strin
 
 pub fn cat_pkgs(fs: &FsReadCap, root: String) -> List[String] {
     let mut out: List[String] = list_new();
-    let layers: List[String] = oo_fs_read_dir(fs, root);
+    let layers: List[String] = ooda_fs_read_dir(fs, root);
     let mut i: Int = 0;
     while i < list_len(layers) {
         let name: String = list_get(layers, i);
         i = i + 1;
         if name != "." && name != ".." && !str_starts_with(name, ".") {
             let ldir: String = root + "/" + name;
-            if oo_fs_is_dir(fs, ldir) { out = cat_layer_pkgs(fs, ldir, out); }
+            if ooda_fs_is_dir(fs, ldir) { out = cat_layer_pkgs(fs, ldir, out); }
         }
     }
     return out;
@@ -94,7 +94,7 @@ pub fn cat_scan(fs: &FsReadCap, root: String) -> Int {
     let mut i: Int = 0;
     while i < list_len(pkgs) {
         let dir: String = list_get(pkgs, i);
-        let r: Result[String, String] = oo_read_file(fs, dir + "/manifest");
+        let r: Result[String, String] = ooda_read_file(fs, dir + "/manifest");
         if r.is_err() { return 0 - 1; }
         let man: String = match r { Ok(s) => s, Err(_) => "" };
         if cat_manifest_ok(fs, dir, man) { ok = ok + 1; }

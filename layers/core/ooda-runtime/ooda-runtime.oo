@@ -16,7 +16,7 @@ pub fn cat_layer() -> String {
 }
 
 pub fn cat_version() -> String {
-    return "6.6.1";
+    return "6.7.2";
 }
 
 pub fn cat_caps() -> String {
