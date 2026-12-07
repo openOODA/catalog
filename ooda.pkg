@@ -1,5 +1,5 @@
 name=catalog
-version=2.12.0
+version=2.13.3
 layer=openOODA
 category=Registry
 tags=index,manifest,groups,signing,verify,packages,layers,registry

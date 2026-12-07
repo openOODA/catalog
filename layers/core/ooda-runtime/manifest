@@ -1,12 +1,12 @@
 name=ooda-runtime
-version=6.7.3
+version=6.8.0
 caps=FsRead,Env
 deps=ooda-standard
 payload=ooda-runtime.oo
 commit=
-sha256=87df0c0cf202368805bd7fdb3796fd530875e60db5792199bd96eb7e740a2052
+sha256=a65c8d71f3554ad3ed5b5a09c5fc1bb022ef915a704c67fe4fa0f98fe238abc7
 sig=
 targets=linux
-sha256.linux=4036fe24416c72e7638f9dc2613676f6df259dee659def66bac2def8ae033abf
-sig.linux=4322a3e3fe8ad644e6a1cf1933e1d1d12a76735847658a70fb9adfdd3ed2ccaa
+sha256.linux=064854ca357d6c9c33ed9983ce8f4cef9fa2b1faa25fadd4164bff689ee87910
+sig.linux=8c6e7d06ebb88b05bdacc119a27f3bae32185a362148ef1c1436f4b3cd23315a
 description=Zero-ambient-authority native runtime library (libooda-runtime.a) with capability locks and 27-syscall ABI.
