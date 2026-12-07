@@ -65,5 +65,6 @@
   "openOODA-system/ooda-start": "dbffbb2551c1b6ae4cd7b70c943c7670ef2bbf4f",
   "openOODA-system/ooda-theme": "615708384748a4b6cb5772cbdfdb8c99e1da60ab",
   "openOODA-system/ooda-vault": "c8ce040a16b53d9db0ab8f56c8aae0e7bf5d1df1",
-  "openOODA-system/ooda-web": "0a0d97828db6d6a05b576f958f3be89e1ca53716"
+  "openOODA-system/ooda-web": "0a0d97828db6d6a05b576f958f3be89e1ca53716",
+  "openOODA-games/ooda-parcel": "a13d34564a2253f22365e7d02f5aaefe0d2e10f5"
 }

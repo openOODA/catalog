@@ -1,6 +1,6 @@
 # `@openOODA/catalog`
 
-Cryptographically signed package index (`68` packages across 4 layers) queried by `ooda-package`. See **[openooda.org](https://openooda.org)** and **[github.com/openOODA](https://github.com/openOODA)**.
+Cryptographically signed package index (`69` packages across 4 layers) queried by `ooda-package`. See **[openooda.org](https://openooda.org)** and **[github.com/openOODA](https://github.com/openOODA)**.
 
 ```sh
 ooda-package search <query>
