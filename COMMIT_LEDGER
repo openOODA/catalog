@@ -26,7 +26,7 @@
   "openOODA-core/ooda-package": "76041a9c30ca53442e749d5da53387c58ac8044e",
   "openOODA-core/ooda-runtime": "97b0ce452a4b4cb776774413576c5e00c0e06697",
   "openOODA-core/ooda-sign": "ba4d123df8bc53c1ac77ad96707a5015d9a7a489",
-  "openOODA-core/ooda-standard": "45f993065d86b2075011c1b638876bf0a1c70388",
+  "openOODA-core/ooda-standard": "a258af32fbdfe3032a255882ff42ebcd6524df9e",
   "openOODA-core/ooda-verify": "e164f89d77085d0acdd149860be2af68d6d2df93",
   "openOODA-core/ooda-version": "0ffda8f6ef12499896a2ef5ebd19288e3d4d6aa7",
   "openOODA-games/ooda-arcade": "6a784c1d0a91dc96074b146ef7138735bcdc7691",
