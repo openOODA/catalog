@@ -16,7 +16,7 @@
 @system = ooda-2d ooda-3d ooda-archive ooda-authority ooda-boot ooda-bus ooda-compositor ooda-connect ooda-container ooda-dashboard ooda-data ooda-database ooda-drivers ooda-filesystem ooda-firewall ooda-firmware ooda-hardware ooda-health ooda-inference ooda-kernel ooda-network ooda-panel ooda-portal ooda-screensaver ooda-settings ooda-os ooda-shell ooda-start ooda-theme ooda-vault ooda-web
 @apps = ooda-browser ooda-calculator ooda-calendar ooda-camera ooda-chat ooda-clock ooda-code ooda-files ooda-flasher ooda-frame ooda-media ooda-notepad ooda-office ooda-passwords ooda-photos ooda-remote ooda-screenshot ooda-software ooda-studio ooda-terminal
 @games = ooda-arcade ooda-capella ooda-commander ooda-engine ooda-island ooda-parcel ooda-retro ooda-ski ooda-strike ooda-voxel
-@default = ooda ooda-compiler ooda-runtime ooda-standard ooda-package ooda-verify ooda-language ooda-theme ooda-frame ooda-software ooda-2d ooda-3d
+@default = ooda ooda-compiler ooda-runtime ooda-standard ooda-package ooda-verify ooda-language ooda-theme ooda-frame ooda-software ooda-2d ooda-3d ooda-connect
 @desktop-apps = ooda-terminal ooda-files ooda-camera ooda-code ooda-settings ooda-vault ooda-dashboard
 @ai = ooda-inference
 @os = ooda-os ooda-flasher
