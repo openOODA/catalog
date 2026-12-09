@@ -1,5 +1,4 @@
 {
-  "openOODA-apps/ooda-browser": "ad332f3c35f32a88e40f1f9b5c29e9700b11ab28",
   "openOODA-apps/ooda-calculator": "a050477df39ce610e12d12469b58a87c988aad90",
   "openOODA-apps/ooda-calendar": "57750e85e2dba45d491f5ea2171e9ad0c02001b9",
   "openOODA-apps/ooda-camera": "e3c4865bdeb0c5871a0e680cceb195ce9d2e45b2",
@@ -8,9 +7,7 @@
   "openOODA-apps/ooda-code": "064c98cfc4e9e715949ea08a54662d4ce793aba1",
   "openOODA-apps/ooda-files": "2115656938819bc6348bf300f7f2148f48c440d5",
   "openOODA-apps/ooda-flasher": "1f09c409102d918ff9b77d1a7b897ef37e1dc555",
-  "openOODA-apps/ooda-media": "a776b4351f3e1e74ceabd91b5907e18feb944568",
   "openOODA-apps/ooda-notepad": "c4d15d03cd538aa0a116bdb41f718dee82e19aa8",
-  "openOODA-apps/ooda-office": "0fcaddf6bc8e9e2ec662ed74a7c43eb7da77a7a6",
   "openOODA-apps/ooda-passwords": "813d8d49c100f1b6a4ac426e2b8983416453492f",
   "openOODA-apps/ooda-photos": "e4082d5a589a7925ee9d2f44761689eb9660621a",
   "openOODA-apps/ooda-remote": "e1595d58ad47c2f9037355af0f1fa033ef5aa813",
