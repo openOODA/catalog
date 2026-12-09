@@ -10,7 +10,6 @@ ooda-camera|0.6.5|FsRead,FsWrite,Fs,Process,Env,Time,Frame,Ffi|ooda-standard|72a
 ooda-capella|0.1.5|FsWrite,Fs,Process,Env,Ffi,Time,Thread|ooda-standard|1cd3fb2f05f869331c4f0f56fa3bd704875179a551a26bb84f5814cb48155089|openooda,linux,windows
 ooda-chat|0.5.1|FsRead,FsWrite,Process,Env,Frame|ooda-standard|d8976504c1dad4aa78369c71d49eaddb78f9b02bd852b63892a5d6f20b186fd4|openooda,linux,windows
 ooda-clock|0.1.5|FsRead,FsWrite,Fs,Process,Env,Time,Ffi|ooda-standard|cf7e90dc1a4c9d29d107997b46a48afabbe280f5e6d0d792ec2e34d2fcda7ca4|openooda,linux,windows
-ooda-code|0.3.4|FsRead,FsWrite,Process,Env,Net,Ffi,Time|ooda-standard|747c901cb17d00ecff2d62e3221609cd676f242a2b53a94092d544988f6c45a7|openooda,linux,windows
 ooda-compiler|0.44.0|FsRead,FsWrite,Process,Env,Arena,CompilerRead|ooda-standard|614a04c7425d8af12c6ac7f63d04a7517708a6b2bda648a7ed238c3fa3eab571|linux
 ooda-compositor|1.4.1|Process,FsRead,FsWrite,Env,Bind,Fs,Ffi,Gpu|ooda-standard|67e0100b752e998dcb890671e5be90271f12ca15e128cb4645ca37cdabebe53f|openooda,linux,windows
 ooda-connect|0.12.0|FsRead,FsWrite,Tcp,Bind,Process,Rand,Env|ooda-standard|3a42e3f599ade129126ea8f8ad34b77060e3a6e17e8307c6208aa4acddb3933f|openooda,linux,windows
