@@ -6,7 +6,7 @@
 # product package across the 4 product organizations (@core, @system, @apps,
 # @games; 61 packages total). `@desktop` / `@workstation` install the full
 # OS + userland stack.
-# install.sh and ooda-package expand these names against the release pool at
+# ooda-install and ooda-package expand these names against the release pool at
 # https://github.com/openOODA/install/releases/latest/download/ — group
 # membership selects binaries, not catalog folders. Layer directories
 # (layers/{core,system,apps,games}/) hold the package manifests; this file is
