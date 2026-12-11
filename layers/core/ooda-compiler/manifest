@@ -1,12 +1,12 @@
 name=ooda-compiler
-version=0.44.0
+version=0.44.1
 caps=FsRead,FsWrite,Process,Env,Arena,CompilerRead
 deps=ooda-standard
 payload=ooda-compiler.oo
 commit=
-sha256=614a04c7425d8af12c6ac7f63d04a7517708a6b2bda648a7ed238c3fa3eab571
+sha256=c86f00ffdb531f5c94857d8181eb2909ee8db1a56fa0767b0d1ba8b8a837befa
 sig=
 targets=linux
 sha256.linux=1fab3b6d6c1c7121ca46a7d22bfde228cc42b804b19098af660c2bf8d02cbc8f
-sig.linux=f4aa443bd70e290a533d46aea5198552a2d87d8bbf7b32c242b311478d1f6048
+sig.linux=f83c79118e0325cd968520ebb4f5564b67d9a6bd828b26c615a6b1dd19fb23fb
 description=Native .oo language compiler targeting Linux x86_64 and x86_64-openooda via LLVM.

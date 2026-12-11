@@ -1,12 +1,12 @@
 name=ooda-parcel
-version=0.1.0
+version=0.1.1
 caps=FsRead,FsWrite,Fs,Process,Env,Ffi,Time,Alloc
 deps=ooda-standard
 payload=ooda-parcel.oo
 commit=
-sha256=9f7e14fad75a2046a2b2fb226a00cab7bd8bdf3c6e7d56021567c28c480c8a9b
+sha256=2cad0419598e34cc5e88f8ea67744cf8a5230476d0a533d4c432433509ee25e7
 sig=
 targets=linux
 sha256.linux=576f62d9526f5c33f3d2433cc5a2d50e0948ee73490c6fd67dfeb7f2976470bc
-sig.linux=cc35a2c6aef7a96272836a7e99cff17e43976c6477c8915c123a61ee071ae997
+sig.linux=cf4ae3b17d32598bde40332ad945edab0b6782253faa07cabe9cfd2994f316cf
 description=Parcel Run: Golden Hour Shift - top-down 2.5D suburban drone delivery with a tethered parcel and a golden hour diorama

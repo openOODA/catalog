@@ -1,9 +1,9 @@
 name=ooda-standard
-version=2.31.2
+version=2.41.2
 caps=
 deps=
 payload=ooda-standard.oo
 commit=
-sha256=087ab6db3c630418357dbe7263a9ccfb3c7d6155eff078c2dea384895fe9761a
+sha256=70e47d52e0dd6182841a1b9f4fc6aed4e8fb366ca9a7b85a806cc3ebcce7b023
 sig=
 description=Core openOODA standard library providing crypto, networking, filesystem, Wayland UI, and data primitives.
