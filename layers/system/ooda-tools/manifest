@@ -1,8 +1,8 @@
-name=ooda-data
+name=ooda-tools
 version=0.5.5
 caps=FsRead,FsWrite,Process,Env,Time,Rand
 deps=ooda-standard
-payload=ooda-data.oo
+payload=ooda-tools.oo
 commit=
 sha256=ea744b2bbfd4302a2d3b8f8bfd4ad5f7cd1ef0c215fc723a2a79bc4189a8d8e2
 sig=

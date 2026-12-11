@@ -13,10 +13,10 @@
 # the install-time selection contract.
 
 @core = ooda ooda-bridge ooda-compiler ooda-interface ooda-language ooda-package ooda-runtime ooda-sign ooda-standard ooda-verify ooda-version
-@system = ooda-2d ooda-3d ooda-archive ooda-authority ooda-boot ooda-bus ooda-compositor ooda-connect ooda-container ooda-dashboard ooda-data ooda-database ooda-drivers ooda-filesystem ooda-firewall ooda-firmware ooda-hardware ooda-health ooda-inference ooda-kernel ooda-network ooda-panel ooda-portal ooda-screensaver ooda-settings ooda-os ooda-shell ooda-start ooda-theme ooda-vault ooda-web
+@system = ooda-archive ooda-authority ooda-boot ooda-bus ooda-compositor ooda-connect ooda-container ooda-dashboard ooda-tools ooda-database ooda-drivers ooda-filesystem ooda-firewall ooda-firmware ooda-hardware ooda-health ooda-inference ooda-kernel ooda-network ooda-panel ooda-portal ooda-screensaver ooda-settings ooda-os ooda-shell ooda-start ooda-theme ooda-vault ooda-web
 @apps = ooda-calculator ooda-calendar ooda-camera ooda-chat ooda-clock ooda-files ooda-flasher ooda-frame ooda-notepad ooda-passwords ooda-photos ooda-remote ooda-screenshot ooda-software ooda-studio ooda-terminal
 @games = ooda-capella ooda-engine ooda-island ooda-parcel ooda-ski ooda-voxel
-@default = ooda ooda-compiler ooda-runtime ooda-standard ooda-package ooda-verify ooda-language ooda-theme ooda-frame ooda-software ooda-2d ooda-3d ooda-connect
+@default = ooda ooda-compiler ooda-runtime ooda-standard ooda-package ooda-verify ooda-language ooda-theme ooda-frame ooda-software ooda-tools ooda-connect
 @desktop-apps = ooda-terminal ooda-files ooda-camera ooda-settings ooda-vault ooda-dashboard
 @ai = ooda-inference
 @os = ooda-os ooda-flasher
