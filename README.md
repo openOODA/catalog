@@ -19,7 +19,7 @@ catalog --help
 ```sh
 make verify && make build && make test && make det
 ```
-- **Targets**: `openooda,linux` (`linux` static `0 NEEDED`/`0 INTERP`; `openooda`)
+- **Targets**: `none` (`ooda.pkg` omits `targets=`; `linux` static ELF)
 - **Capabilities (`CapReg64`)**: `FsRead,FsWrite` · **Purity**: `pure .oo` (`x86_64-openooda`)
 - **Manifest**: [`ooda.pkg`](ooda.pkg) · **Docs**: [`AGENTS.md`](AGENTS.md)
 - **Links**: [openooda.org](https://openooda.org) · [Issues](https://github.com/openOODA/openOODA/issues) · [LICENSE](LICENSE)
