@@ -16,7 +16,7 @@
   "openOODA-apps/ooda-terminal": "c08d76671a78a4bd30ff6feaeb2152942e0768e3",
   "openOODA-core/ooda": "0996c28cb49819c1c4ba10e003761f71b811c204",
   "openOODA-core/ooda-bridge": "a9f62536537cb0456df8896fcc55ed8ca71d6738",
-  "openOODA-core/ooda-compiler": "f15162a6cdaf5f11310f821491c6094ab451d22d",
+  "openOODA-core/ooda-compiler": "3e024d2a71ccad34d4a7068effd22addbf0b4add",
   "openOODA-core/ooda-interface": "8bda21bfb38cadcf3344e7154d85ddb41e652e8b",
   "openOODA-core/ooda-language": "6a1008338a0ded4e6138c06c832107a82ea4212e",
   "openOODA-core/ooda-package": "75a228c3a5bee9080c3ee085ff9a665e3a5dfe47",
