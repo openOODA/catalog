@@ -20,7 +20,7 @@
   "openOODA-core/ooda-interface": "8bda21bfb38cadcf3344e7154d85ddb41e652e8b",
   "openOODA-core/ooda-language": "6a1008338a0ded4e6138c06c832107a82ea4212e",
   "openOODA-core/ooda-package": "75a228c3a5bee9080c3ee085ff9a665e3a5dfe47",
-  "openOODA-core/ooda-runtime": "97b0ce452a4b4cb776774413576c5e00c0e06697",
+  "openOODA-core/ooda-runtime": "eb69aa510f60e2fa6935fc42306bf658cea80d7a",
   "openOODA-core/ooda-sign": "ba4d123df8bc53c1ac77ad96707a5015d9a7a489",
   "openOODA-core/ooda-standard": "a258af32fbdfe3032a255882ff42ebcd6524df9e",
   "openOODA-core/ooda-verify": "e164f89d77085d0acdd149860be2af68d6d2df93",
