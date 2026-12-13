@@ -1,9 +1,9 @@
 ooda|2.22.6|FsRead,FsWrite,Process,Env,Time,Alloc,Thread|ooda-standard|83b847f678d10de19897baa3cebdf356fa3635d21deb45fade569931a92dfd32|openooda,linux,windows
 ooda-archive|0.3.8|FsRead,FsWrite,Process,Env,Time,Rand|ooda-standard|6e6649c9c38cf4c7e202ca6600d35232bdf68ee9a24a1f158f4f231a5001d492|openooda,linux,windows
-ooda-authority|0.9.1|Process,FsRead,FsWrite,Env|ooda-standard|faec97e647fa0eecf858cce9876d0f98d011e3b189fdf247be1f9b4f43807f7c|openooda,linux,windows
+ooda-authority|0.9.1|Process,FsRead,FsWrite,Env|ooda-standard|2a94703468780711ecb24e3e49b135f2e2d9a2fddb829db039f71583e180c218|openooda,linux,windows
 ooda-boot|0.17.3|FsReadCap,FsWriteCap,EnvCap,FrameCap,DmaCap,TpmCap,BlockCap,SignCap|ooda-standard|dc4023103ad40da454053cf58dfd22d5cf2031f4d77dc19565abda4ecb2430ee|openooda,linux,windows
 ooda-bridge|0.9.1|FsRead,FsWrite,Process,Env,Tcp|ooda-standard|4676b9beb11a93a23307aa03f9d1ee62fd404e3c73c457f92019cc76ce11f9ae|openooda,linux,windows
-ooda-bus|0.19.2|Process,Bind,Tcp,FsRead,FsWrite|ooda-standard|1550128e78a740cd27b1539e0146a5eeac5879b8e6c1ddce710692f306702650|openooda,linux,windows
+ooda-bus|0.19.2|Process,Bind,Tcp,FsRead,FsWrite|ooda-standard|7f9ddb53d48539dd65d3f80b8a3cfc649712372da7dd9edbabab61f488793a04|openooda,linux,windows
 ooda-calculator|0.4.3|FsRead,FsWrite,Fs,Process,Env,Ffi|ooda-standard|c3b3a5209f10fa73a3b92708d2c6de585d72c13be02c0bcfa7894eafb0b316f6|openooda,linux,windows
 ooda-calendar|0.1.6|FsRead,FsWrite,Fs,Process,Env,Time,Ffi|ooda-standard|9c0f69258bd6a0bc64e59a6bcf519e2c03b3782d136e281a2b94ca353917a244|openooda,linux,windows
 ooda-camera|0.7.1|FsRead,FsWrite,Fs,Process,Env,Time,Frame,Ffi|ooda-standard|74c9d70325b7e3a8434a91f4927f2cea66b1d00c1cc6e7b23addc23bedbdf9c1|openooda,linux,windows
