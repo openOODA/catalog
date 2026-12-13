@@ -59,6 +59,6 @@ ooda-vault|0.8.3|FsRead,FsWrite,Process,Env,Rand|ooda-standard|bc46fd836f77590ad
 ooda-verify|1.6.3|FsRead,FsWrite,Env,Process|ooda-standard|86e1758f199eaa7ea2eae755caebaaa60c34ded3c41357d3882cbd334126812f|openooda,linux,windows
 ooda-version|0.3.3|FsRead,FsWrite,Net,Tcp,Process,Env,Time|ooda-standard|8bd7c9d376c88dc20132bb35a084496d4f10d63490d745b3257545a22916407f|openooda,linux,windows
 ooda-voxel|0.3.5|FsRead,FsWrite,Fs,Process,Env,Ffi,Time,Alloc|ooda-standard|a8581cae9ab6b45ae08045b54c356a0f02626c214892943b19f4a69c3059f445|openooda,linux,windows
-ooda-web|0.8.5|Net,Tcp,Bind,FsRead,FsWrite,Process,Time,Env|ooda-standard|94db8680e9017681371cd76d6a7b1c8f76892a6333e00b6d6e865ac055882d0c|openooda,linux,windows
+ooda-web|0.8.5|Net,Tcp,Bind,FsRead,FsWrite,Process,Time,Env|ooda-standard|ba594175030448306f216e12c108df64256be4cdad84dfdacb1e0a923a0d26a2|openooda,linux,windows
 ooda-2d|0.1.0|FsRead,FsWrite,Process,Env|ooda-standard|2ab18d29258058f36d1bdb0bad9afecc9d71328e2b0da96f64f7b4d40388e976|openooda,linux,windows
 ooda-3d|0.1.0|FsRead,FsWrite,Process,Env|ooda-standard|eb04a7de843d48683fe2a0bc69c4c7de421a0a6bf42e15234cd85a0c145ae208|openooda,linux,windows
