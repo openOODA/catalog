@@ -18,7 +18,7 @@ ooda-dashboard|1.2.0|Tcp,Bind,FsRead,FsWrite,Fs,Process,Env,Ffi,Rand,Time|ooda-s
 ooda-tools|0.5.6|FsRead,FsWrite,Process,Env,Time,Rand|ooda-standard|5225c2f88389f11859a78565367617b5ed32c0bef1aa280579567714b37088fa|openooda,linux,windows
 ooda-database|0.5.2|FsRead,FsWrite,Net,Process,Time,Rand|ooda-standard|f520fbe6f145010afa9e3250b7abfb5f3f3eaef3f79388928a6692601c20b41c|openooda,linux,windows
 ooda-drivers|0.22.2|FsRead,FsWrite,Dma,Mmio,Pci,Irq,Usb,Frame,Rand|ooda-standard|a72c893018b529c646c202728f3ea8c7b5fc4d96e0650e79ae22fe3ce644cda8|openooda,linux,windows
-ooda-engine|0.3.8|FsRead,FsWrite,Process,Env|ooda-standard|833399f0d9254bebf11b0b1b6b50cafb5b9cc96f77415b5939c2d60bdc8c4516|openooda,linux,windows
+ooda-engine|0.3.8|FsRead,FsWrite,Process,Env|ooda-standard|746da16dd820f140369799b3f8aa50e4e84805e74732522259cc757f5848438b|openooda,linux,windows
 ooda-files|0.8.8|Process,FsRead,FsWrite,Fs,Env,Rand,Ffi,Tcp,Bind|ooda-standard|8c5b0143495b84aedb6c2c12b6944a7f5fd46bc2d62102c038f5993d6c84f853|openooda,linux,windows
 ooda-filesystem|0.12.5|Process,FsRead,FsWrite,Env,Time,Rand|ooda-standard|81c94ff6a0a248956ebf66d4c841a5e04bd171deed10afd7db9d714b0f5060f5|openooda,linux,windows
 ooda-firewall|0.11.4|FsRead,FsWrite,Process,Env,Time,Net,Alloc|ooda-standard|fc08fe2df93ffd70ef157df0cdada3e543ed2caa8241bc5af254a5fb687550f4|openooda,linux,windows
