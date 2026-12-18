@@ -10,7 +10,7 @@
 //   4. cat_index_scan + cat_dirs_indexed prove both directions of the index bijection.
 //   5. cat_groups_scan proves every package token sits in its layer group line; cat_sums_scan proves
 //      every package names exactly one SHA256SUMS asset and no retired or foreign asset survives.
-//   6. cat_sig_ok re-derives the HMAC-SHA256 index.sig oracle tag over the index body.
+//   6. cat_sig_ok verifies the minisign Ed25519 signature against registry.pub.
 
 import "ooda-standard/sec/hash/sha256.oo";
 import "core/minisign.oo";

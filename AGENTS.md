@@ -11,7 +11,7 @@ surface that binds them.
 
 ## Exact Boundary
 
-`catalog` owns exactly these 17 root entries, and nothing else:
+`catalog` owns exactly these 18 root entries, and nothing else:
 
 - `AGENTS.md`, `README.md`, `LICENSE`, `Makefile`, `ooda.pkg`, `anchor.oo` — repo surface.
 - `COMMIT_LEDGER` — canonical commit SHA map across all 66 product repos.
@@ -23,8 +23,8 @@ surface that binds them.
 - `SHA256SUMS` — master checksums mirrored from the published `install@hub` release assets.
 - `promotion.oot` — stable channel promotion ledger for hub releases.
 - `layers/` — exactly 4 layer dirs (`core/`, `system/`, `apps/`, `games/`), `<pkg>/{manifest,<pkg>.oo}` per package.
-- `cli/main.oo` — the `catalog` binary (`verify`, `sync`, `theme`, `about`).
-- `core/cat_manifest.oo`, `core/cat_index.oo`, `core/cat_targets.oo`, `core/sums_sib.oo` — manifest + index conformance checkers.
+- `cli/main.oo`, `cli/about.oo`, `cli/sync.oo` — the `catalog` binary (`verify`, `sync`, `theme`, `about`).
+- `core/cat_manifest.oo`, `core/cat_index.oo`, `core/cat_targets.oo`, `core/sums_sib.oo`, `core/blake2b.oo`, `core/minisign.oo`, `core/minisign_sign.oo` — manifest/index conformance checkers and Ed25519 minisign verification/signing.
 - `tests/` — the lean 2-file suite (`test_functional.oo`, `test_refusal.oo`).
 
 Out of scope: package implementations, upstream `dist/` binaries, release

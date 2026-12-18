@@ -5,7 +5,7 @@
 // Setup: FsReadCap bounds the walk; FsWriteCap is exercised only by sync; ooda-theme drives the cards.
 // Beats:
 //   1. verify — index row -> dir -> manifest -> payload -> digest plus the reverse dir->index
-//      bijection, group-token coverage, SHA256SUMS parity, and index.sig HMAC; exit 1 on any gap.
+//      bijection, group-token coverage, SHA256SUMS parity, and minisign Ed25519 sigs; exit 1 on any gap.
 //   2. sync — regenerates each payload descriptor + manifest via cat_descriptor and rewrites
 //      index + index.sig so the signed surfaces can never drift from the emitted bytes.
 //   3. about/theme — canonical capability card rendered through ooda-standard ooda-theme.
