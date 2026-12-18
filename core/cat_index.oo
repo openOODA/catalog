@@ -13,7 +13,7 @@
 //   6. cat_sig_ok re-derives the HMAC-SHA256 index.sig oracle tag over the index body.
 
 import "ooda-standard/sec/hash/sha256.oo";
-import "ooda-standard/sec/mac/hmac.oo";
+import "core/minisign.oo";
 import "core/cat_manifest.oo";
 import "core/cat_targets.oo";
 import "core/sums_sib.oo";
@@ -212,6 +212,9 @@ pub fn cat_sums_scan(idx_src: String, sums_src: String) -> Int {
     return v;
 }
 
-pub fn cat_sig_ok(idx_src: String, sig_src: String) -> Bool {
-    return hmac_sha256("ooda-local-pm", idx_src) == str_trim(sig_src);
+pub fn cat_sig_ok(pub_src: String, msg_src: String, sig_src: String) -> Bool {
+    if chars_len(str_trim(pub_src)) == 0 || chars_len(str_trim(sig_src)) == 0 {
+        return false;
+    }
+    return pm_minisign_verify(pub_src, msg_src, sig_src);
 }

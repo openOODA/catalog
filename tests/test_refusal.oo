@@ -60,15 +60,16 @@ fn t_refuse(fs: &FsReadCap) -> Int {
     let bad_piggy: String = zeros + "  ooda-bogus-linux-x86_64\n";
     p = t_expect(cat_sums_scan(idx, fake_sums) > 0 && cat_sums_scan(idx, bad_sib) > 0 &&
         cat_sums_scan(idx, bad_piggy) > 0, "stale and unauthorized sums assets refused", p);
-    p = t_expect(!cat_sig_ok(idx, zeros), "forged index.sig refused", p);
+    let pubr: Result[String, String] = ooda_read_file(fs, "registry.pub");
+    let pubs: String = match pubr { Ok(s) => s, Err(_) => "" };
+    p = t_expect(!cat_sig_ok(pubs, idx, zeros), "forged index.sig refused", p);
+    p = t_expect(!cat_sig_ok("", idx, zeros), "missing pubkey refused", p);
     return p;
 }
 
 fn t_valid_target_man() -> String {
     let z: String = "0000000000000000000000000000000000000000000000000000000000000000";
-    let asset: String = cat_target_asset("ooda", "linux");
-    return "name=ooda\nversion=1.0.0\ntargets=linux\nsha256.linux=" + z + "\n" +
-        "sig.linux=" + cat_target_sig("ooda", "1.0.0", asset, z) + "\n";
+    return "name=ooda\nversion=1.0.0\ntargets=linux\nsha256.linux=" + z + "\n";
 }
 
 fn t_target_refusals(idx: String) -> Int {
@@ -77,10 +78,10 @@ fn t_target_refusals(idx: String) -> Int {
     let base: String = "name=ooda\nversion=1.0.0\n";
     p = t_expect(!cat_targets_manifest_ok(base + "targets=darwin\n"), "unknown target refused", p);
     p = t_expect(!cat_targets_manifest_ok(base + "targets=linux,linux\n"), "duplicate target refused", p);
-    let missing: String = base + "targets=linux\nsig.linux=" + z + "\n";
+    let missing: String = base + "targets=linux\n";
     p = t_expect(!cat_targets_manifest_ok(missing), "missing target sha256 refused", p);
-    let forged: String = base + "targets=linux\nsha256.linux=" + z + "\nsig.linux=" + z + "\n";
-    p = t_expect(!cat_targets_manifest_ok(forged), "forged target sig refused", p);
+    let badhex: String = base + "targets=linux\nsha256.linux=zzzz\n";
+    p = t_expect(!cat_targets_manifest_ok(badhex), "bad target sha256 refused", p);
     let man: String = t_valid_target_man();
     let badsums: String = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff  ooda-linux-x86_64\n";
     p = t_expect(!cat_target_verify_sums(man, badsums), "mismatched target sums refused", p);
@@ -93,10 +94,10 @@ pub fn main(fs: &FsReadCap, _args: List[String]) -> Result[Int, String] {
     let ix: Result[String, String] = ooda_read_file(fs, "index");
     let idx: String = match ix { Ok(s) => s, Err(_) => "" };
     let p: Int = t_refuse(fs) + t_target_refusals(idx);
-    if p == 17 {
-        println("PASS: refusal suite (17/17 assertions)");
+    if p == 18 {
+        println("PASS: refusal suite (18/18 assertions)");
         return Ok(0);
     }
-    println("FAIL: refusal suite (" + p.to_string() + "/17 assertions)");
+    println("FAIL: refusal suite (" + p.to_string() + "/18 assertions)");
     return Ok(2);
 }

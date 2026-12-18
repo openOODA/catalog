@@ -16,7 +16,8 @@ surface that binds them.
 - `AGENTS.md`, `README.md`, `LICENSE`, `Makefile`, `ooda.pkg`, `anchor.oo` — repo surface.
 - `COMMIT_LEDGER` — canonical commit SHA map across all 66 product repos.
 - `index` — one `name|version|caps|deps|sha256` row per active package (66 rows).
-- `index.sig` — HMAC-SHA256 (`ooda-local-pm`) over the `index` body bytes.
+- `index.sig` — minisign Ed25519 signature over `index` (verified against `registry.pub`).
+- `SHA256SUMS.sig` — minisign Ed25519 signature over `SHA256SUMS` (verified against `registry.pub`).
 - `registry.pub` — registry verification public key (minisign).
 - `groups.oot` — `@group` selection profiles (`@core @system @apps @games @desktop @workstation @all`).
 - `SHA256SUMS` — master checksums mirrored from the published `install@hub` release assets.

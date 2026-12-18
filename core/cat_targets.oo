@@ -1,17 +1,15 @@
 // # Catalog Multi-Target Artifact Checker
 //
-// Logline: Parse declared package targets, verify their per-target sha256 + HMAC signature fields,
+// Logline: Parse declared package targets, verify their per-target sha256 fields,
 //          bind those digests to SHA256SUMS lines, and map target assets back to package stems.
-// Setup: Pure string page plus ooda-standard HMAC; deliberately independent of cat_manifest.oo so
+// Setup: Pure string page; deliberately independent of cat_manifest.oo so
 //        catalog imports remain acyclic.
 // Beats:
 //   1. ct_field scans key=value lines locally; cat_hex64_ok enforces lowercase 64-hex digests.
-//   2. cat_target_asset/cat_target_sig are the canonical per-target asset and signature oracles.
+//   2. cat_target_asset is the canonical per-target asset oracle.
 //   3. cat_targets_parse admits only unique openooda, linux, and windows target tokens.
-//   4. cat_targets_manifest_ok + cat_target_verify_sums fail closed on missing, forged, or stale data.
+//   4. cat_targets_manifest_ok + cat_target_verify_sums fail closed on missing, malformed, or stale data.
 //   5. cat_sums_asset_stem strips only the authorized target suffixes and libooda-runtime archive shape.
-
-import "ooda-standard/sec/mac/hmac.oo";
 
 fn ct_field(src: String, key: String) -> String {
     let ls: List[String] = str_split(src, "\n");
@@ -42,10 +40,6 @@ pub fn cat_target_asset(name: String, tgt: String) -> String {
     if tgt == "linux" { return name + "-linux-x86_64"; }
     if tgt == "windows" { return name + "-windows-x86_64.exe"; }
     return "";
-}
-
-pub fn cat_target_sig(name: String, ver: String, asset: String, sha: String) -> String {
-    return hmac_sha256("ooda-local-pm", name + "|" + ver + "|" + asset + "|" + sha);
 }
 
 pub fn cat_targets_parse(csv: String) -> Result[List[String], String] {
@@ -82,11 +76,8 @@ pub fn cat_targets_manifest_ok(man: String) -> Bool {
     let mut i: Int = 0;
     while i < list_len(ts) {
         let t: String = list_get(ts, i);
-        let asset: String = cat_target_asset(name, t);
         let tsha: String = ct_field(man, "sha256." + t);
         if !cat_hex64_ok(tsha) { return false; }
-        let tsig: String = ct_field(man, "sig." + t);
-        if tsig != cat_target_sig(name, ver, asset, tsha) { return false; }
         i = i + 1;
     }
     return true;

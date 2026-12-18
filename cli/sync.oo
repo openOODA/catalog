@@ -1,0 +1,131 @@
+// # catalog Sync & Minisign Signing Surface
+//
+// Logline: Regenerates canonical package descriptors, manifests, index, and signs index.sig +
+//          SHA256SUMS.sig using a provided minisign Ed25519 secret key (fail-closed, no fallback).
+// Setup: Explicit FsReadCap and FsWriteCap; uses core/minisign_sign.oo for Ed25519 signatures.
+// Beats:
+//   1. cat_manifest_text/cat_sync_pkg regenerate each package descriptor and manifest.
+//   2. cat_sync_key extracts --key <path> or --key=<path> from CLI arguments.
+//   3. cat_sync_run rewrites index and signs index.sig + SHA256SUMS.sig fail-closed.
+
+import "ooda-standard/sec/hash/sha256.oo";
+import "core/minisign_sign.oo";
+import "core/cat_manifest.oo";
+import "core/cat_index.oo";
+
+fn cat_manifest_text(name: String, ver: String, caps: String, deps: String, sha: String, oldman: String) -> String {
+    let mut out: String = "name=" + name + "\nversion=" + ver + "\ncaps=" + caps + "\ndeps=" + deps +
+        "\npayload=" + name + ".oo\ncommit=\nsha256=" + sha + "\nsig=\n";
+    let ls: List[String] = str_split(oldman, "\n");
+    let mut i: Int = 0;
+    while i < list_len(ls) {
+        let ln: String = list_get(ls, i);
+        let keep_t: Bool = str_starts_with(ln, "targets=");
+        let keep_sha: Bool = str_starts_with(ln, "sha256.") && chars_len(ln) > 7;
+        let keep_sig: Bool = str_starts_with(ln, "sig.") && chars_len(ln) > 4;
+        if keep_t || keep_sha || keep_sig { out = out + ln + "\n"; }
+        i = i + 1;
+    }
+    let desc: String = cat_field(oldman, "description");
+    if chars_len(desc) > 0 { out = out + "description=" + desc + "\n"; }
+    return out;
+}
+
+fn cat_sync_pkg(fs: &FsReadCap, fw: &FsWriteCap, lroot: String, f: List[String]) -> String {
+    let name: String = list_get(f, 0);
+    let ver: String = list_get(f, 1);
+    let caps: String = list_get(f, 2);
+    let deps: String = list_get(f, 3);
+    let dirs: List[String] = cat_pkgs(fs, lroot);
+    let mut dir: String = "";
+    let mut i: Int = 0;
+    while i < list_len(dirs) {
+        let d: String = list_get(dirs, i);
+        if cat_tail(d) == name { dir = d; }
+        i = i + 1;
+    }
+    if chars_len(dir) == 0 { return ""; }
+    let parts: List[String] = str_split(dir, "/");
+    let layer: String = list_get(parts, list_len(parts) - 2);
+    let pay: String = cat_descriptor(name, layer, ver, caps, deps);
+    let sha: String = sha256_hex(pay);
+    let omr: Result[String, String] = ooda_read_file(fs, dir + "/manifest");
+    let oldman: String = match omr { Ok(s) => s, Err(_) => "" };
+    let w1: Result[Void, String] = ooda_write_file(fw, dir + "/" + name + ".oo", pay);
+    if w1.is_err() { return ""; }
+    let w2: Result[Void, String] = ooda_write_file(fw, dir + "/manifest",
+        cat_manifest_text(name, ver, caps, deps, sha, oldman));
+    if w2.is_err() { return ""; }
+    let mut nr: String = name + "|" + ver + "|" + caps + "|" + deps + "|" + sha;
+    if list_len(f) == 6 { nr = nr + "|" + list_get(f, 5); }
+    return nr;
+}
+
+pub fn cat_sync_key(args: List[String]) -> String {
+    let mut i: Int = 1;
+    while i < list_len(args) {
+        let a: String = list_get(args, i);
+        if str_starts_with(a, "--key=") { return str_slice(a, 6, chars_len(a)); }
+        if a == "--key" && i + 1 < list_len(args) { return list_get(args, i + 1); }
+        i = i + 1;
+    }
+    return "";
+}
+
+pub fn cat_sync_run(fs: &FsReadCap, fw: &FsWriteCap, root: String, sk_path: String) -> Int {
+    if chars_len(sk_path) == 0 {
+        eprintln("FAIL sync requires --key <minisign.key> (no symmetric fallback)");
+        return 1;
+    }
+    let skr: Result[String, String] = ooda_read_file(fs, sk_path);
+    if skr.is_err() {
+        eprintln("FAIL minisign key unreadable: " + sk_path);
+        return 1;
+    }
+    let sk_src: String = match skr { Ok(s) => s, Err(_) => "" };
+    let sr: Result[String, String] = ooda_read_file(fs, root + "/SHA256SUMS");
+    if sr.is_err() { return 2; }
+    let sums_src: String = match sr { Ok(s) => s, Err(_) => "" };
+    let ix: Result[String, String] = ooda_read_file(fs, root + "/index");
+    if ix.is_err() { return 2; }
+    let idx: String = match ix { Ok(s) => s, Err(_) => "" };
+    let rows: List[String] = cat_index_rows(idx);
+    let mut body: String = "";
+    let mut n: Int = 0;
+    let mut i: Int = 0;
+    while i < list_len(rows) {
+        let f: List[String] = cat_idx_fields(list_get(rows, i));
+        if list_len(f) != 5 && list_len(f) != 6 {
+            eprintln("FAIL malformed index row " + i.to_string());
+            return 1;
+        }
+        let nr: String = cat_sync_pkg(fs, fw, root + "/layers", f);
+        if chars_len(nr) == 0 {
+            eprintln("FAIL sync " + list_get(f, 0));
+            return 1;
+        }
+        body = body + nr + "\n";
+        n = n + 1;
+        i = i + 1;
+    }
+    let isig_r: Result[String, String] = pm_minisign_sign_ed(sk_src, body, "file:index");
+    if isig_r.is_err() {
+        eprintln("FAIL minisign sign index failed");
+        return 1;
+    }
+    let ssig_r: Result[String, String] = pm_minisign_sign_ed(sk_src, sums_src, "file:SHA256SUMS");
+    if ssig_r.is_err() {
+        eprintln("FAIL minisign sign SHA256SUMS failed");
+        return 1;
+    }
+    let w3: Result[Void, String] = ooda_write_file(fw, root + "/index", body);
+    if w3.is_err() { return 1; }
+    let w4: Result[Void, String] = ooda_write_file(fw, root + "/index.sig",
+        match isig_r { Ok(s) => s, Err(_) => "" });
+    if w4.is_err() { return 1; }
+    let w5: Result[Void, String] = ooda_write_file(fw, root + "/SHA256SUMS.sig",
+        match ssig_r { Ok(s) => s, Err(_) => "" });
+    if w5.is_err() { return 1; }
+    println("synced " + n.to_string() + " package entries");
+    return 0;
+}

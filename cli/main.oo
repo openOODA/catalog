@@ -10,13 +10,12 @@
 //      index + index.sig so the signed surfaces can never drift from the emitted bytes.
 //   3. about/theme — canonical capability card rendered through ooda-standard ooda-theme.
 
-import "ooda-standard/sec/hash/sha256.oo";
-import "ooda-standard/sec/mac/hmac.oo";
 import "ooda-standard/core/app/ui/theme.oo";
 import "core/cat_manifest.oo";
 import "core/cat_index.oo";
 import "core/cat_targets.oo";
 import "cli/about.oo";
+import "cli/sync.oo";
 import "ooda-standard/core/app/feedback_grp/fb_schema.oo";
 import "ooda-standard/core/app/feedback_grp/fb_cli.oo";
 
@@ -47,24 +46,6 @@ fn cat_theme(args: List[String]) -> Int {
     let p: ThemePalette = theme_resolve(tn);
     println(theme_tui_frame(p, "catalog", "2.13.4", "catalog", "signed index verifier"));
     return 0;
-}
-
-fn cat_manifest_text(name: String, ver: String, caps: String, deps: String, sha: String, oldman: String) -> String {
-    let mut out: String = "name=" + name + "\nversion=" + ver + "\ncaps=" + caps + "\ndeps=" + deps +
-        "\npayload=" + name + ".oo\ncommit=\nsha256=" + sha + "\nsig=\n";
-    let ls: List[String] = str_split(oldman, "\n");
-    let mut i: Int = 0;
-    while i < list_len(ls) {
-        let ln: String = list_get(ls, i);
-        let keep_t: Bool = str_starts_with(ln, "targets=");
-        let keep_sha: Bool = str_starts_with(ln, "sha256.") && chars_len(ln) > 7;
-        let keep_sig: Bool = str_starts_with(ln, "sig.") && chars_len(ln) > 4;
-        if keep_t || keep_sha || keep_sig { out = out + ln + "\n"; }
-        i = i + 1;
-    }
-    let desc: String = cat_field(oldman, "description");
-    if chars_len(desc) > 0 { out = out + "description=" + desc + "\n"; }
-    return out;
 }
 
 fn cat_verify(fs: &FsReadCap, root: String) -> Int {
@@ -102,82 +83,30 @@ fn cat_verify(fs: &FsReadCap, root: String) -> Int {
         ti = ti + 1;
     }
     println("target sums violations=" + tv.to_string());
+    let pubr: Result[String, String] = ooda_read_file(fs, root + "/registry.pub");
+    let pubs: String = match pubr { Ok(s) => s, Err(_) => "" };
     let sigr: Result[String, String] = ooda_read_file(fs, root + "/index.sig");
     let sigs: String = match sigr { Ok(s) => s, Err(_) => "" };
-    let sig_ok: Bool = cat_sig_ok(idx, sigs);
+    let ssigr: Result[String, String] = ooda_read_file(fs, root + "/SHA256SUMS.sig");
+    let ssigs: String = match ssigr { Ok(s) => s, Err(_) => "" };
+    let sig_ok: Bool = pubr.is_ok() && sigr.is_ok() && cat_sig_ok(pubs, idx, sigs);
+    let ssig_ok: Bool = pubr.is_ok() && sr.is_ok() && ssigr.is_ok() && cat_sig_ok(pubs, ss, ssigs);
     if sig_ok {
         println("index.sig ok=1");
     } else {
         println("index.sig ok=0");
     }
-    if n_ok == n && miss == 0 && gok == n && sv == 0 && tv == 0 && sig_ok {
+    if ssig_ok {
+        println("SHA256SUMS.sig ok=1");
+    } else {
+        println("SHA256SUMS.sig ok=0");
+    }
+    if n_ok == n && miss == 0 && gok == n && sv == 0 && tv == 0 && sig_ok && ssig_ok {
         println("PASS: catalog verify (" + n.to_string() + " packages)");
         return 0;
     }
     println("FAIL: catalog verify");
     return 1;
-}
-
-fn cat_sync_pkg(fs: &FsReadCap, fw: &FsWriteCap, lroot: String, f: List[String]) -> String {
-    let name: String = list_get(f, 0);
-    let ver: String = list_get(f, 1);
-    let caps: String = list_get(f, 2);
-    let deps: String = list_get(f, 3);
-    let dirs: List[String] = cat_pkgs(fs, lroot);
-    let mut dir: String = "";
-    let mut i: Int = 0;
-    while i < list_len(dirs) {
-        let d: String = list_get(dirs, i);
-        if cat_tail(d) == name { dir = d; }
-        i = i + 1;
-    }
-    if chars_len(dir) == 0 { return ""; }
-    let parts: List[String] = str_split(dir, "/");
-    let layer: String = list_get(parts, list_len(parts) - 2);
-    let pay: String = cat_descriptor(name, layer, ver, caps, deps);
-    let sha: String = sha256_hex(pay);
-    let omr: Result[String, String] = ooda_read_file(fs, dir + "/manifest");
-    let oldman: String = match omr { Ok(s) => s, Err(_) => "" };
-    let w1: Result[Void, String] = ooda_write_file(fw, dir + "/" + name + ".oo", pay);
-    if w1.is_err() { return ""; }
-    let w2: Result[Void, String] = ooda_write_file(fw, dir + "/manifest",
-        cat_manifest_text(name, ver, caps, deps, sha, oldman));
-    if w2.is_err() { return ""; }
-    let mut nr: String = name + "|" + ver + "|" + caps + "|" + deps + "|" + sha;
-    if list_len(f) == 6 { nr = nr + "|" + list_get(f, 5); }
-    return nr;
-}
-
-fn cat_sync(fs: &FsReadCap, fw: &FsWriteCap, root: String) -> Int {
-    let ix: Result[String, String] = ooda_read_file(fs, root + "/index");
-    if ix.is_err() { return 2; }
-    let idx: String = match ix { Ok(s) => s, Err(_) => "" };
-    let rows: List[String] = cat_index_rows(idx);
-    let mut body: String = "";
-    let mut n: Int = 0;
-    let mut i: Int = 0;
-    while i < list_len(rows) {
-        let f: List[String] = cat_idx_fields(list_get(rows, i));
-        if list_len(f) != 5 && list_len(f) != 6 {
-            println("FAIL malformed index row " + i.to_string());
-            return 1;
-        }
-        let nr: String = cat_sync_pkg(fs, fw, root + "/layers", f);
-        if chars_len(nr) == 0 {
-            println("FAIL sync " + list_get(f, 0));
-            return 1;
-        }
-        body = body + nr + "\n";
-        n = n + 1;
-        i = i + 1;
-    }
-    let w3: Result[Void, String] = ooda_write_file(fw, root + "/index", body);
-    if w3.is_err() { return 1; }
-    let w4: Result[Void, String] = ooda_write_file(fw, root + "/index.sig",
-        hmac_sha256("ooda-local-pm", body) + "\n");
-    if w4.is_err() { return 1; }
-    println("synced " + n.to_string() + " package entries");
-    return cat_verify(fs, root);
 }
 
 pub fn main(fs_r: &FsReadCap, fs_w: &FsWriteCap, args: List[String]) -> Int {
@@ -194,7 +123,15 @@ pub fn main(fs_r: &FsReadCap, fs_w: &FsWriteCap, args: List[String]) -> Int {
     let mut root: String = ".";
     if list_len(args) > 1 { root = list_get(args, 1); }
     if verb == "verify" { return cat_verify(fs_r, root); }
-    if verb == "sync" { return cat_sync(fs_r, fs_w, root); }
+    if verb == "sync" {
+        let mut sroot: String = ".";
+        if list_len(args) > 1 && !str_starts_with(list_get(args, 1), "-") {
+            sroot = list_get(args, 1);
+        }
+        let src: Int = cat_sync_run(fs_r, fs_w, sroot, cat_sync_key(args));
+        if src != 0 { return src; }
+        return cat_verify(fs_r, sroot);
+    }
     if verb == "about" { return cat_about_run(args); }
     if verb == "theme" || str_starts_with(verb, "--tui") { return cat_theme(args); }
     if verb == "-h" || verb == "--help" {
