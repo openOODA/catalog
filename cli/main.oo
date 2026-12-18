@@ -16,6 +16,7 @@ import "ooda-standard/core/app/ui/theme.oo";
 import "core/cat_manifest.oo";
 import "core/cat_index.oo";
 import "core/cat_targets.oo";
+import "cli/about.oo";
 import "ooda-standard/core/app/feedback_grp/fb_schema.oo";
 import "ooda-standard/core/app/feedback_grp/fb_cli.oo";
 
@@ -29,25 +30,6 @@ fn cat_help() -> String {
         "  -h, --help      display this help and exit\n";
 }
 
-fn cat_about(card: Bool) -> String {
-    if card {
-        return "OOCARD1\n" +
-            "name=catalog\n" +
-            "tagline=Canonical signed package index and @group profile verifier/sync for openOODA\n" +
-            "intents=verify,sync,audit,index,groups,sums,sign\n" +
-            "verbs=verify,sync,theme,about\n" +
-            "caps=FsRead,FsWrite\n" +
-            "connects=ooda-standard,ooda-package,ooda-verify\n" +
-            "example=catalog verify .";
-    }
-    return "catalog 2.13.4 (openOODA catalog)\n" +
-        "Binary       : catalog\n" +
-        "Organization : openOODA (https://github.com/openOODA/catalog)\n" +
-        "Summary      : Signed package index & group profile verifier/sync\n" +
-        "Subcommands  : verify, sync, theme, about\n" +
-        "Capabilities : FsRead,FsWrite";
-}
-
 fn cat_theme(args: List[String]) -> Int {
     let mut tn: String = "";
     let mut i: Int = 0;
@@ -59,7 +41,7 @@ fn cat_theme(args: List[String]) -> Int {
     }
     if chars_len(tn) == 0 { tn = "ooda-dark"; }
     if !theme_known(tn) {
-        println("ERR unknown theme " + tn);
+        eprintln("ERR unknown theme " + tn);
         return 2;
     }
     let p: ThemePalette = theme_resolve(tn);
@@ -213,11 +195,7 @@ pub fn main(fs_r: &FsReadCap, fs_w: &FsWriteCap, args: List[String]) -> Int {
     if list_len(args) > 1 { root = list_get(args, 1); }
     if verb == "verify" { return cat_verify(fs_r, root); }
     if verb == "sync" { return cat_sync(fs_r, fs_w, root); }
-    if verb == "about" {
-        let is_card: Bool = list_len(args) > 1 && list_get(args, 1) == "--card";
-        println(cat_about(is_card));
-        return 0;
-    }
+    if verb == "about" { return cat_about_run(args); }
     if verb == "theme" || str_starts_with(verb, "--tui") { return cat_theme(args); }
     if verb == "-h" || verb == "--help" {
         print(cat_help());
@@ -227,6 +205,6 @@ pub fn main(fs_r: &FsReadCap, fs_w: &FsWriteCap, args: List[String]) -> Int {
         println("catalog 2.13.4");
         return 0;
     }
-    println("ERR unknown argument: " + verb);
+    eprintln("ERR unknown argument: " + verb);
     return 2;
 }

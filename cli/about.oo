@@ -1,0 +1,84 @@
+// # catalog About & OOCARD1 Card Surface
+//
+// Logline: Fail-closed parser and canonical text/JSON/OOCARD1 renderer for `catalog about`.
+// Setup: Pure string module; zero capabilities required.
+// Beats:
+//   1. cat_about_card_text/json emit the canonical OOCARD1 capability card in text or JSON.
+//   2. cat_about_info_text/json emit the human-readable or JSON package summary.
+//   3. cat_about_run parses --card[=OOCARD1], --json, and refuses unknown flags/schemas with exit 2.
+
+fn cat_about_card_text() -> String {
+    return "OOCARD1\n" +
+        "name=catalog\n" +
+        "tagline=Canonical signed package index and @group profile verifier/sync for openOODA\n" +
+        "intents=verify,sync,audit,index,groups,sums,sign\n" +
+        "verbs=verify,sync,theme,about\n" +
+        "caps=FsRead,FsWrite\n" +
+        "connects=ooda-standard,ooda-package,ooda-verify\n" +
+        "example=catalog verify .";
+}
+
+fn cat_about_card_json() -> String {
+    return "{\"schema\":\"OOCARD1\",\"name\":\"catalog\"," +
+        "\"tagline\":\"Canonical signed package index and @group profile verifier/sync for openOODA\"," +
+        "\"intents\":[\"verify\",\"sync\",\"audit\",\"index\",\"groups\",\"sums\",\"sign\"]," +
+        "\"verbs\":[\"verify\",\"sync\",\"theme\",\"about\"]," +
+        "\"caps\":[\"FsRead\",\"FsWrite\"]," +
+        "\"connects\":[\"ooda-standard\",\"ooda-package\",\"ooda-verify\"]," +
+        "\"example\":\"catalog verify .\"}";
+}
+
+fn cat_about_info_text() -> String {
+    return "catalog 2.13.4 (openOODA catalog)\n" +
+        "Binary       : catalog\n" +
+        "Organization : openOODA (https://github.com/openOODA/catalog)\n" +
+        "Summary      : Signed package index & group profile verifier/sync\n" +
+        "Subcommands  : verify, sync, theme, about\n" +
+        "Capabilities : FsRead,FsWrite";
+}
+
+fn cat_about_info_json() -> String {
+    return "{\"name\":\"catalog\",\"version\":\"2.13.4\",\"organization\":\"openOODA\"," +
+        "\"url\":\"https://github.com/openOODA/catalog\"," +
+        "\"summary\":\"Signed package index & group profile verifier/sync\"," +
+        "\"subcommands\":[\"verify\",\"sync\",\"theme\",\"about\"]," +
+        "\"capabilities\":[\"FsRead\",\"FsWrite\"]}";
+}
+
+pub fn cat_about_run(args: List[String]) -> Int {
+    let mut card: Bool = false;
+    let mut json: Bool = false;
+    let mut i: Int = 1;
+    while i < list_len(args) {
+        let a: String = list_get(args, i);
+        if a == "--json" {
+            json = true;
+        } else if a == "--card" {
+            card = true;
+            if i + 1 < list_len(args) && !str_starts_with(list_get(args, i + 1), "-") {
+                i = i + 1;
+                let sch: String = list_get(args, i);
+                if sch != "OOCARD1" {
+                    eprintln("ERR unknown card schema: " + sch);
+                    return 2;
+                }
+            }
+        } else if str_starts_with(a, "--card=") {
+            let sch: String = str_slice(a, 7, chars_len(a));
+            if sch != "OOCARD1" {
+                eprintln("ERR unknown card schema: " + sch);
+                return 2;
+            }
+            card = true;
+        } else {
+            eprintln("ERR unknown about argument: " + a);
+            return 2;
+        }
+        i = i + 1;
+    }
+    if card && json { println(cat_about_card_json()); return 0; }
+    if card { println(cat_about_card_text()); return 0; }
+    if json { println(cat_about_info_json()); return 0; }
+    println(cat_about_info_text());
+    return 0;
+}
