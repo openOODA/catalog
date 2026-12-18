@@ -1,7 +1,9 @@
 OODA_COMPILER ?= $(HOME)/.openooda/bin/ooda-compiler
 export OODA_COMPILER
-OODA_READDIR ?= $(HOME)/.openooda:$(CURDIR):/tmp:/usr:/lib:/lib64
-OODA_WRITEDIR ?= $(CURDIR):/tmp
+OODA_READDIR ?= $(HOME)/.openooda:$(CURDIR):/usr:/lib:/lib64
+OODA_WRITEDIR ?= $(CURDIR)
+TMPDIR := $(CURDIR)/.ooda-cache/tmp
+export TMPDIR
 OO_LIST_AMBIENT_QUOTA ?= 8589934592
 BIN := bin/catalog
 TESTBIN := bin/test_functional
@@ -14,7 +16,7 @@ OODA_RUNTIME_ROOT ?= $(HOME)/.openooda/bin
 export OODA_RUNTIME_ROOT
 OODA_STANDARD_ROOT ?= $(HOME)/.openooda/ooda-standard
 export OODA_STANDARD_ROOT
-ENV := OO_LIST_AMBIENT_QUOTA=$(OO_LIST_AMBIENT_QUOTA) OO_LINT_ROOTS=$(CURDIR) OODA_COMPILER=$(OODA_COMPILER) OODA_FS_READDIR=$(OODA_READDIR) OODA_FS_WRITEDIR=$(OODA_WRITEDIR) OODA_RUNTIME_ROOT=$(OODA_RUNTIME_ROOT) OODA_STANDARD_ROOT=$(OODA_STANDARD_ROOT) OODA_NO_JAIL=1
+ENV := TMPDIR=$(TMPDIR) OODA_LOCAL_ONLY=1 OO_LIST_AMBIENT_QUOTA=$(OO_LIST_AMBIENT_QUOTA) OO_LINT_ROOTS=$(CURDIR) OODA_COMPILER=$(OODA_COMPILER) OODA_FS_READDIR=$(OODA_READDIR) OODA_FS_WRITEDIR=$(OODA_WRITEDIR) OODA_RUNTIME_ROOT=$(OODA_RUNTIME_ROOT) OODA_STANDARD_ROOT=$(OODA_STANDARD_ROOT)
 
 .PHONY: all build verify test det check sync sums line-cap file-law academy density vocab shape link-law lint-oo-size clean
 
@@ -23,7 +25,7 @@ all: build verify test det
 build: $(BIN)
 
 $(BIN): $(SRC)
-	@mkdir -p bin .ooda-cache
+	@mkdir -p bin .ooda-cache/tmp
 	$(ENV) $(OODA_COMPILER) build cli/main.oo -o $(BIN)
 	@chmod +x $(BIN)
 	@echo "built $(BIN)"
@@ -91,10 +93,10 @@ vocab:
 	echo "PASS: vocabulary check holds"
 
 shape:
-	@mkdir -p .ooda-cache; : > .ooda-cache/shape.now; \
+	@mkdir -p .ooda-cache/tmp; : > .ooda-cache/shape.now; \
 	for f in $$(find . -name "*.oo" -not -path "./.git/*" -not -path "./dist/*" -not -path "./.ooda-cache/*" -not -path "./bin/*"); do \
 		awk '/^[[:space:]]*(pub[[:space:]]+)?fn[[:space:]]/ { if (started) { len = NR - start; if (len > 64) print "FNLEN|$$f|" fn "|" len } started = 1; start = NR; if ($$1 == "pub") fn = $$3; else fn = $$2; gsub(/\(.*/, "", fn) } END { if (started) { len = NR - start + 1; if (len > 64) print "FNLEN|$$f|" fn "|" len } }' "$$f" >> .ooda-cache/shape.now; \
-		n=$$(grep -cE "^[[:space:]]*(pub[[:space:]]+)?fn " "$$f" || true); \
+		n=$$(grep -E "^[[:space:]]*(pub[[:space:]]+)?fn " "$$f" | wc -l); \
 		if [ "$$n" -gt 8 ]; then echo "SHAPE|$$f|-|$$n" >> .ooda-cache/shape.now; fi; \
 	done; \
 	violations=0; \
@@ -136,7 +138,7 @@ lint-oo-size:
 	done; \
 	if [ $$v -gt 0 ]; then violations=$$((violations+v)); else echo "PASS: page lines (16..256, shims exempt)"; fi; \
 	v=0; for f in $$(pages); do \
-		nf=$$(grep -cE '^[[:space:]]*(pub[[:space:]]+)?fn ' "$$f" || true); \
+		nf=$$(grep -E '^[[:space:]]*(pub[[:space:]]+)?fn ' "$$f" | wc -l); \
 		if [ "$$nf" -gt 8 ]; then echo "VIOLATION: fn count $$f = $$nf (exceeds 8)"; v=$$((v+1)); fi; \
 		awk '/^[[:space:]]*(pub[[:space:]]+)?fn[[:space:]]/ { if (started && NR - start > 64) { printf "VIOLATION: fn length %s %d lines\n", FILENAME, NR - start; bad = 1 } started = 1; start = NR } END { if (started && NR - start + 1 > 64) { printf "VIOLATION: fn length %s %d lines\n", FILENAME, NR - start + 1; bad = 1 } exit bad ? 1 : 0 }' "$$f" || v=$$((v+1)); \
 	done; \
@@ -162,7 +164,7 @@ sync: $(BIN)
 	@$(ENV) ./$(BIN) sync . && echo "PASS: catalog sync ."
 
 test: $(BIN)
-	@mkdir -p .ooda-cache
+	@mkdir -p .ooda-cache/tmp
 	@$(ENV) $(OODA_COMPILER) build tests/test_functional.oo -o $(TESTBIN) > /dev/null
 	@$(ENV) $(OODA_COMPILER) build tests/test_refusal.oo -o $(TESTBIN2) > /dev/null
 	@OODA_LEAK_CHECK=1 PATH=/nonexistent $(ENV) ./$(TESTBIN) | grep -q "PASS: functional" && echo "PASS: functional suite under PATH=/nonexistent + OODA_LEAK_CHECK=1"

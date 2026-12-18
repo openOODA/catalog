@@ -1,0 +1,18 @@
+# catalog behavioral falsification contract
+# Format: name|args_space_sep|expect_rc|must_contain|must_not_contain
+# Executed by `ooda-verify falsify` and `ooda-verify cycle` under PATH=/nonexistent + OODA_LEAK_CHECK=1.
+#
+cli_help|--help|0|catalog 2.13.4|unknown argument
+cli_version|--version|0|catalog 2.13.4|error
+cli_about|about|0|Binary       : catalog|error
+cli_about_json|about --json|0|"name":"catalog"|error
+cli_about_card|about --card|0|OOCARD1|error
+cli_about_card_eq|about --card=OOCARD1|0|OOCARD1|error
+cli_about_card_json|about --card --json|0|"schema":"OOCARD1"|error
+cli_about_card_bogus|about --card BOGUS|2|ERR unknown card schema|OOCARD1
+cli_about_unknown|about --unknown-flag|2|ERR unknown about argument|OOCARD1
+cli_verify|verify .|0|PASS: catalog verify (66 packages)|FAIL
+cli_verify_missing|verify /nonexistent_refuse|2|FAIL index unreadable|PASS
+cli_theme_dark|theme ooda-dark|0|catalog|ERR
+cli_theme_unknown|theme nosuchtheme|2|ERR unknown theme|catalog
+cli_unknown_verb|bogusverb|2|ERR unknown argument|PASS

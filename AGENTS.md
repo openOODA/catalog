@@ -1,7 +1,7 @@
 # catalog (openOODA) — Signed Package Index & Group Profiles
 
 Canonical signed registry of the openOODA 5-organization, 66-package set
-(`openOODA-core` 11, `openOODA-system` 29, `openOODA-apps` 19, `openOODA-games 10), queried by
+(`openOODA-core` 11, `openOODA-system` 32, `openOODA-apps` 17, `openOODA-games` 6), queried by
 [`ooda-package`](https://github.com/openOODA-core/ooda-package) resolve/install
 and mirrored onto the `openOODA/install@hub` release. `catalog` is an
 index/profile/manifest repository — it signs *package descriptors*, never
@@ -23,7 +23,7 @@ surface that binds them.
 - `promotion.oot` — stable channel promotion ledger for hub releases.
 - `layers/` — exactly 4 layer dirs (`core/`, `system/`, `apps/`, `games/`), `<pkg>/{manifest,<pkg>.oo}` per package.
 - `cli/main.oo` — the `catalog` binary (`verify`, `sync`, `theme`, `about`).
-- `core/cat_manifest.oo`, `core/cat_index.oo`, `core/sums_sib.oo` — manifest + index conformance checkers.
+- `core/cat_manifest.oo`, `core/cat_index.oo`, `core/cat_targets.oo`, `core/sums_sib.oo` — manifest + index conformance checkers.
 - `tests/` — the lean 2-file suite (`test_functional.oo`, `test_refusal.oo`).
 
 Out of scope: package implementations, upstream `dist/` binaries, release

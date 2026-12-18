@@ -76,9 +76,18 @@ pub fn cat_about_run(args: List[String]) -> Int {
         }
         i = i + 1;
     }
-    if card && json { println(cat_about_card_json()); return 0; }
-    if card { println(cat_about_card_text()); return 0; }
-    if json { println(cat_about_info_json()); return 0; }
+    if card && json {
+        println(cat_about_card_json());
+        return 0;
+    }
+    if card {
+        println(cat_about_card_text());
+        return 0;
+    }
+    if json {
+        println(cat_about_info_json());
+        return 0;
+    }
     println(cat_about_info_text());
     return 0;
 }
