@@ -20,7 +20,7 @@ import "ooda-standard/core/app/feedback_grp/fb_schema.oo";
 import "ooda-standard/core/app/feedback_grp/fb_cli.oo";
 
 fn cat_help() -> String {
-    return "catalog 2.10.8 - openOODA signed package index & group profile verifier\n" +
+    return "catalog 2.13.4 - openOODA signed package index & group profile verifier\n" +
         "usage: catalog <verify|sync|about|theme> [root]\n\n" +
         "  verify [root]   check index->dirs->manifests->payloads->digests, groups, sums, sig\n" +
         "  sync   [root]   regenerate descriptors, manifests, index, index.sig from index rows\n" +
@@ -29,8 +29,18 @@ fn cat_help() -> String {
         "  -h, --help      display this help and exit\n";
 }
 
-fn cat_about() -> String {
-    return "catalog 2.10.8 (openOODA catalog)\n" +
+fn cat_about(card: Bool) -> String {
+    if card {
+        return "OOCARD1\n" +
+            "name=catalog\n" +
+            "tagline=Canonical signed package index and @group profile verifier/sync for openOODA\n" +
+            "intents=verify,sync,audit,index,groups,sums,sign\n" +
+            "verbs=verify,sync,theme,about\n" +
+            "caps=FsRead,FsWrite\n" +
+            "connects=ooda-standard,ooda-package,ooda-verify\n" +
+            "example=catalog verify .";
+    }
+    return "catalog 2.13.4 (openOODA catalog)\n" +
         "Binary       : catalog\n" +
         "Organization : openOODA (https://github.com/openOODA/catalog)\n" +
         "Summary      : Signed package index & group profile verifier/sync\n" +
@@ -53,7 +63,7 @@ fn cat_theme(args: List[String]) -> Int {
         return 2;
     }
     let p: ThemePalette = theme_resolve(tn);
-    println(theme_tui_frame(p, "catalog", "2.10.8", "catalog", "signed index verifier"));
+    println(theme_tui_frame(p, "catalog", "2.13.4", "catalog", "signed index verifier"));
     return 0;
 }
 
@@ -191,7 +201,7 @@ fn cat_sync(fs: &FsReadCap, fw: &FsWriteCap, root: String) -> Int {
 pub fn main(fs_r: &FsReadCap, fs_w: &FsWriteCap, args: List[String]) -> Int {
     if (list_len(&args) > 0 && list_get(&args, 0) == "feedback")
         || (list_len(&args) > 1 && list_get(&args, 0) == "--json" && list_get(&args, 1) == "feedback") {
-        let fmeta: FbAppMeta = fb_meta_new("catalog", "2.10.8", "openOODA", "cli", "");
+        let fmeta: FbAppMeta = fb_meta_new("catalog", "2.13.4", "openOODA", "cli", "");
         return match fb_cli_run_pure(fmeta, &args) { Ok(rc) => rc, Err(_) => 2 };
     }
     if list_len(args) == 0 {
@@ -204,7 +214,8 @@ pub fn main(fs_r: &FsReadCap, fs_w: &FsWriteCap, args: List[String]) -> Int {
     if verb == "verify" { return cat_verify(fs_r, root); }
     if verb == "sync" { return cat_sync(fs_r, fs_w, root); }
     if verb == "about" {
-        println(cat_about());
+        let is_card: Bool = list_len(args) > 1 && list_get(args, 1) == "--card";
+        println(cat_about(is_card));
         return 0;
     }
     if verb == "theme" || str_starts_with(verb, "--tui") { return cat_theme(args); }
@@ -213,7 +224,7 @@ pub fn main(fs_r: &FsReadCap, fs_w: &FsWriteCap, args: List[String]) -> Int {
         return 0;
     }
     if verb == "-v" || verb == "--version" {
-        println("catalog 2.10.8");
+        println("catalog 2.13.4");
         return 0;
     }
     println("ERR unknown argument: " + verb);

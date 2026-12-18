@@ -125,6 +125,9 @@ pub fn cat_sums_asset_stem(asset: String) -> String {
     if str_ends_with(asset, "-windows-x86_64.exe") {
         return str_slice(asset, 0, chars_len(asset) - 19);
     }
+    if str_ends_with(asset, "-windows-x86_64.scr") {
+        return str_slice(asset, 0, chars_len(asset) - 19);
+    }
     if str_ends_with(asset, "-openooda-x86_64") {
         return str_slice(asset, 0, chars_len(asset) - 16);
     }

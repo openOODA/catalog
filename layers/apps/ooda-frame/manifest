@@ -1,8 +1,13 @@
 name=ooda-frame
-version=0.9.1
+version=0.10.3
 caps=FsRead,FsWrite,Fs,Process,Env,Ffi
 deps=ooda-standard
 payload=ooda-frame.oo
 commit=
-sha256=301ecf2875d8b65f88c4e859c7b6edb3cc927dd236c6abfd76e97f276bcf6190
+sha256=0df44b4f5e3281c26eef297142515c137dca74fae1777f4bc53b77d2760217e6
 sig=
+targets=openooda,linux
+sha256.openooda=a58cf921f6c87ac3cea3bf9d7ed370740fa9be635684ae2c1ae81127c2e848ba
+sig.openooda=be98923030623b6fe6bf0be6e48b8ca227cac531ad8ff91bdc681894a3060d14
+sha256.linux=985871642bd0510d8037a98b1464061877cc911fd6aa39586faef4e91bc9dc30
+sig.linux=ac19be86d9576c33aeddaff05292e490f197a4536cd88a9f6cb14e646a5da477

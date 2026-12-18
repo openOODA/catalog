@@ -1,0 +1,9 @@
+name=ooda-3d
+version=0.1.2
+caps=FsRead,FsWrite,Process,Env
+deps=ooda-standard
+payload=ooda-3d.oo
+commit=
+sha256=0755368e134563e03035c61a7ed02e6b5c62f8da3b95b93c90d327a8246f978f
+sig=
+description=Deterministic 3D software rasterizer, voxel and 6-DoF simulation, procgen, rollback netcode and asset packing engine.

@@ -183,6 +183,8 @@ pub fn cat_sums_scan(idx_src: String, sums_src: String) -> Int {
                     asset == "ooda-buildbox-x86_64.tar.gz" ||
                     asset == "openooda-codex-linux-x86_64.tar.gz" ||
                     asset == "openooda-linux-x86_64" ||
+                    asset == "ooda-install-linux-x86_64" ||
+                    asset == "ooda-install-windows-x86_64.exe" ||
                     asset == "cap_table.oot";
                 let mut hit: Bool = aux;
                 if !aux && chars_len(stem) > 0 &&

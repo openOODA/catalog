@@ -1,0 +1,9 @@
+name=ooda-flathub
+version=0.1.1
+caps=FsRead,FsWrite,Process,Env
+deps=ooda-standard
+payload=ooda-flathub.oo
+commit=
+sha256=1f7ba11c3ad42d3fcfc08598f72195aaf627dcf60d045438de91d259bad5071f
+sig=
+description=Standalone Flathub, AppStream, Flatseal-lite, and Bazaar (io.github.kolunmi.Bazaar) CLI for Linux
