@@ -13,4 +13,4 @@ sha256.linux=50f27ab7245b475c67c10138d9b88d9440530d977265c8fd0d048638614cf2c0
 sig.linux=1a80e0a95ab048b0182c3eaa73db8160f00a452774e9dc6b9f92b40eb2d38a7a
 sha256.windows=7d29d2e71001737180864960a114b81d8af53dc103ae0fadf49cd166180630d1
 sig.windows=a29efdc556b5a37604f5fbb0eed61f65e0d638b726c3bb2d70d3b28510d3923b
-description=zero-trust native Wayland apps-layer terminal on ooda-standard with live ooda-theme sync, Paste-Guard, VT/OSC firewall, Privacy Veil, secret clipboard burn, split panes/tabs, kitty/sixel graphics, OSC 133, and GNOME desktop integration
+description=zero-trust native Wayland apps-layer terminal on ooda-standard with live ooda-theme sync, Paste-Guard, VT/OSC firewall, Privacy Veil, secret clipboard burn, split panes/tabs, kitty/sixel graphics, OSC 133, and desktop integration
