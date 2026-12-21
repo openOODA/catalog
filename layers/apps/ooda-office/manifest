@@ -1,0 +1,9 @@
+name=ooda-office
+version=0.4.3
+caps=FsRead,FsWrite,Process,Env,Frame
+deps=ooda-standard
+payload=ooda-office.oo
+commit=
+sha256=a1ea56d8b52de999c030795937ce45eee22c28e53c5a69bdd4ae26e424bba94f
+sig=
+description=rich document editor with page model for openOODA-apps
