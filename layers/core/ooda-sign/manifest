@@ -1,10 +1,10 @@
 name=ooda-sign
-version=0.6.3
+version=0.7.1
 caps=FsRead,FsWrite,Process,Env,Time
 deps=ooda-standard
 payload=ooda-sign.oo
 commit=
-sha256=dbffa9b04e826f83aca586df649a48c8a6bbc59673ec5c3342a5f54800058517
+sha256=ddafded93a0e4957056203a35876068de88f9d8eeeba56ae96d8331ff174b090
 sig=
 targets=openooda,linux,windows
 sha256.openooda=4d8a30cbdb72c72c355dc04e006c8f8767732fde31a1e5e85451000c721272f4

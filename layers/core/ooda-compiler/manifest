@@ -1,10 +1,10 @@
 name=ooda-compiler
-version=0.45.4
+version=0.46.2
 caps=FsRead,FsWrite,Process,Env,Arena,Thread,Rand,CompilerRead
 deps=ooda-standard
 payload=ooda-compiler.oo
 commit=
-sha256=1e2aeaca4595a63c98a87b8331767a350c2e2b90de7cee15b1d637763b24cb28
+sha256=13649f102e171f454f0362149b7c5ea29735770e3269717fb9c02a369b35e4fc
 sig=
 targets=linux
 sha256.linux=355b5be2be9de3815affbe3884d9d8a16508accfc7a1153db1e2c331bc2dd605

@@ -1,10 +1,10 @@
 name=ooda-archive
-version=0.3.9
+version=0.3.10
 caps=FsRead,FsWrite,Process,Env,Time,Rand
 deps=ooda-standard
 payload=ooda-archive.oo
 commit=
-sha256=fc59f18e7af3a9af7d8f7b6fe1efba58bf2cce8cad13d586f87a1e68bf770991
+sha256=fbda2d843b3c508a4277a38867111659d22481bab926ed1cf337acb002759976
 sig=
 targets=openooda,linux,windows
 sha256.openooda=6167ca1fb53ec847132851e01adfa5cffb83236eb057c5109bfc69cba268258b

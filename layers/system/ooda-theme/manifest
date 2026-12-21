@@ -1,10 +1,10 @@
 name=ooda-theme
-version=1.4.2
+version=1.6.0
 caps=FsRead,FsWrite,Process,Env,Time,Ffi
 deps=ooda-standard
 payload=ooda-theme.oo
 commit=
-sha256=ab5c4a7815be9b537528dd891d44c2e31c7fe12a02eac19e5591454f680a818d
+sha256=276e95d052d17cfa336245ae9af5b7353e4c74ace070d9e1985d4174f7129fa3
 sig=
 targets=openooda,linux,windows
 sha256.openooda=15c55b5ca26779a67ce897fd1270dddb18fc46537adff22f9f8fdb50a9b44599

@@ -1,10 +1,10 @@
 name=ooda-language
-version=0.6.2
+version=0.8.2
 caps=FsRead,FsWrite,Process,Env,CompilerRead
 deps=ooda-standard
 payload=ooda-language.oo
 commit=
-sha256=ff8d5d900dba22bdd9ee74236164a6134c1391394aa97b0786c9e68d662c19a7
+sha256=7f7013ef18b52026ecf2062de1aa938f36e23b06ca22fa445fa56b5d18811fce
 sig=
 targets=openooda,linux,windows
 sha256.openooda=9d5d10e180eff9ce5f35b4f954d87381345965e37bb22f243a0114fbd49204e9

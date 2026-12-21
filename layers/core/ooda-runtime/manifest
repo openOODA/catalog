@@ -1,10 +1,10 @@
 name=ooda-runtime
-version=6.9.2
+version=6.9.7
 caps=FsRead,Env
 deps=ooda-standard
 payload=ooda-runtime.oo
 commit=
-sha256=8f54a775ebaaa4066e7c4a1d593426ee6b6f030b6e1ba5dd4c46d265ff468b3b
+sha256=ae48029e2fcac7cb6c757fa335144551fb5c39b678749dcb1e36e38cfd5b63d6
 sig=
 targets=linux
 sha256.linux=d56947af4a5a7c95bae36ba1707bbc259ba8ba69de9b002a872245fb413b4e93

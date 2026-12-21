@@ -1,10 +1,10 @@
 name=ooda-verify
-version=1.6.7
+version=1.9.1
 caps=FsRead,FsWrite,Env,Process
 deps=ooda-standard
 payload=ooda-verify.oo
 commit=
-sha256=124dd314b91eb178a9250d45ae6c97d4a9e36a5bb18fb0ad5484fa7609716435
+sha256=3f499847978df606bb6a6412a76bf89921122e58e64306f6273fa7ff26350d97
 sig=
 targets=openooda,linux,windows
 sha256.openooda=f38bfd116140178f5a2f238cf4c2858b9b289bb36e9658a932f2d951662f7d10
