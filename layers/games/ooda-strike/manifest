@@ -1,9 +1,0 @@
-name=ooda-strike
-version=0.2.4
-caps=FsRead,FsWrite,Env
-deps=ooda-standard
-payload=ooda-strike.oo
-commit=
-sha256=4b8cb84de6607a464a97ca51efbc15957f368a49837e4f9aa7878b22604bc29e
-sig=
-description=64-bit Q32.32 6-DoF space combat and capital-ship simulator
