@@ -36,7 +36,7 @@
   "openOODA-system/ooda-bus": "460b84d90c25663e2b2fd688919601d8989ed43e",
   "openOODA-system/ooda-compositor": "9d0344a70a04fd5b687ae6d20142b69f66464920",
   "openOODA-system/ooda-connect": "87a3b7de55cfc3f32d9ab7790dcaa35a0f1e421f",
-  "openOODA-system/ooda-container": "b9464b1c695f86955eea60674b84cf74c18bf4fb",
+  "openOODA-system/ooda-realms": "b9464b1c695f86955eea60674b84cf74c18bf4fb",
   "openOODA-system/ooda-dashboard": "2ff8cedbc655ce07836978707cbb4b6edb5d2c19",
   "openOODA-system/ooda-tools": "fed7e4c1d30468b6ea641b1bd92a3c25a48e83d1",
   "openOODA-system/ooda-toolsbase": "ffe29c5b5be467ec44a54a262d3bd67b7ee10cb3",

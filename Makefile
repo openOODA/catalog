@@ -26,7 +26,7 @@ build: $(BIN)
 
 $(BIN): $(SRC)
 	@mkdir -p bin .ooda-cache/tmp
-	$(ENV) $(OODA_COMPILER) build cli/main.oo -o $(BIN)
+	$(ENV) $(OODA_COMPILER) build --target x86_64-linux cli/main.oo -o $(BIN)
 	@chmod +x $(BIN)
 	@echo "built $(BIN)"
 
@@ -165,8 +165,8 @@ sync: $(BIN)
 
 test: $(BIN)
 	@mkdir -p .ooda-cache/tmp
-	@$(ENV) $(OODA_COMPILER) build tests/test_functional.oo -o $(TESTBIN) > /dev/null
-	@$(ENV) $(OODA_COMPILER) build tests/test_refusal.oo -o $(TESTBIN2) > /dev/null
+	@$(ENV) $(OODA_COMPILER) build --target x86_64-linux tests/test_functional.oo -o $(TESTBIN) > /dev/null
+	@$(ENV) $(OODA_COMPILER) build --target x86_64-linux tests/test_refusal.oo -o $(TESTBIN2) > /dev/null
 	@OODA_LEAK_CHECK=1 PATH=/nonexistent $(ENV) ./$(TESTBIN) | grep -q "PASS: functional" && echo "PASS: functional suite under PATH=/nonexistent + OODA_LEAK_CHECK=1"
 	@OODA_LEAK_CHECK=1 PATH=/nonexistent $(ENV) ./$(TESTBIN2) | grep -q "PASS: refusal" && echo "PASS: refusal suite under PATH=/nonexistent + OODA_LEAK_CHECK=1"
 	@PATH=/nonexistent $(ENV) ./$(BIN) verify . | grep -q "PASS: catalog verify (66 packages)" && echo "PASS: catalog verify ."
@@ -189,9 +189,9 @@ test: $(BIN)
 
 
 det: $(BIN)
-	@$(ENV) $(OODA_COMPILER) build cli/main.oo -o .ooda-cache/det_a > /dev/null
-	@$(ENV) $(OODA_COMPILER) build cli/main.oo -o .ooda-cache/det_b > /dev/null
-	@cmp -s .ooda-cache/det_a .ooda-cache/det_b && sha256sum .ooda-cache/det_a && echo "PASS: deterministic build (byte-identical)" || (echo "FAIL: nondeterministic build"; exit 1)
+	@$(ENV) $(OODA_COMPILER) build --deterministic --target x86_64-linux cli/main.oo -o .ooda-cache/det_a > /dev/null
+	@$(ENV) $(OODA_COMPILER) build --deterministic --target x86_64-linux cli/main.oo -o .ooda-cache/det_b > /dev/null
+	@cmp -s .ooda-cache/det_a .ooda-cache/det_b && sha256sum .ooda-cache/det_a && echo "PASS: deterministic build --deterministic (byte-identical)" || (echo "FAIL: nondeterministic build"; exit 1)
 
 clean:
 	@rm -rf bin .ooda-cache

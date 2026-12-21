@@ -1,0 +1,8 @@
+name=ooda-realms
+version=0.15.4
+caps=Process,FsRead,FsWrite,Env,Time
+deps=ooda-standard
+payload=ooda-realms.oo
+commit=
+sha256=75d5c4b39e56dd74dba22b478b68dfc7bcc41ffa5656ed669beb9251963c7f6c
+sig=
