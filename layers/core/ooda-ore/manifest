@@ -1,0 +1,16 @@
+name=ooda-ore
+version=0.5.1
+caps=FsRead,FsWrite,Env,Process,Gpu
+deps=ooda-standard
+payload=ooda-ore.oo
+commit=b8331f1
+sha256=ab3a7b989486230e001c18655caf207ffdb277a1d27dcb7cedaeb59e3634b26e
+sig=
+targets=openooda,linux,windows
+sha256.openooda=7eae779abc15708b9988e1f4ea775114f77c684dfbc69711747aba19d0a136f6
+sig.openooda=
+sha256.linux=5b2f904cc169c1743c6777164128687e2eb0609e0e659dc23da880d4799a95e8
+sig.linux=
+sha256.windows=7394a0ad7b9629ca57221c0fd182682627fc5938613871df147719527b879f04
+sig.windows=
+description=Pure .oo 1.58-bit BitLinear GPU trainer, ORECKPT1 checkpoint sync, and OOORE1 exporter.
