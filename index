@@ -27,7 +27,7 @@ ooda-flasher|0.6.2|FsRead,FsWrite,Fs,Tcp,Process,Env,Frame,Ffi|ooda-standard|072
 ooda-hardware|0.16.1|FsReadCap,FsWriteCap,EnvCap,RandCap,FrameCap,DmaCap,MmioCap,IrqCap|ooda-standard|b649ae5b089476c14ee12bc0e8eadfc63f30d86a72da730441d930d3f338c41d|openooda,linux,windows
 ooda-frame|0.10.3|FsRead,FsWrite,Fs,Process,Env,Ffi|ooda-standard|0df44b4f5e3281c26eef297142515c137dca74fae1777f4bc53b77d2760217e6|openooda,linux
 ooda-health|0.7.9|Process,FsRead,FsWrite,Env,Time,Rand|ooda-standard|f4a2165febdfea7692f7d86131ed52edf9d5beb916337a3c10bc8d6d64aa0ccc|openooda,linux,windows
-ooda-inference|0.12.0|Process,Bind,Tcp,Fs,FsRead,FsWrite,Env,Gpu|ooda-standard|888f9761ee74cca76a847aedfc9e9e2c2a12128f47791da026ed9a5eb4577207|openooda,linux,windows
+ooda-inference|0.13.0|Process,Bind,Tcp,Fs,FsRead,FsWrite,Env,Gpu|ooda-standard|888f9761ee74cca76a847aedfc9e9e2c2a12128f47791da026ed9a5eb4577207|openooda,linux,windows
 ooda-interface|0.10.3|FsRead,FsWrite,Fs,Process,Env,Time,Ffi|ooda-standard|914c7abddf03eb98c6e98b6a63b301838e82ee14761cd022cec5dc30daca1fb5|openooda,linux,windows
 ooda-island|0.2.6|FsRead,FsWrite,Fs,Process,Env,Ffi,Time,Alloc|ooda-standard|180f5402d4cb65cdbce29d477f674f6ba1b5afc97ae36eeba71ca8637bcd753e|openooda,linux,windows
 ooda-kernel|0.35.1|FsReadCap,FsWriteCap,EnvCap,FrameCap,DmaCap,MmioCap,IrqCap|ooda-standard|0bd40acee915691c2b120e8d706a39675af98774ed586579571977f9a613e00e|openooda,linux,windows
