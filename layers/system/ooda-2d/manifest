@@ -1,5 +1,5 @@
 name=ooda-2d
-version=0.1.2
+version=0.3.0
 caps=FsRead,FsWrite,Process,Env
 deps=ooda-standard
 payload=ooda-2d.oo
