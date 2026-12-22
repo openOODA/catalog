@@ -12,11 +12,11 @@
 # (layers/{core,system,apps,games}/) hold the package manifests; this file is
 # the install-time selection contract.
 
-@core = ooda ooda-bridge ooda-compiler ooda-interface ooda-language ooda-ore ooda-package ooda-runtime ooda-sign ooda-standard ooda-verify ooda-version
-@system = ooda-archive ooda-authority ooda-boot ooda-bus ooda-compositor ooda-connect ooda-realms ooda-dashboard ooda-tools ooda-database ooda-drivers ooda-filesystem ooda-firewall ooda-firmware ooda-hardware ooda-health ooda-inference ooda-kernel ooda-network ooda-panel ooda-portal ooda-screensaver ooda-settings ooda-os ooda-shell ooda-start ooda-theme ooda-vault ooda-web ooda-2d ooda-3d ooda-agent ooda-4d
+@core = ooda ooda-bridge ooda-compiler ooda-database ooda-interface ooda-language ooda-ore ooda-package ooda-runtime ooda-sign ooda-standard ooda-verify ooda-version
+@system = ooda-archive ooda-authority ooda-boot ooda-bus ooda-compositor ooda-connect ooda-realms ooda-dashboard ooda-tools ooda-drivers ooda-filesystem ooda-firewall ooda-firmware ooda-hardware ooda-health ooda-inference ooda-kernel ooda-network ooda-panel ooda-portal ooda-screensaver ooda-settings ooda-os ooda-shell ooda-start ooda-theme ooda-vault ooda-web ooda-2d ooda-3d ooda-agent ooda-4d
 @apps = ooda-calculator ooda-calendar ooda-camera ooda-chat ooda-clock ooda-files ooda-flasher ooda-frame ooda-notepad ooda-passwords ooda-photos ooda-remote ooda-screenshot ooda-software ooda-studio ooda-terminal ooda-flathub ooda-ocode
 @games = ooda-capella ooda-engine ooda-island ooda-parcel ooda-ski ooda-voxel
-@default = ooda ooda-compiler ooda-ore ooda-runtime ooda-standard ooda-package ooda-verify ooda-language ooda-theme ooda-frame ooda-software ooda-tools ooda-connect
+@default = ooda ooda-compiler ooda-database ooda-ore ooda-runtime ooda-standard ooda-package ooda-verify ooda-language ooda-theme ooda-frame ooda-software ooda-tools ooda-connect
 @desktop-apps = ooda-terminal ooda-files ooda-camera ooda-settings ooda-vault ooda-dashboard
 @ai = ooda-inference ooda-agent ooda-ore
 @os = ooda-os ooda-flasher
