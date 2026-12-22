@@ -1,0 +1,16 @@
+name=ooda-corsair
+version=0.1.0
+caps=FsRead,FsWrite,Process,Env
+deps=ooda-standard
+payload=ooda-corsair.oo
+commit=46c3b5d
+sha256=10a8cbcebf0470ff363e3ff4aa0274fd7e8eefd7eccf8a395e4e64b706cebcf7
+sig=
+targets=openooda,linux,windows
+sha256.openooda=8bd34b30cc42264b52e4b8e08fdcda0c95bf3e9a20ce184813e9d8d17a3c3bbe
+sig.openooda=
+sha256.linux=6896669f5c9f04b19785e04ba28418b66fb5a30caed757748b3785d15c030484
+sig.linux=
+sha256.windows=772bf0f44aac0cd87522b6aa9156f37c0d021c28584a964f168707abcf13b500
+sig.windows=
+description=Pure-.oo 2D naval/space corsair game built on ooda-2d.
