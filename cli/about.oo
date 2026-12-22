@@ -29,7 +29,7 @@ fn cat_about_card_json() -> String {
 }
 
 fn cat_about_info_text() -> String {
-    return "catalog 2.13.4 (openOODA catalog)\n" +
+    return "catalog 2.13.5 (openOODA catalog)\n" +
         "Binary       : catalog\n" +
         "Organization : openOODA (https://github.com/openOODA/catalog)\n" +
         "Summary      : Signed package index & group profile verifier/sync\n" +
@@ -38,7 +38,7 @@ fn cat_about_info_text() -> String {
 }
 
 fn cat_about_info_json() -> String {
-    return "{\"name\":\"catalog\",\"version\":\"2.13.4\",\"organization\":\"openOODA\"," +
+    return "{\"name\":\"catalog\",\"version\":\"2.13.5\",\"organization\":\"openOODA\"," +
         "\"url\":\"https://github.com/openOODA/catalog\"," +
         "\"summary\":\"Signed package index & group profile verifier/sync\"," +
         "\"subcommands\":[\"verify\",\"sync\",\"theme\",\"about\"]," +

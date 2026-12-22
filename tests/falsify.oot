@@ -2,8 +2,8 @@
 # Format: name|args_space_sep|expect_rc|must_contain|must_not_contain
 # Executed by `ooda-verify falsify` and `ooda-verify cycle` under PATH=/nonexistent + OODA_LEAK_CHECK=1.
 #
-cli_help|--help|0|catalog 2.13.4|unknown argument
-cli_version|--version|0|catalog 2.13.4|error
+cli_help|--help|0|catalog 2.13.5|unknown argument
+cli_version|--version|0|catalog 2.13.5|error
 cli_about|about|0|Binary       : catalog|error
 cli_about_json|about --json|0|"name":"catalog"|error
 cli_about_card|about --card|0|OOCARD1|error
