@@ -16,7 +16,7 @@ ooda-connect|0.12.0|FsRead,FsWrite,Tcp,Bind,Process,Rand,Env|ooda-standard|3a42e
 ooda-realms|0.18.0|Process,FsRead,FsWrite,Env,Time|ooda-standard|9924b5ff00d12ba32adee31ebe7954320031a00eb0bec7249a23c11919db9b11|openooda,linux,windows
 ooda-dashboard|1.2.1|Tcp,Bind,FsRead,FsWrite,Fs,Process,Env,Ffi,Rand,Time|ooda-standard|9a229ea81f7ebc47220fb0ca5224efb3a5c7cea5bc06699bc63e0ed182899c44|openooda,linux,windows
 ooda-tools|0.5.7|FsRead,FsWrite,Process,Env,Time,Rand|ooda-standard|6171ed55124a89b523a0d96bd8fe06c768d5b117c8d9fb192421bc8a6e843567|openooda,linux,windows
-ooda-database|0.5.3|FsRead,FsWrite,Net,Process,Time,Rand|ooda-standard|ee10978f8ea8bd8c6754b9afb44abb55442b3f4a1a7d8beef49df771733b6d91|openooda,linux,windows
+ooda-database|0.6.0|FsRead,FsWrite,Net,Process,Time,Rand|ooda-standard|ee10978f8ea8bd8c6754b9afb44abb55442b3f4a1a7d8beef49df771733b6d91|openooda,linux,windows
 ooda-drivers|0.22.2|FsRead,FsWrite,Dma,Mmio,Pci,Irq,Usb,Frame,Rand|ooda-standard|070c2d88d816c049b7d5bf4bd2be3e60142027570735497c9812492ee10a7e4e|openooda,linux,windows
 ooda-engine|0.3.8|FsRead,FsWrite,Process,Env|ooda-standard|833399f0d9254bebf11b0b1b6b50cafb5b9cc96f77415b5939c2d60bdc8c4516|openooda,linux,windows
 ooda-files|0.8.8|Process,FsRead,FsWrite,Fs,Env,Rand,Ffi,Tcp,Bind|ooda-standard|b773ab2e4bcbf51015176e994678f0fe4575a0ac318a59e88fc0dc5bc9dbaa06|openooda,linux,windows
@@ -27,7 +27,7 @@ ooda-flasher|0.6.2|FsRead,FsWrite,Fs,Tcp,Process,Env,Frame,Ffi|ooda-standard|072
 ooda-hardware|0.16.1|FsReadCap,FsWriteCap,EnvCap,RandCap,FrameCap,DmaCap,MmioCap,IrqCap|ooda-standard|b649ae5b089476c14ee12bc0e8eadfc63f30d86a72da730441d930d3f338c41d|openooda,linux,windows
 ooda-frame|0.10.3|FsRead,FsWrite,Fs,Process,Env,Ffi|ooda-standard|0df44b4f5e3281c26eef297142515c137dca74fae1777f4bc53b77d2760217e6|openooda,linux
 ooda-health|0.7.9|Process,FsRead,FsWrite,Env,Time,Rand|ooda-standard|f4a2165febdfea7692f7d86131ed52edf9d5beb916337a3c10bc8d6d64aa0ccc|openooda,linux,windows
-ooda-inference|0.10.8|Process,Bind,Tcp,Fs,FsRead,FsWrite,Env,Gpu|ooda-standard|c2aea109db11b5de1aac3ca5c5a275d768ac2a1d0fa356b11eaaebb0020c9e32|openooda,linux,windows
+ooda-inference|0.11.0|Process,Bind,Tcp,Fs,FsRead,FsWrite,Env,Gpu|ooda-standard|c2aea109db11b5de1aac3ca5c5a275d768ac2a1d0fa356b11eaaebb0020c9e32|openooda,linux,windows
 ooda-interface|0.10.3|FsRead,FsWrite,Fs,Process,Env,Time,Ffi|ooda-standard|914c7abddf03eb98c6e98b6a63b301838e82ee14761cd022cec5dc30daca1fb5|openooda,linux,windows
 ooda-island|0.2.6|FsRead,FsWrite,Fs,Process,Env,Ffi,Time,Alloc|ooda-standard|180f5402d4cb65cdbce29d477f674f6ba1b5afc97ae36eeba71ca8637bcd753e|openooda,linux,windows
 ooda-kernel|0.34.3|FsReadCap,FsWriteCap,EnvCap,FrameCap,DmaCap,MmioCap,IrqCap|ooda-standard|0bd40acee915691c2b120e8d706a39675af98774ed586579571977f9a613e00e|openooda,linux,windows
@@ -47,7 +47,7 @@ ooda-screensaver|6.0.0|FsRead,FsWrite,Fs,Process,Bind,Time,Ffi,Arena,Gpu|ooda-st
 ooda-screenshot|0.2.6|FsRead,FsWrite,Fs,Process,Env,Time,Ffi|ooda-standard|407f69082c2bfd2f750b3c6db434b4c1df53dc10e5a943e2c73cdba160e8f83b|openooda,linux,windows
 ooda-settings|1.3.3|FsRead,FsWrite,Fs,Process,Env,Ffi|ooda-standard|5e1cf2fd976838591fd1844fc0cfa2860a7e94c15589b305e70c520e843888df|openooda,linux,windows
 ooda-shell|3.5.4|Bind,FsRead,FsWrite,Process,Sys,Env,Time,Rand,Alloc,Thread,Ffi|ooda-standard|c66c26149576fd4556c273106c8cf148afaa096d55608dd7219b375e7a60a53a|openooda,linux,windows
-ooda-sign|0.7.1|FsRead,FsWrite,Process,Env,Time|ooda-standard|ddafded93a0e4957056203a35876068de88f9d8eeeba56ae96d8331ff174b090|openooda,linux,windows
+ooda-sign|0.8.0|FsRead,FsWrite,Process,Env,Time|ooda-standard|ddafded93a0e4957056203a35876068de88f9d8eeeba56ae96d8331ff174b090|openooda,linux,windows
 ooda-ski|0.1.5|FsRead,FsWrite,Fs,Process,Env,Ffi,Time,Thread|ooda-standard|606791c62a266f2f216a0306efb196cb3bed919ad848beff78e87667a242e93d|openooda,linux,windows
 ooda-software|0.15.10|FsRead,FsWrite,Fs,Process,Env,Ffi|ooda-standard|1dbbfe11d99c633d3f851d8695ee74008593fadf7e86a604121b912f6e29b5c3|openooda,linux,windows
 ooda-standard|2.45.0|||c1cf133a5e9eccf8ae91711030ef1a9fb15ce4effde9f5cde28e8f7b57b2b1cc
