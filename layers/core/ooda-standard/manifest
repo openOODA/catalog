@@ -1,5 +1,5 @@
 name=ooda-standard
-version=2.46.0
+version=2.48.0
 caps=
 deps=
 payload=ooda-standard.oo
