@@ -1,0 +1,16 @@
+name=ooda-agent
+version=0.1.0
+caps=FsRead,FsWrite,Env,Process,Tcp
+deps=ooda-standard
+payload=ooda-agent.oo
+commit=
+sha256=83f88e043242d98de21015eeb04f78fbf45309856290c67f391d638b06401808
+sig=
+targets=openooda,linux,windows
+sha256.openooda=916987f2fe95e936cd1a86537554480009d07a0432e5dcd51b3a5744537c7398
+sig.openooda=
+sha256.linux=58d8d61eaf0ac0df8d60273c57b773d7852d4c58beabbe37092c0a34c3f3ca8f
+sig.linux=
+sha256.windows=54f7f9643037444a362b88671705fd2ef9d792d02bd5c956c6a862878eb9b196
+sig.windows=
+description=Zero-trust pure-.oo OODA agent daemon and DE assistant supporting local ORE and OpenAI-compatible APIs.

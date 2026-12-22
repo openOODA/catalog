@@ -64,3 +64,4 @@ ooda-2d|0.1.2|FsRead,FsWrite,Process,Env|ooda-standard|0dcdf670d6b644cd08d084ba7
 ooda-3d|0.1.2|FsRead,FsWrite,Process,Env|ooda-standard|0755368e134563e03035c61a7ed02e6b5c62f8da3b95b93c90d327a8246f978f
 ooda-flathub|0.1.1|FsRead,FsWrite,Process,Env|ooda-standard|1f7ba11c3ad42d3fcfc08598f72195aaf627dcf60d045438de91d259bad5071f
 ooda-ocode|0.1.2|FsRead,FsWrite,Process,Env,Time,Bind,Tcp|ooda-standard|fb90b4dd1620eb96cd02a18f7d4f48199847acdf61e4c20cd24065101adb455e|openooda,linux,windows
+ooda-agent|0.1.0|FsRead,FsWrite,Env,Process,Tcp|ooda-standard|83f88e043242d98de21015eeb04f78fbf45309856290c67f391d638b06401808|openooda,linux,windows
