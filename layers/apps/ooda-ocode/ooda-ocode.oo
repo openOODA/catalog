@@ -1,6 +1,6 @@
-// # ooda-ocode Catalog Descriptor (system)
+// # ooda-ocode Catalog Descriptor (apps)
 //
-// Logline: Canonical signed registry descriptor for ooda-ocode in system.
+// Logline: Canonical signed registry descriptor for ooda-ocode in apps.
 // Setup: Emitted and re-derived by core/cat_index.oo; pure constant surface, zero caps.
 // Beats:
 //   1. cat_name/cat_layer/cat_version return the registered identity triple.
@@ -12,7 +12,7 @@ pub fn cat_name() -> String {
 }
 
 pub fn cat_layer() -> String {
-    return "system";
+    return "apps";
 }
 
 pub fn cat_version() -> String {
