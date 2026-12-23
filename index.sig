@@ -1,4 +1,4 @@
-untrusted comment: openOODA catalog index v2.14.30
-RUQTNGSPbcScA7vyEgIQY9fGXWev6g0KxcHEokeE2Z9BfbrmLxBrgdQhGKmFDHrjY1ZJhvFUZ9XnG3NG3Bkjt0mjdVtwlrDKzA4=
-trusted comment: timestamp:1798027469	file:index	hashed
-claQcZjqxCoyQAGUDu6uuzOiQ13HjX4XATTHxHq2BV3cIzzvF2Lcn+iO5dyo96dRgOW5XNChDVMW6FUb5VNLCw==
+untrusted comment: signature from minisign secret key
+RUQTNGSPbcScAyDt4dw/s4VHVKNdvWBObOQ4MS2XPdfiCfwNLr+x62C3aJh4Zl3HPaM+yzUL9g9DCAow10grp5waBIrpbQF6dQA=
+trusted comment: openOODA catalog v2.14.31
+5Q2TvegaI8jonqoVriMqSD/V9fZpxQNMJicbJWHI77N6DdxFCs8jR/lH39EHnyIPNarVeZACwKzVrPb1ha5ADA==
