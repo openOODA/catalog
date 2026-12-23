@@ -3,7 +3,7 @@ ooda-archive|0.3.10|FsRead,FsWrite,Process,Env,Time,Rand|ooda-standard|fbda2d843
 ooda-authority|0.9.2|Process,FsRead,FsWrite,Env|ooda-standard|6f36a33bc1f8e524cabf3b4a9a200adceffb77ae2542ea6fa2b6a55098ef23f5|openooda,linux,windows
 ooda-boot|0.17.11|FsReadCap,FsWriteCap,EnvCap,FrameCap,DmaCap,TpmCap,BlockCap,SignCap|ooda-standard|ea502cad2d8b89167f291fec658704cd6cef6cc3f6c17781e17bf434c41428a7|openooda,linux,windows
 ooda-bridge|0.9.2|FsRead,FsWrite,Process,Env,Tcp|ooda-standard|c7bb2eecc79dc8c792f3cbcc377a149499e3dd6cf546d8cfcc03924b4dadcbaf|openooda,linux,windows
-ooda-bus|0.19.2|Process,Bind,Tcp,FsRead,FsWrite|ooda-standard|1550128e78a740cd27b1539e0146a5eeac5879b8e6c1ddce710692f306702650|openooda,linux,windows
+ooda-bus|0.19.3|Process,Bind,Tcp,FsRead,FsWrite|ooda-standard|1550128e78a740cd27b1539e0146a5eeac5879b8e6c1ddce710692f306702650|openooda,linux,windows
 ooda-calculator|0.4.3|FsRead,FsWrite,Fs,Process,Env,Ffi|ooda-standard|c3b3a5209f10fa73a3b92708d2c6de585d72c13be02c0bcfa7894eafb0b316f6|openooda,linux,windows
 ooda-calendar|0.1.6|FsRead,FsWrite,Fs,Process,Env,Time,Ffi|ooda-standard|9c0f69258bd6a0bc64e59a6bcf519e2c03b3782d136e281a2b94ca353917a244|openooda,linux,windows
 ooda-camera|0.7.1|FsRead,FsWrite,Fs,Process,Env,Time,Frame,Ffi|ooda-standard|74c9d70325b7e3a8434a91f4927f2cea66b1d00c1cc6e7b23addc23bedbdf9c1|openooda,linux,windows
@@ -30,7 +30,7 @@ ooda-health|0.7.9|Process,FsRead,FsWrite,Env,Time,Rand|ooda-standard|f4a2165febd
 ooda-inference|0.13.0|Process,Bind,Tcp,Fs,FsRead,FsWrite,Env,Gpu|ooda-standard|888f9761ee74cca76a847aedfc9e9e2c2a12128f47791da026ed9a5eb4577207|openooda,linux,windows
 ooda-interface|0.10.3|FsRead,FsWrite,Fs,Process,Env,Time,Ffi|ooda-standard|914c7abddf03eb98c6e98b6a63b301838e82ee14761cd022cec5dc30daca1fb5|openooda,linux,windows
 ooda-island|0.2.6|FsRead,FsWrite,Fs,Process,Env,Ffi,Time,Alloc|ooda-standard|180f5402d4cb65cdbce29d477f674f6ba1b5afc97ae36eeba71ca8637bcd753e|openooda,linux,windows
-ooda-kernel|0.35.3|FsReadCap,FsWriteCap,EnvCap,FrameCap,DmaCap,MmioCap,IrqCap|ooda-standard|0bd40acee915691c2b120e8d706a39675af98774ed586579571977f9a613e00e|openooda,linux,windows
+ooda-kernel|0.35.4|FsReadCap,FsWriteCap,EnvCap,FrameCap,DmaCap,MmioCap,IrqCap|ooda-standard|0bd40acee915691c2b120e8d706a39675af98774ed586579571977f9a613e00e|openooda,linux,windows
 ooda-language|0.8.4|FsRead,FsWrite,Process,Env,CompilerRead|ooda-standard|7f7013ef18b52026ecf2062de1aa938f36e23b06ca22fa445fa56b5d18811fce|openooda,linux,windows
 ooda-network|0.13.4|Process,Bind,Tcp,Udp,FsRead,FsWrite,Env|ooda-standard|b6f6b01a359b8ef1a2b50b209e800ba7def1ab739d8535af3c65a67e3792c324|openooda,linux,windows
 ooda-notepad|0.6.10|Process,FsRead,FsWrite,Fs,Env,Time,Ffi|ooda-standard|80b23fcea664dd71f78def27734441575ce403d1060e10afd8ba19190adbb3ba|openooda,linux,windows
@@ -51,7 +51,7 @@ ooda-sign|0.8.1|FsRead,FsWrite,Process,Env,Time|ooda-standard|ddafded93a0e495705
 ooda-ski|0.1.5|FsRead,FsWrite,Fs,Process,Env,Ffi,Time,Thread|ooda-standard|606791c62a266f2f216a0306efb196cb3bed919ad848beff78e87667a242e93d|openooda,linux,windows
 ooda-software|0.17.1|FsRead,FsWrite,Fs,Process,Env,Ffi|ooda-standard|1dbbfe11d99c633d3f851d8695ee74008593fadf7e86a604121b912f6e29b5c3|openooda,linux,windows
 ooda-standard|2.48.0|||c1cf133a5e9eccf8ae91711030ef1a9fb15ce4effde9f5cde28e8f7b57b2b1cc
-ooda-start|0.19.2|Process,FsRead,FsWrite,Env,Time,Rand|ooda-standard|848e0651a1eb5655625ba4348db9f40c9612af3645368d5f50a261e5d5a0bc4b|openooda,linux,windows
+ooda-start|0.21.1|Process,FsRead,FsWrite,Env,Time,Rand|ooda-standard|848e0651a1eb5655625ba4348db9f40c9612af3645368d5f50a261e5d5a0bc4b|openooda,linux,windows
 ooda-studio|0.7.2|FsRead,FsWrite,Process,Env,Frame|ooda-standard|f57d18d49fb0770257ba807ba26d4b9889dde581cfe52846013f73072df32654|linux,windows
 ooda-terminal|2.4.1|FsRead,FsWrite,Fs,Process,Env,Ffi|ooda-standard|18cb7e07883bb618c35ab8a94567d553ebcbd2d3832f8edf9d05d2b7222087a9|openooda,linux,windows
 ooda-theme|1.6.0|FsRead,FsWrite,Process,Env,Time,Ffi|ooda-standard|276e95d052d17cfa336245ae9af5b7353e4c74ace070d9e1985d4174f7129fa3|openooda,linux,windows
