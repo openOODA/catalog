@@ -65,6 +65,6 @@ ooda-3d|0.4.1|FsRead,FsWrite,Process,Env|ooda-standard|0755368e134563e03035c61a7
 ooda-flathub|0.1.1|FsRead,FsWrite,Process,Env|ooda-standard|1f7ba11c3ad42d3fcfc08598f72195aaf627dcf60d045438de91d259bad5071f
 ooda-ocode|0.1.2|FsRead,FsWrite,Process,Env,Time,Bind,Tcp|ooda-standard|a4f5d60386381b3e3f7e631edd5adc1b18e580edc96c3563e2fa33a36d4c6a69|openooda,linux,windows
 ooda-agent|0.2.0|FsRead,FsWrite,Env,Process,Tcp|ooda-standard|83f88e043242d98de21015eeb04f78fbf45309856290c67f391d638b06401808|openooda,linux,windows
-ooda-ore|0.8.0|FsRead,FsWrite,Env,Process,Gpu|ooda-standard|ab3a7b989486230e001c18655caf207ffdb277a1d27dcb7cedaeb59e3634b26e|openooda,linux,windows
+ooda-ore|0.9.0|FsRead,FsWrite,Env,Process,Gpu|ooda-standard|ab3a7b989486230e001c18655caf207ffdb277a1d27dcb7cedaeb59e3634b26e|openooda,linux,windows
 ooda-4d|0.1.1|FsRead,FsWrite,Process,Env|ooda-standard|25832ad17d4f03fe5e1b145573f15474329d503cf2679925f36313db7e548a53|openooda,linux,windows
 ooda-corsair|0.1.0|FsRead,FsWrite,Process,Env|ooda-standard|10a8cbcebf0470ff363e3ff4aa0274fd7e8eefd7eccf8a395e4e64b706cebcf7|openooda,linux,windows
