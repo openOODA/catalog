@@ -4,6 +4,6 @@ caps=
 deps=
 payload=ooda-standard.oo
 commit=
-sha256=c1cf133a5e9eccf8ae91711030ef1a9fb15ce4effde9f5cde28e8f7b57b2b1cc
+sha256=02975e714fe1c3f01cd01f09917bc89cc9aa39ceefdb53d235e6380c69f69d58
 sig=
 description=Core openOODA standard library providing crypto, networking, filesystem, Wayland UI, and data primitives.

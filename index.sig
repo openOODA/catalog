@@ -1,4 +1,4 @@
-untrusted comment: signature from minisign secret key
-RUQTNGSPbcScAyDt4dw/s4VHVKNdvWBObOQ4MS2XPdfiCfwNLr+x62C3aJh4Zl3HPaM+yzUL9g9DCAow10grp5waBIrpbQF6dQA=
-trusted comment: openOODA catalog v2.14.31
-5Q2TvegaI8jonqoVriMqSD/V9fZpxQNMJicbJWHI77N6DdxFCs8jR/lH39EHnyIPNarVeZACwKzVrPb1ha5ADA==
+untrusted comment: signature from ooda-package
+RUQTNGSPbcScA4Hhidk3mXRlGxk6qqrFTEYbW+u/LROvQ77u8gUFldpJtC+hkplRrZsqNP+LRkBVVzRWXhiCBTIxzdf4jAK5VwQ=
+trusted comment: file:index
+KHlguV/Dqq3QQSSej5SSnEU3fLZzBM71KLBlKtCb+DY3agJMgXqwsov5nOdEDgnt6np7EmSn4kU3FR5YlRGoCA==
