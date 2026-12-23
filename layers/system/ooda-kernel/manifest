@@ -1,5 +1,5 @@
 name=ooda-kernel
-version=0.35.2
+version=0.35.3
 caps=FsReadCap,FsWriteCap,EnvCap,FrameCap,DmaCap,MmioCap,IrqCap
 deps=ooda-standard
 payload=ooda-kernel.oo
