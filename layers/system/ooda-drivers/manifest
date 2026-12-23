@@ -1,5 +1,5 @@
 name=ooda-drivers
-version=0.22.2
+version=0.22.4
 caps=FsRead,FsWrite,Dma,Mmio,Pci,Irq,Usb,Frame,Rand
 deps=ooda-standard
 payload=ooda-drivers.oo

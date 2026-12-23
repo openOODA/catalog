@@ -1,5 +1,5 @@
 name=ooda-boot
-version=0.17.11
+version=0.18.3
 caps=FsReadCap,FsWriteCap,EnvCap,FrameCap,DmaCap,TpmCap,BlockCap,SignCap
 deps=ooda-standard
 payload=ooda-boot.oo

@@ -1,5 +1,5 @@
 name=ooda-firewall
-version=0.11.4
+version=0.13.2
 caps=FsRead,FsWrite,Process,Env,Time,Net,Alloc
 deps=ooda-standard
 payload=ooda-firewall.oo

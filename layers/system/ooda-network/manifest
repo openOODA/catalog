@@ -1,5 +1,5 @@
 name=ooda-network
-version=0.13.4
+version=0.15.6
 caps=Process,Bind,Tcp,Udp,FsRead,FsWrite,Env
 deps=ooda-standard
 payload=ooda-network.oo

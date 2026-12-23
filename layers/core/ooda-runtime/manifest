@@ -1,5 +1,5 @@
 name=ooda-runtime
-version=6.11.1
+version=6.11.2
 caps=FsRead,Env
 deps=ooda-standard
 payload=ooda-runtime.oo

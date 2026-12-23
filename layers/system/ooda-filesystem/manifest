@@ -1,5 +1,5 @@
 name=ooda-filesystem
-version=0.12.8
+version=0.13.4
 caps=Process,FsRead,FsWrite,Env,Time,Rand
 deps=ooda-standard
 payload=ooda-filesystem.oo

@@ -1,5 +1,5 @@
 name=ooda-bus
-version=0.19.3
+version=0.19.8
 caps=Process,Bind,Tcp,FsRead,FsWrite
 deps=ooda-standard
 payload=ooda-bus.oo

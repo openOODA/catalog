@@ -1,4 +1,4 @@
-untrusted comment: signature from minisign secret key
-RUQTNGSPbcScA7w9U0462KahONuKuN6iiTKhaNwE2bqxVm5kSB2tV/NBA4NKLM3DFkSYs7/aog+8B88OGNo7iHDDp5lhVRjTLw0=
-trusted comment: timestamp:1798009180	file:SHA256SUMS	hashed
-mzmDQHXEgsIAK6OdlaRCzHe6YAdtpGhZ5z6B1WSKg+3MlY/4EbijKFOqkocWd0eRGQQXbXazxnFEpmjejOVgBw==
+untrusted comment: openOODA catalog SHA256SUMS v2.14.29
+RUQTNGSPbcScA0EjQQMeyOmxO4Kbj7baXzdotTF5LhFIa/cedrZzDr15CIHgBZbNjQpDY23AB4jmbubV567NoMsJg5r8si1tsA8=
+trusted comment: timestamp:1798021181	file:SHA256SUMS	hashed
+sv25mwGLeot7UDQ3IbOD1XI75zUJFYZmH3tBlQFBucafLqv4fSCDQpqdCQ20nB8cTuJMi7IjxNU5Jdg/+FVdCA==
