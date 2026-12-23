@@ -1,5 +1,5 @@
 name=ooda-compositor
-version=1.12.0
+version=1.12.2
 caps=Process,FsRead,FsWrite,Env,Bind,Fs,Ffi,Gpu
 deps=ooda-standard
 payload=ooda-compositor.oo

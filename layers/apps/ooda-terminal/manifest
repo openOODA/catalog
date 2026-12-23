@@ -1,5 +1,5 @@
 name=ooda-terminal
-version=2.4.1
+version=2.4.2
 caps=FsRead,FsWrite,Fs,Process,Env,Ffi
 deps=ooda-standard
 payload=ooda-terminal.oo
