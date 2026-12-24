@@ -178,14 +178,21 @@ pub fn cat_sums_scan(idx_src: String, sums_src: String) -> Int {
             if !okhex { v = v + 1; }
             if okshape {
                 let asset: String = str_slice(ln, 66, chars_len(ln));
-                let stem: String = cat_sums_asset_stem(asset);
-                let aux: Bool = asset == "ooda-os-x86_64.iso" ||
-                    asset == "ooda-buildbox-x86_64.tar.gz" ||
-                    asset == "openooda-codex-linux-x86_64.tar.gz" ||
-                    asset == "openooda-linux-x86_64" ||
-                    asset == "ooda-install-linux-x86_64" ||
-                    asset == "ooda-install-windows-x86_64.exe" ||
-                    asset == "cap_table.oot";
+                let mut base: String = str_slice(asset, 0, chars_len(asset));
+                if str_ends_with(base, ".sig") {
+                    base = str_slice(base, 0, chars_len(base) - 4);
+                }
+                let stem: String = cat_sums_asset_stem(base);
+                let aux: Bool = base == "ooda-os-x86_64.iso" ||
+                    base == "ooda-buildbox-x86_64.tar.gz" ||
+                    base == "openooda-codex-linux-x86_64.tar.gz" ||
+                    base == "openooda-linux-x86_64" ||
+                    base == "ooda-install-linux-x86_64" ||
+                    base == "ooda-install-openooda-x86_64" ||
+                    base == "ooda-install-windows-x86_64.exe" ||
+                    base == "cap_table.oot" ||
+                    asset == "release-cbom.oot" ||
+                    asset == "release-cbom.oot.cosig";
                 let mut hit: Bool = aux;
                 if !aux && chars_len(stem) > 0 &&
                     str_contains(hay, "\n" + stem + "|") { hit = true; }

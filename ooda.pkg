@@ -1,6 +1,7 @@
 name=catalog
 version=2.13.5
 layer=openOODA
+targets=openooda,linux,windows
 category=Registry
 tags=index,manifest,groups,signing,verify,packages,layers,registry
 status=shipped

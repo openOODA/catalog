@@ -87,6 +87,15 @@ fn t_target_refusals(idx: String) -> Int {
     p = t_expect(!cat_target_verify_sums(man, badsums), "mismatched target sums refused", p);
     let bsd: String = z + "  ooda-bsd-x86_64\n";
     p = t_expect(cat_sums_scan(idx, bsd) > 0, "unauthorized target suffix refused", p);
+    let stale_ctr: String = z + "  ooda-container-linux-x86_64.sig\n";
+    let stale_rlm: String = z + "  ooda-realm-linux-x86_64\n";
+    let stale_dat: String = z + "  ooda-data-linux-x86_64\n";
+    let self_sig: String = z + "  SHA256SUMS.sig\n";
+    let bad_ret: Bool = cat_sums_scan(idx, stale_ctr) > 0 &&
+        cat_sums_scan(idx, stale_rlm) > 0 &&
+        cat_sums_scan(idx, stale_dat) > 0 &&
+        cat_sums_scan(idx, self_sig) > 0;
+    p = t_expect(bad_ret, "stale container/realm/data and self SHA256SUMS.sig refused", p);
     return p;
 }
 
@@ -94,10 +103,10 @@ pub fn main(fs: &FsReadCap, _args: List[String]) -> Result[Int, String] {
     let ix: Result[String, String] = ooda_read_file(fs, "index");
     let idx: String = match ix { Ok(s) => s, Err(_) => "" };
     let p: Int = t_refuse(fs) + t_target_refusals(idx);
-    if p == 18 {
-        println("PASS: refusal suite (18/18 assertions)");
+    if p == 19 {
+        println("PASS: refusal suite (19/19 assertions)");
         return Ok(0);
     }
-    println("FAIL: refusal suite (" + p.to_string() + "/18 assertions)");
+    println("FAIL: refusal suite (" + p.to_string() + "/19 assertions)");
     return Ok(2);
 }

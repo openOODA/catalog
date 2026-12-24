@@ -7,4 +7,7 @@ commit=
 sha256=8eaf579c6288272788774ac7e24d664f3e66361aa819123849c570dedf04f929
 sig=
 targets=openooda,linux,windows
+sha256.openooda=b90ca3cdc838be7e1a432e7ee0a8324f8eb90c885a4fbc911ce5b57b9a824483
+sha256.linux=0640037a90f7e8839232753ede7a296576e3b2a49f48111fe74d882d54fedccb
+sha256.windows=0823ab63a276b80d0fd757bb5dc5a66fb2dc2186f4a8fe4585809a15a4418863
 description=Deterministic 3D software rasterizer, voxel and 6-DoF simulation, procgen, rollback netcode and asset packing engine.

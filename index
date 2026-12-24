@@ -13,7 +13,7 @@ ooda-clock|0.1.7|FsRead,FsWrite,Fs,Process,Env,Time,Ffi|ooda-standard|97c0562818
 ooda-compiler|0.49.0|FsRead,FsWrite,Process,Env,Arena,Thread,Rand,CompilerRead|ooda-standard|a4e36827f3c1601d60fa96ab822a40e0805124e01ffc09f5f5ca308b4b47aea3|linux
 ooda-compositor|1.12.2|Process,FsRead,FsWrite,Env,Bind,Fs,Ffi,Gpu|ooda-standard|aa5c27b67f7f34b6be802231915b4ee7b8ddca75ce6cc9d584115a24dbfe9eac|openooda,linux,windows
 ooda-connect|0.12.0|FsRead,FsWrite,Tcp,Bind,Process,Rand,Env|ooda-standard|3a42e3f599ade129126ea8f8ad34b77060e3a6e17e8307c6208aa4acddb3933f|openooda,linux,windows
-ooda-realms|0.18.1|Process,FsRead,FsWrite,Env,Time|ooda-standard|c450f3cc5386b98e7ddbe6c92c5b727c46164acc0483d0ef9a8cacaf3f590acd|openooda,linux,windows
+ooda-realms|0.18.1|Process,FsRead,FsWrite,Env,Time|ooda-standard|c450f3cc5386b98e7ddbe6c92c5b727c46164acc0483d0ef9a8cacaf3f590acd|openooda,linux
 ooda-dashboard|1.2.1|Tcp,Bind,FsRead,FsWrite,Fs,Process,Env,Ffi,Rand,Time|ooda-standard|9a229ea81f7ebc47220fb0ca5224efb3a5c7cea5bc06699bc63e0ed182899c44|openooda,linux,windows
 ooda-tools|0.5.7|FsRead,FsWrite,Process,Env,Time,Rand|ooda-standard|6171ed55124a89b523a0d96bd8fe06c768d5b117c8d9fb192421bc8a6e843567|openooda,linux,windows
 ooda-database|0.9.0|FsRead,FsWrite,Net,Process,Time,Rand|ooda-standard|b0d97e830e2c973a97f2e32c57ff57e1d32c910a4b94ebe12c6a432ee7bf41b3|openooda,linux,windows

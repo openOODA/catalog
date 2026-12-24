@@ -7,4 +7,7 @@ commit=
 sha256=bd272c16767f09c6715479869d6296667b8b567936571eb3fdeef4db1848dc9e
 sig=
 targets=openooda,linux,windows
+sha256.openooda=9c5e92c02ae114d3ad6e26fbdc8acda2d382205dc6863bab3fa1b7107f4f2dd0
+sha256.linux=ca11856eaf114211e010c25a01e9dbdcd09fad18c3119b2a8b933cc07358dba2
+sha256.windows=3d9c021f0b799daa54a447628b4bb16ebc0942174e6cf93ef213378beadc0fe8
 description=Pure-.oo 2D graphics, SDF/vector, sprite, tilemap, and simulation engine for openOODA DE, ooda-frame, and games

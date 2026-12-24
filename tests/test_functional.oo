@@ -75,9 +75,13 @@ fn t_targets(idx: String) -> Int {
     let z: String = "0000000000000000000000000000000000000000000000000000000000000000";
     let sums: String = z + "  ooda-openooda-x86_64\n" +
         z + "  ooda-linux-x86_64\n" +
-        z + "  ooda-windows-x86_64.exe\n";
+        z + "  ooda-linux-x86_64.sig\n" +
+        z + "  ooda-windows-x86_64.exe\n" +
+        z + "  ooda-install-openooda-x86_64\n" +
+        z + "  release-cbom.oot\n" +
+        z + "  release-cbom.oot.cosig\n";
     p = t_expect(cat_target_verify_sums(man, sums), "multi-target sums accepted", p);
-    p = t_expect(cat_sums_scan(idx, sums) == 0, "multi-target sums assets indexed", p);
+    p = t_expect(cat_sums_scan(idx, sums) == 0, "multi-target + sig + cbom sums assets indexed", p);
     return p;
 }
 

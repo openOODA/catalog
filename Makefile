@@ -1,5 +1,7 @@
 OODA_COMPILER ?= $(HOME)/.openooda/bin/ooda-compiler
-export OODA_COMPILER
+OODA_SIGN ?= $(HOME)/.openooda/bin/ooda-sign
+export OODA_COMPILER OODA_SIGN
+CBOM_OUT ?= dist/catalog-cbom.oot
 OODA_READDIR ?= $(HOME)/.openooda:$(CURDIR):/usr:/lib:/lib64
 OODA_WRITEDIR ?= $(CURDIR)
 TMPDIR := $(CURDIR)/.ooda-cache/tmp
@@ -18,7 +20,7 @@ OODA_STANDARD_ROOT ?= $(HOME)/.openooda/ooda-standard
 export OODA_STANDARD_ROOT
 ENV := TMPDIR=$(TMPDIR) OODA_LOCAL_ONLY=1 OO_LIST_AMBIENT_QUOTA=$(OO_LIST_AMBIENT_QUOTA) OO_LINT_ROOTS=$(CURDIR) OODA_COMPILER=$(OODA_COMPILER) OODA_FS_READDIR=$(OODA_READDIR) OODA_FS_WRITEDIR=$(OODA_WRITEDIR) OODA_RUNTIME_ROOT=$(OODA_RUNTIME_ROOT) OODA_STANDARD_ROOT=$(OODA_STANDARD_ROOT)
 
-.PHONY: all build verify test det check sync sums line-cap file-law academy density vocab shape link-law lint-oo-size clean
+.PHONY: all build verify test det check sync cbom verify-cbom sums line-cap file-law academy density vocab shape link-law lint-oo-size clean
 
 all: build verify test det
 
@@ -163,10 +165,21 @@ verify: line-cap file-law academy density vocab shape link-law lint-oo-size chec
 sync: $(BIN)
 	@$(ENV) ./$(BIN) sync . && echo "PASS: catalog sync ."
 
+cbom:
+	@mkdir -p dist .ooda-cache/tmp
+	@test -n "$(CBOM_SK)" && test -n "$(CBOM_SK2)" || { echo "FAIL: set CBOM_SK and CBOM_SK2 (Cat-5 ML-DSA-87 + SLH-DSA-256f)"; exit 1; }
+	@$(ENV) $(OODA_SIGN) cbom generate . --sums SHA256SUMS -o $(CBOM_OUT) --sk "$(CBOM_SK)" --sk2 "$(CBOM_SK2)"
+	@echo "PASS: generated signed SPDX-2.3 + CBOM $(CBOM_OUT) + $(CBOM_OUT).cosig"
+
+verify-cbom:
+	@test -n "$(CBOM_PK)" && test -n "$(CBOM_PK2)" || { echo "FAIL: set CBOM_PK and CBOM_PK2"; exit 1; }
+	@$(ENV) $(OODA_SIGN) cbom verify $(CBOM_OUT) --pk "$(CBOM_PK)" --pk2 "$(CBOM_PK2)" --sig-file $(CBOM_OUT).cosig
+	@echo "PASS: verified signed SPDX-2.3 + CBOM $(CBOM_OUT)"
+
 test: $(BIN)
 	@mkdir -p .ooda-cache/tmp
-	@$(ENV) $(OODA_COMPILER) build --target x86_64-linux tests/test_functional.oo -o $(TESTBIN) > /dev/null
-	@$(ENV) $(OODA_COMPILER) build --target x86_64-linux tests/test_refusal.oo -o $(TESTBIN2) > /dev/null
+	@$(ENV) $(OODA_COMPILER) build --no-cache --target x86_64-linux tests/test_functional.oo -o $(TESTBIN) > /dev/null
+	@$(ENV) $(OODA_COMPILER) build --no-cache --target x86_64-linux tests/test_refusal.oo -o $(TESTBIN2) > /dev/null
 	@OODA_LEAK_CHECK=1 PATH=/nonexistent $(ENV) ./$(TESTBIN) | grep -q "PASS: functional" && echo "PASS: functional suite under PATH=/nonexistent + OODA_LEAK_CHECK=1"
 	@OODA_LEAK_CHECK=1 PATH=/nonexistent $(ENV) ./$(TESTBIN2) | grep -q "PASS: refusal" && echo "PASS: refusal suite under PATH=/nonexistent + OODA_LEAK_CHECK=1"
 	@PATH=/nonexistent $(ENV) ./$(BIN) verify . | grep -q "PASS: catalog verify (70 packages)" && echo "PASS: catalog verify ."
@@ -185,6 +198,13 @@ test: $(BIN)
 	@rc=0; PATH=/nonexistent $(ENV) ./$(BIN) about --unknown-flag > /dev/null 2>&1 || rc=$$?; [ "$$rc" = "2" ] && echo "PASS: about --unknown-flag refuses with exit 2"
 	@PATH=/nonexistent $(ENV) ./$(BIN) theme ooda-dark | grep -q "catalog" && echo "PASS: theme ooda-dark"
 	@rc=0; PATH=/nonexistent $(ENV) ./$(BIN) theme nosuchtheme > /dev/null 2>&1 || rc=$$?; [ "$$rc" = "2" ] && echo "PASS: unknown theme refuses with exit 2"
+	@rm -rf .ooda-cache/cbom-test && mkdir -p .ooda-cache/cbom-test
+	@$(ENV) $(OODA_SIGN) dual-keygen --seed 0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20 --seed2 101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f -o .ooda-cache/cbom-test/k > /dev/null
+	@$(ENV) $(OODA_SIGN) cbom generate . --sums SHA256SUMS -o .ooda-cache/cbom-test/catalog-cbom.oot --sk .ooda-cache/cbom-test/k.mldsa87.sk --sk2 .ooda-cache/cbom-test/k.slh256f.sk > /dev/null
+	@$(ENV) $(OODA_SIGN) cbom verify .ooda-cache/cbom-test/catalog-cbom.oot --pk .ooda-cache/cbom-test/k.mldsa87.pk --pk2 .ooda-cache/cbom-test/k.slh256f.pk --sig-file .ooda-cache/cbom-test/catalog-cbom.oot.cosig | grep -q "cbom verify OK" && echo "PASS: Cat-5 signed SPDX-2.3 + CBOM roundtrip"
+	@sed 's/SPDX-2.3/SPDX-9.9/' .ooda-cache/cbom-test/catalog-cbom.oot > .ooda-cache/cbom-test/tampered.oot
+	@rc=0; $(ENV) $(OODA_SIGN) cbom verify .ooda-cache/cbom-test/tampered.oot --pk .ooda-cache/cbom-test/k.mldsa87.pk --pk2 .ooda-cache/cbom-test/k.slh256f.pk --sig-file .ooda-cache/cbom-test/catalog-cbom.oot.cosig > /dev/null 2>&1 || rc=$$?; [ "$$rc" != "0" ] && echo "PASS: tampered SPDX-2.3 + CBOM refused"
+	@rm -rf .ooda-cache/cbom-test
 	@echo "ALL TESTS PASSED"
 
 

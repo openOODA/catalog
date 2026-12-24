@@ -6,3 +6,6 @@ payload=ooda-realms.oo
 commit=
 sha256=c450f3cc5386b98e7ddbe6c92c5b727c46164acc0483d0ef9a8cacaf3f590acd
 sig=
+targets=openooda,linux
+sha256.openooda=9acc7dca8f2296141fd6f02ed94d768c57ec0e4dbc57e2216a8bd9ef272ecc0c
+sha256.linux=247348825e9868af0fac1e442438fcd5f3e24ac3479340d5033af6aedceb40e3
