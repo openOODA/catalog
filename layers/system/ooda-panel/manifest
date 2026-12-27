@@ -1,10 +1,10 @@
 name=ooda-panel
-version=1.9.4
+version=1.9.5
 caps=Process,FsRead,FsWrite,Fs,Env,Bind,Time,Ffi
 deps=ooda-standard
 payload=ooda-panel.oo
 commit=
-sha256=b362ef3bab40b40496775ee7f2271b0de1b37565533c10da8b9a9f20356e10d6
+sha256=9cbef3eafc0ccb618249eeff6ee030ee3692428d6bc2056201ad80e8669641fb
 sig=
 targets=openooda
 sha256.openooda=165a56d5ba24f83978579a475032e9087701b57acdd639391d1a0d17d5c79799

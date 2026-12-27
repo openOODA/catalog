@@ -71,9 +71,15 @@ pub fn cat_sums_scan(idx_src: String, sums_src: String) -> Int {
         j = j + 1;
         if chars_len(ln) == 0 { continue; }
         count = count + 1;
-        if !cat_sums_line_hex_ok(ln) { v = v + 1; continue; }
+        if !cat_sums_line_hex_ok(ln) {
+            v = v + 1;
+            continue;
+        }
         let asset: String = str_slice(ln, 66, chars_len(ln));
-        if str_ends_with(asset, ".sig") { v = v + 1; continue; }
+        if str_ends_with(asset, ".sig") {
+            v = v + 1;
+            continue;
+        }
         if cat_sums_seen(seen, asset) { v = v + 1; }
         seen = list_push(seen, asset);
         let stem: String = cat_sums_asset_stem(asset);

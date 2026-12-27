@@ -1,10 +1,10 @@
 name=ooda-database
-version=0.9.0
+version=0.10.2
 caps=FsRead,FsWrite,Net,Process,Time,Rand
 deps=ooda-standard
 payload=ooda-database.oo
 commit=
-sha256=b0d97e830e2c973a97f2e32c57ff57e1d32c910a4b94ebe12c6a432ee7bf41b3
+sha256=cfee58639b413cc494b53e9104fa3ee439f63023cf9c84ffc34ade7a62a1a6ef
 sig=
 targets=openooda,linux,windows
 sha256.openooda=85d5cda40788731305cb5fb9682f2a5c97c9dd4418609df9f71ed1c4749b4f45

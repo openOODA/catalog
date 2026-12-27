@@ -1,10 +1,10 @@
 name=ooda-ore
-version=1.0.0
+version=1.2.0
 caps=FsRead,FsWrite,Env,Process,Gpu
 deps=ooda-standard
 payload=ooda-ore.oo
 commit=
-sha256=f41a36c9479a8eb022645f41ebe2db742849ef35e253d7de53e9973b7d82b7dc
+sha256=4b6ab96fd9dce45a8e77b6a138ef5971a94151c02d208648ecc76b625d2a4282
 sig=
 targets=openooda,linux,windows
 sha256.openooda=d9bc4f36c83462dd4b4989ae4314b9b055f222fe46ced97a970c2aee34463049

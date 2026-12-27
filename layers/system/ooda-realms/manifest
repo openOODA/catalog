@@ -1,11 +1,12 @@
 name=ooda-realms
-version=0.18.1
+version=0.19.1
 caps=Process,FsRead,FsWrite,Env,Time
 deps=ooda-standard
 payload=ooda-realms.oo
 commit=
-sha256=c450f3cc5386b98e7ddbe6c92c5b727c46164acc0483d0ef9a8cacaf3f590acd
+sha256=057559efcbd9c88f223edfae77831339d4af21d503e6d207c858a440ce8200d7
 sig=
 targets=openooda,linux
 sha256.openooda=9acc7dca8f2296141fd6f02ed94d768c57ec0e4dbc57e2216a8bd9ef272ecc0c
 sha256.linux=247348825e9868af0fac1e442438fcd5f3e24ac3479340d5033af6aedceb40e3
+description=Pure-.oo sandboxed execution realms and isolation manager for openOODA.

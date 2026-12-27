@@ -1,10 +1,10 @@
 name=ooda-inference
-version=0.14.0
+version=0.16.0
 caps=Process,Bind,Tcp,Fs,FsRead,FsWrite,Env,Gpu
 deps=ooda-standard
 payload=ooda-inference.oo
 commit=
-sha256=5d8e4fab6e82765fbcca6a3b6af0951aea884a6e9f806a6190ae17235f1e0d31
+sha256=75932ffd9fc14f9be063201be0f7516b2250bbdb9daf23be19cadeafa94ec516
 sig=
 targets=openooda,linux,windows
 sha256.openooda=ca27e99c77b54999f628b545738a1cec6e0669fab7ba9ac3b9b8e4573fcb1321

@@ -1,10 +1,10 @@
 name=ooda-boot
-version=0.18.3
+version=0.18.4
 caps=FsReadCap,FsWriteCap,EnvCap,FrameCap,DmaCap,TpmCap,BlockCap,SignCap
 deps=ooda-standard
 payload=ooda-boot.oo
 commit=
-sha256=be34e7d2bf2f5f81d44cd63400ab10a9c6ddfdcefc8e36f8664e3469ee63db90
+sha256=ab2a5a385d9c872a504dae88ba5bbcbfcb03b135864cc4ddc1a78cde2c326581
 sig=
 targets=openooda
 sha256.openooda=8bb74a9246f47ec8137ff61763c9b69690b109038e48e44e76c4a9b05f114c9a

@@ -1,10 +1,10 @@
 name=ooda-clock
-version=0.1.7
+version=0.1.8
 caps=FsRead,FsWrite,Fs,Process,Env,Time,Ffi
 deps=ooda-standard
 payload=ooda-clock.oo
 commit=
-sha256=97c0562818be0f4159eb5357d91d5f6aa7f8b06c24c2827a6a43bf5fbb788fbd
+sha256=26c73f81eb8740e90f47130ed982ae2246e628c39a543759831b77553a7ec48d
 sig=
 targets=openooda,linux,windows
 sha256.openooda=55e4a21e6753563b043770f9ebd80c23610455cabb2e94f22cc6a07a71144b41

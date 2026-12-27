@@ -1,10 +1,10 @@
 name=ooda-authority
-version=0.9.2
+version=0.9.3
 caps=Process,FsRead,FsWrite,Env
 deps=ooda-standard
 payload=ooda-authority.oo
 commit=
-sha256=6f36a33bc1f8e524cabf3b4a9a200adceffb77ae2542ea6fa2b6a55098ef23f5
+sha256=18878aef616f7ddaab091dfa81eca48bbedaec905befdcf90bbe9283803c8e0f
 sig=
 targets=openooda
 sha256.openooda=bc6cd9b87a1ab919a69e52296c7e88d80e0c02292c78d618f6364fb1e884c67a

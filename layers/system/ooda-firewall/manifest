@@ -1,10 +1,10 @@
 name=ooda-firewall
-version=0.13.2
+version=0.13.5
 caps=FsRead,FsWrite,Process,Env,Time,Net,Alloc
 deps=ooda-standard
 payload=ooda-firewall.oo
 commit=
-sha256=bff516f7f74a5e47c56341ec8cc6573e880d4b79c0942ce01b38f7ba1cc72b05
+sha256=df675be167abba8e1ad74946b9b0ba157ccde3b8903b9511371e0165ccb357cf
 sig=
 targets=openooda,linux
 sha256.openooda=00738e859a18bb23a7369b7688f442e8248615737fbce1aa67c55869410077c0

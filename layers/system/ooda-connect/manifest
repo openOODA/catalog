@@ -1,10 +1,10 @@
 name=ooda-connect
-version=0.12.0
+version=0.15.1
 caps=FsRead,FsWrite,Tcp,Bind,Process,Rand,Env
 deps=ooda-standard
 payload=ooda-connect.oo
 commit=
-sha256=3a42e3f599ade129126ea8f8ad34b77060e3a6e17e8307c6208aa4acddb3933f
+sha256=2c64264808a832ca278bf132c0a4760b489d4e4069c1123f32e2e36eeb7f0bb5
 sig=
 targets=openooda,linux,windows
 sha256.openooda=036356b042f81ade5e391954d64e12e28312b8b49882c87358b90edc3a666a02

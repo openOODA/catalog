@@ -31,11 +31,6 @@ pub fn cat_index_rows(src: String) -> List[String] {
     return out;
 }
 
-fn cat_desc_field_ok(v: String) -> Bool {
-    return !str_contains(v, "\"") && !str_contains(v, "\\") &&
-        !str_contains(v, "\n") && !str_contains(v, "\r");
-}
-
 fn cat_desc_val_fn(fn_name: String, v: String) -> String {
     let mut out: String = "pub fn " + fn_name + "() -> String {\n";
     if chars_len(v) <= 90 {
@@ -78,15 +73,19 @@ pub fn cat_index_ok(fs: &FsReadCap, lroot: String, row: String) -> Bool {
     let caps: String = list_get(f, 2);
     let deps: String = list_get(f, 3);
     let sha: String = list_get(f, 4);
-    if !cat_desc_field_ok(name) || !cat_desc_field_ok(ver) ||
-        !cat_desc_field_ok(caps) || !cat_desc_field_ok(deps) { return false; }
+    let joined: String = name + ver + caps + deps;
+    if str_contains(joined, "\"") || str_contains(joined, "\\") ||
+        str_contains(joined, "\n") || str_contains(joined, "\r") { return false; }
     let pkgs: List[String] = cat_pkgs(fs, lroot);
     let mut dir: String = "";
     let mut hits: Int = 0;
     let mut i: Int = 0;
     while i < list_len(pkgs) {
         let d: String = list_get(pkgs, i);
-        if cat_tail(d) == name { dir = d; hits = hits + 1; }
+        if cat_tail(d) == name {
+            dir = d;
+            hits = hits + 1;
+        }
         i = i + 1;
     }
     if hits != 1 { return false; }

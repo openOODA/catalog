@@ -1,10 +1,10 @@
 name=ooda-filesystem
-version=0.13.5
+version=0.13.6
 caps=Process,FsRead,FsWrite,Env,Time,Rand
 deps=ooda-standard
 payload=ooda-filesystem.oo
 commit=
-sha256=70dcb829922a589b5c29c3bbdc94a05fe34229f921fec7e7f5ed071f0d422e5f
+sha256=90c406c9a02d9dbb41f40c55030418b50c27a1e12c126abc4b88c4312df491b3
 sig=
 targets=openooda,linux,windows
 sha256.openooda=e28462a8d7afc5e94c573d4f0f7cc033f6564e1079148cd6ef63709f82928ee3

@@ -1,10 +1,10 @@
 name=ooda-bus
-version=0.19.8
+version=0.22.1
 caps=Process,Bind,Tcp,FsRead,FsWrite
 deps=ooda-standard
 payload=ooda-bus.oo
 commit=
-sha256=ec40f3930a513d1cc49f1424d62523162b73b606b8e0caf5dd95b2f2db78aa51
+sha256=b05f83529aaadf17f922b7e9bb780ddce2302eff92a0205330cc351d2852d2e1
 sig=
 targets=openooda
 sha256.openooda=505395f6f910bcaee5d8cf8b7f59f7824651058828a267c676cfbdbec7355d46

@@ -1,10 +1,10 @@
 name=ooda-network
-version=0.15.6
+version=0.15.7
 caps=Process,Bind,Tcp,Udp,FsRead,FsWrite,Env
 deps=ooda-standard
 payload=ooda-network.oo
 commit=
-sha256=91d1efa6b0de9cf20d12e49ba4eb249da39af46153ef8bd16470f98c2572eed3
+sha256=fa85e84c50eec29558051bf2ae735f69c76b1a3ff84d8fe9ecf08af345fe6878
 sig=
 targets=openooda,linux
 sha256.openooda=ff84a613087a3d57ec7905f0dc24573a3f1a4355dbfb0df92b7084c7bb00d3c5

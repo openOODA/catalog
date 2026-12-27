@@ -1,10 +1,10 @@
 name=ooda-portal
-version=1.1.4
+version=1.2.1
 caps=FsRead,FsWrite,Fs,Env,Bind,Time,Ffi
 deps=ooda-standard
 payload=ooda-portal.oo
 commit=
-sha256=c4719357fced5c5762abda1930647351227711b4e9cd1fe2f6bcb9bffd51dd8f
+sha256=9823999e419f32fd6a99bf748c87c6e81136e02664d2556a70bfceb798bb999d
 sig=
 targets=openooda,linux
 sha256.openooda=8a39c14afc9863701391565448d1c8985761f87279365bb9092c49f345e2f230

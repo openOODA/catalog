@@ -1,10 +1,10 @@
 name=ooda-drivers
-version=0.22.4
+version=0.22.6
 caps=FsRead,FsWrite,Dma,Mmio,Pci,Irq,Usb,Frame,Rand
 deps=ooda-standard
 payload=ooda-drivers.oo
 commit=
-sha256=16e0d0ceb53d6db0797226d78a7717d2a31cae3b7ad82f6db2198776745b7dfb
+sha256=04b7ee3b18462d095f9655c094af71045c22ff1439b30fe3bc09ff47dd412af2
 sig=
 targets=openooda
 sha256.openooda=290f4b70aca65bbcf62623972ca9af35a5c66aa103e672d4bd1f612514f47946

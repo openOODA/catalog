@@ -1,10 +1,10 @@
 name=ooda-bridge
-version=0.9.2
+version=0.9.3
 caps=FsRead,FsWrite,Process,Env,Tcp
 deps=ooda-standard
 payload=ooda-bridge.oo
 commit=
-sha256=c7bb2eecc79dc8c792f3cbcc377a149499e3dd6cf546d8cfcc03924b4dadcbaf
+sha256=10c792b0ae46ddf2a3b5ef1c44332f120950cd7813707c57171728037ac3a0fa
 sig=
 targets=openooda,linux,windows
 sha256.openooda=dc8e869bad01c87f64c4ae2bccb3ec12977f23bc3fe345b24b6decf09d6802d6

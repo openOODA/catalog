@@ -1,10 +1,10 @@
 name=ooda-terminal
-version=2.4.2
+version=2.4.4
 caps=FsRead,FsWrite,Fs,Process,Env,Ffi
 deps=ooda-standard
 payload=ooda-terminal.oo
 commit=
-sha256=82197620b7004e248a057bcf3b3e5cb35ae30dfa113e2172840d9cd7f686311b
+sha256=4114247c09dfc991da1cd116bc3562f461a372305e08a228b997c292a9fc0d1b
 sig=
 targets=openooda,linux,windows
 sha256.openooda=f9eee862e90c157860d17cac18ca9b7510701b511f3c101a08239eef626bbf84

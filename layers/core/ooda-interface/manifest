@@ -1,10 +1,10 @@
 name=ooda-interface
-version=0.10.3
+version=0.11.2
 caps=FsRead,FsWrite,Fs,Process,Env,Time,Ffi
 deps=ooda-standard
 payload=ooda-interface.oo
 commit=
-sha256=914c7abddf03eb98c6e98b6a63b301838e82ee14761cd022cec5dc30daca1fb5
+sha256=7ede4976e96709eb3de4cc48209b8435215832ab767a16fda1e71c08424a9605
 sig=
 targets=openooda,linux,windows
 sha256.openooda=1d3a31181ae0fed84b6dafaf863a315264f5211223087403a4a80594c0abc417

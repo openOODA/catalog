@@ -1,10 +1,10 @@
 name=ooda-start
-version=0.21.6
+version=0.21.7
 caps=Process,FsRead,FsWrite,Env,Time,Rand
 deps=ooda-standard
 payload=ooda-start.oo
 commit=
-sha256=30766a1f1d053fa04a633f71a22ec6b40280e6540de12f6f93c1c6b7f32d3ade
+sha256=6e8f164dad530adfe2e2549a4af5bdd9f79027941b9f5770034f48b33086a477
 sig=
 targets=openooda
 sha256.openooda=788298b7826856562703843a1d4d0ba0731d1a7b2af46efe6ad4e2cda695b541

@@ -1,11 +1,12 @@
 name=ooda-frame
-version=0.10.3
+version=0.11.0
 caps=FsRead,FsWrite,Fs,Process,Env,Ffi
 deps=ooda-standard
 payload=ooda-frame.oo
 commit=
-sha256=0df44b4f5e3281c26eef297142515c137dca74fae1777f4bc53b77d2760217e6
+sha256=74a17926eae8394da046ef0c24c3165c87dfca1a2a8ff4f53d35b6ed11f011ec
 sig=
 targets=openooda,linux
 sha256.openooda=172c20b1484d32292d64de86b2c4b88762daf9a4b553d1f355709abf444c717a
 sha256.linux=e83a6b43c8f4d6b97690fd2f551371b5ae75c2a8a75847837b102491ac7a2ecf
+description=Pure-.oo terminal UI framework and layout engine for openOODA applications.
