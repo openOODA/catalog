@@ -1,4 +1,4 @@
-untrusted comment: signature from catalog
+untrusted comment: signature from minisign secret key
 RUQTNGSPbcScA+gGFT9LZ7WwgOSobC/KOxQiBQGrnUmIhpHDZ9vduyj9xZlD6PcUBumwpJxAir9EMM98zyS59GwZcFyXlm8vPQg=
-trusted comment: file:index
-SZxqacXuT0CEqiKnhWrDFvRaQjrVXfuYpAzcRv7MnWOVeRyM9OgFQKDUAnBsd5N+8l++DBagirVFz2K0Hhn8Bw==
+trusted comment: timestamp:1798384734	file:index	hashed
+lHNPbPKmb80pGIdFlsSAo5Aggb1hYmnEvKlTedpy/fv2xYKaP/p4kpdf+FJo4740HW3so4KtSM5mnCL9K0HXDQ==
