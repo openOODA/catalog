@@ -10,10 +10,10 @@
 //   3. Self-verify every generated .minisig against the derived .pub key before returning.
 
 import "ooda-standard/core/encoding/base64/base64.oo";
-import "ooda-standard/core/encoding/hex/hex.oo";
+import "ooda-standard/core/encoding/hex.oo";
 import "ooda-standard/sec/asymmetric/ecc/ed25519/ed25519.oo";
-import "core/blake2b.oo";
-import "core/minisign.oo";
+import "core/sign/blake2b.oo";
+import "core/sign/minisign.oo";
 
 fn ms_s_strip_cr(s: String) -> String {
     let n: Int = bytes_len(s);
@@ -118,7 +118,7 @@ pub fn pm_minisign_sign_ed(sk_text: String, msg: String, trusted_comment: String
     if graw_r.is_err() { return Err("cannot encode global signature"); }
     let sraw: String = match sraw_r { Ok(s) => s, Err(_) => "" };
     let graw: String = match graw_r { Ok(s) => s, Err(_) => "" };
-    let out: String = "untrusted comment: signature from ooda-package\n" + base64_encode(sraw) +
+    let out: String = "untrusted comment: signature from catalog\n" + base64_encode(sraw) +
         "\ntrusted comment: " + tc + "\n" + base64_encode(graw) + "\n";
     if !pm_minisign_verify(pub_txt, msg, out) { return Err("minisign self-verification failed"); }
     return Ok(out);

@@ -1,0 +1,12 @@
+name=ooda-torch
+version=0.4.1
+caps=FsRead,FsWrite,Env,Gpu
+deps=ooda-standard
+payload=ooda-torch.oo
+commit=
+sha256=8e30e6d3f2528adddbcc1f05b211950754e8738ad9c1b3efd2f94203dd08c8b6
+sig=
+targets=openooda,linux
+sha256.openooda=2c8bd5a82811d7adb4e263b9a7c118421a09f834d94d717bd3235cbeeee15715
+sha256.linux=8d47eba20483b8da8e3852f7a56385d58472953347679455d4da829d4e44ab9d
+description=Pure-.oo capability-gated GPU tensor, reverse-mode autograd, and 1.58-bit neural engine.

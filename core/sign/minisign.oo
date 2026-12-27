@@ -12,7 +12,7 @@
 import "ooda-standard/core/encoding/base64/base64.oo";
 import "ooda-standard/core/encoding/hex.oo";
 import "ooda-standard/sec/asymmetric/ecc/ed25519/ed25519.oo";
-import "core/blake2b.oo";
+import "core/sign/blake2b.oo";
 
 fn ms_strip_cr(s: String) -> String {
     let n: Int = bytes_len(s);
@@ -90,6 +90,16 @@ pub fn pm_minisign_verify(pub_text: String, msg: String, sig_text: String) -> Bo
     let pay_hex: String = if a1 == 68 { pm_blake2b_512_hex(msg) } else { hex_encode(msg) };
     if !ed25519_verify_hex(pk_hex, pay_hex, hex_encode(sig_raw)) { return false; }
     return ms_verify_global(pk_hex, sig_raw, l2, l3);
+}
+
+pub fn pm_minisign_verify_for(pub_text: String, msg: String, sig_text: String, expected_tc: String) -> Bool {
+    if !pm_minisign_verify(pub_text, msg, sig_text) { return false; }
+    let lines: List[String] = str_split(sig_text, "\n");
+    if list_len(&lines) < 3 { return false; }
+    let l2: String = ms_strip_cr(list_get(&lines, 2));
+    if !str_starts_with(l2, "trusted comment: ") { return false; }
+    let tc: String = byte_slice(l2, 17, bytes_len(l2));
+    return str_contains(tc, expected_tc);
 }
 
 pub fn pm_minisign_parse_keyset(text: String) -> List[String] {

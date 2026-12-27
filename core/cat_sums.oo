@@ -1,0 +1,89 @@
+// # Catalog SHA256SUMS Parity Verifier
+//
+// Logline: Verify SHA256SUMS rows are well-formed lowercase 64-hex entries with no duplicates,
+//          no .sig rows, valid stems, and sibling persona allowlist enforcement.
+// Setup: Pure string page; zero caps; imports cat_targets.oo for asset stem parsing.
+// Beats:
+//   1. cat_sib_traced allows explicit <pkg>-build|infer|sched sibling binaries.
+//   2. cat_sums_aux checks canonical non-package hub assets (iso, bundles, install, cap_table).
+//   3. cat_sums_scan validates shape, hex, uniqueness, no .sig rows, and rejects empty manifests.
+
+import "core/cat_targets.oo";
+
+pub fn cat_sib_traced(hay: String, stem: String) -> Bool {
+    let parts: List[String] = str_split(stem, "-");
+    let n: Int = list_len(parts);
+    if n < 3 { return false; }
+    let tail: String = list_get(parts, n - 1);
+    if tail != "build" && tail != "infer" && tail != "sched" { return false; }
+    let mut parent: String = list_get(parts, 0);
+    let mut pi: Int = 1;
+    while pi < n - 1 {
+        parent = parent + "-" + list_get(parts, pi);
+        pi = pi + 1;
+    }
+    return str_contains(hay, "\n" + parent + "|");
+}
+
+fn cat_sums_aux(asset: String) -> Bool {
+    return asset == "ooda-os-x86_64.iso" ||
+        asset == "ooda-buildbox-x86_64.tar.gz" ||
+        asset == "openooda-codex-linux-x86_64.tar.gz" ||
+        asset == "openooda-linux-x86_64" ||
+        asset == "ooda-install-linux-x86_64" ||
+        asset == "ooda-install-openooda-x86_64" ||
+        asset == "ooda-install-windows-x86_64.exe" ||
+        asset == "cap_table.oot" ||
+        asset == "release-cbom.oot" ||
+        asset == "release-cbom.oot.cosig";
+}
+
+fn cat_sums_seen(seen: List[String], asset: String) -> Bool {
+    let mut i: Int = 0;
+    while i < list_len(seen) {
+        if list_get(seen, i) == asset { return true; }
+        i = i + 1;
+    }
+    return false;
+}
+
+fn cat_sums_line_hex_ok(ln: String) -> Bool {
+    if chars_len(ln) < 68 { return false; }
+    if char_at(ln, 64) != " " || char_at(ln, 65) != " " { return false; }
+    let hexset: String = "0123456789abcdef";
+    let mut h: Int = 0;
+    while h < 64 {
+        if !str_contains(hexset, char_at(ln, h)) { return false; }
+        h = h + 1;
+    }
+    return true;
+}
+
+pub fn cat_sums_scan(idx_src: String, sums_src: String) -> Int {
+    let slines: List[String] = str_split(sums_src, "\n");
+    let hay: String = "\n" + idx_src;
+    let mut seen: List[String] = list_new();
+    let mut count: Int = 0;
+    let mut v: Int = 0;
+    let mut j: Int = 0;
+    while j < list_len(slines) {
+        let ln: String = str_trim(list_get(slines, j));
+        j = j + 1;
+        if chars_len(ln) == 0 { continue; }
+        count = count + 1;
+        if !cat_sums_line_hex_ok(ln) { v = v + 1; continue; }
+        let asset: String = str_slice(ln, 66, chars_len(ln));
+        if str_ends_with(asset, ".sig") { v = v + 1; continue; }
+        if cat_sums_seen(seen, asset) { v = v + 1; }
+        seen = list_push(seen, asset);
+        let stem: String = cat_sums_asset_stem(asset);
+        let mut hit: Bool = cat_sums_aux(asset);
+        if !hit && chars_len(stem) > 0 && str_contains(hay, "\n" + stem + "|") {
+            hit = true;
+        }
+        if !hit && chars_len(stem) > 0 && cat_sib_traced(hay, stem) { hit = true; }
+        if !hit { v = v + 1; }
+    }
+    if count == 0 { return 1; }
+    return v;
+}

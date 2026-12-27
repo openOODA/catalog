@@ -1,5 +1,5 @@
 name=catalog
-version=2.13.5
+version=2.15.0
 layer=openOODA
 targets=openooda,linux,windows
 category=Registry
@@ -9,6 +9,7 @@ description=Canonical signed package index and @group profiles for the openOODA 
 caps=FsRead,FsWrite
 deps=ooda-standard
 entry=cli/main.oo
+native_flags=--forbid-recursion
 payload=cli/main.oo
 personas=catalog
 dispatch=explicit-verb

@@ -1,0 +1,65 @@
+// # Catalog Groups Profile Verifier
+//
+// Logline: Verify every package sits in its layer group line in groups.oot and reject
+//          duplicate @group definitions.
+// Setup: Explicit FsReadCap; imports cat_manifest.oo for directory enumeration.
+// Beats:
+//   1. cat_groups_has_dup rejects duplicate @<group> = definitions.
+//   2. cat_groups_layer maps a package directory layer to its canonical group token.
+//   3. cat_groups_scan counts packages covered by their exact layer group line.
+
+import "core/cat_manifest.oo";
+
+fn cat_groups_has_dup(glines: List[String]) -> Bool {
+    let mut seen: List[String] = list_new();
+    let mut i: Int = 0;
+    while i < list_len(glines) {
+        let ln: String = str_trim(list_get(glines, i));
+        if str_starts_with(ln, "@") && str_contains(ln, " =") {
+            let cut: Int = str_index_of(ln, "=");
+            let gname: String = str_trim(str_slice(ln, 0, cut));
+            let mut j: Int = 0;
+            while j < list_len(seen) {
+                if list_get(seen, j) == gname { return true; }
+                j = j + 1;
+            }
+            seen = list_push(seen, gname);
+        }
+        i = i + 1;
+    }
+    return false;
+}
+
+fn cat_groups_layer(d: String) -> String {
+    let parts: List[String] = str_split(d, "/");
+    let layer: String = list_get(parts, list_len(parts) - 2);
+    if layer == "core" || layer == "system" || layer == "apps" || layer == "games" {
+        return layer;
+    }
+    return "";
+}
+
+pub fn cat_groups_scan(fs: &FsReadCap, lroot: String, gsrc: String) -> Int {
+    let glines: List[String] = str_split(gsrc, "\n");
+    if cat_groups_has_dup(glines) { return 0 - 1; }
+    let pkgs: List[String] = cat_pkgs(fs, lroot);
+    let mut ok: Int = 0;
+    let mut i: Int = 0;
+    while i < list_len(pkgs) {
+        let d: String = list_get(pkgs, i);
+        let grp: String = cat_groups_layer(d);
+        let name: String = cat_tail(d);
+        let mut j: Int = 0;
+        while j < list_len(glines) {
+            let ln: String = str_trim(list_get(glines, j));
+            if chars_len(grp) > 0 && str_starts_with(ln, "@" + grp + " =") {
+                let cut: Int = str_index_of(ln, "=");
+                let mems: String = " " + str_trim(str_slice(ln, cut + 1, chars_len(ln))) + " ";
+                if str_contains(mems, " " + name + " ") { ok = ok + 1; }
+            }
+            j = j + 1;
+        }
+        i = i + 1;
+    }
+    return ok;
+}

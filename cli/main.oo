@@ -13,6 +13,8 @@
 import "ooda-standard/core/app/ui/theme.oo";
 import "core/cat_manifest.oo";
 import "core/cat_index.oo";
+import "core/cat_groups.oo";
+import "core/cat_sums.oo";
 import "core/cat_targets.oo";
 import "cli/about.oo";
 import "cli/sync.oo";
@@ -20,7 +22,7 @@ import "ooda-standard/core/app/feedback_grp/fb_schema.oo";
 import "ooda-standard/core/app/feedback_grp/fb_cli.oo";
 
 fn cat_help() -> String {
-    return "catalog 2.13.5 - openOODA signed package index & group profile verifier\n" +
+    return "catalog 2.15.0 - openOODA signed package index & group profile verifier\n" +
         "usage: catalog <verify|sync|about|theme> [root]\n\n" +
         "  verify [root]   check index->dirs->manifests->payloads->digests, groups, sums, sig\n" +
         "  sync   [root]   regenerate descriptors, manifests, index, index.sig from index rows\n" +
@@ -44,7 +46,7 @@ fn cat_theme(args: List[String]) -> Int {
         return 2;
     }
     let p: ThemePalette = theme_resolve(tn);
-    println(theme_tui_frame(p, "catalog", "2.13.5", "catalog", "signed index verifier"));
+    println(theme_tui_frame(p, "catalog", "2.15.0", "catalog", "signed index verifier"));
     return 0;
 }
 
@@ -101,7 +103,7 @@ fn cat_verify(fs: &FsReadCap, root: String) -> Int {
     } else {
         println("SHA256SUMS.sig ok=0");
     }
-    if n_ok == n && miss == 0 && gok == n && sv == 0 && tv == 0 && sig_ok && ssig_ok {
+    if n > 0 && n_ok == n && miss == 0 && gok == n && sv == 0 && tv == 0 && sig_ok && ssig_ok {
         println("PASS: catalog verify (" + n.to_string() + " packages)");
         return 0;
     }
@@ -112,7 +114,7 @@ fn cat_verify(fs: &FsReadCap, root: String) -> Int {
 pub fn main(fs_r: &FsReadCap, fs_w: &FsWriteCap, args: List[String]) -> Int {
     if (list_len(&args) > 0 && list_get(&args, 0) == "feedback")
         || (list_len(&args) > 1 && list_get(&args, 0) == "--json" && list_get(&args, 1) == "feedback") {
-        let fmeta: FbAppMeta = fb_meta_new("catalog", "2.13.5", "openOODA", "cli", "");
+        let fmeta: FbAppMeta = fb_meta_new("catalog", "2.15.0", "openOODA", "cli", "");
         return match fb_cli_run_pure(fmeta, &args) { Ok(rc) => rc, Err(_) => 2 };
     }
     if list_len(args) == 0 {
@@ -133,13 +135,13 @@ pub fn main(fs_r: &FsReadCap, fs_w: &FsWriteCap, args: List[String]) -> Int {
         return cat_verify(fs_r, sroot);
     }
     if verb == "about" { return cat_about_run(args); }
-    if verb == "theme" || str_starts_with(verb, "--tui") { return cat_theme(args); }
+    if verb == "theme" || str_starts_with(verb, "--tui=") { return cat_theme(args); }
     if verb == "-h" || verb == "--help" {
         print(cat_help());
         return 0;
     }
     if verb == "-v" || verb == "--version" {
-        println("catalog 2.13.5");
+        println("catalog 2.15.0");
         return 0;
     }
     eprintln("ERR unknown argument: " + verb);

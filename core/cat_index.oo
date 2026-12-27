@@ -1,25 +1,55 @@
 // # Catalog Index Conformance Checker
 //
 // Logline: Verify every index row resolves to one layers dir whose manifest + canonical descriptor +
-//          digest match; then prove the index<->dirs bijection, group coverage, sums parity, index.sig.
+//          digest match; then prove the index<->dirs bijection, no duplicate rows, and signed checks.
 // Setup: Explicit FsReadCap; cat_descriptor is the single authority for canonical payload bytes.
 // Beats:
-//   1. cat_idx_fields parses one name|version|caps|deps|sha256 row.
+//   1. cat_idx_fields + cat_index_rows parse index rows cleanly.
 //   2. cat_descriptor emits the canonical signed descriptor payload for a package entry.
 //   3. cat_index_ok enforces row -> dir -> manifest -> payload -> digest conformance.
 //   4. cat_index_scan + cat_dirs_indexed prove both directions of the index bijection.
-//   5. cat_groups_scan proves every package token sits in its layer group line; cat_sums_scan proves
-//      every package names exactly one SHA256SUMS asset and no retired or foreign asset survives.
-//   6. cat_sig_ok verifies the minisign Ed25519 signature against registry.pub.
+//   5. cat_sig_ok / cat_sig_ok_for verify domain-bound minisign Ed25519 signatures.
 
 import "ooda-standard/sec/hash/sha256.oo";
-import "core/minisign.oo";
+import "core/sign/minisign.oo";
 import "core/cat_manifest.oo";
 import "core/cat_targets.oo";
-import "core/sums_sib.oo";
 
 pub fn cat_idx_fields(row: String) -> List[String] {
     return str_split(row, "|");
+}
+
+pub fn cat_index_rows(src: String) -> List[String] {
+    let mut out: List[String] = list_new();
+    let ls: List[String] = str_split(src, "\n");
+    let mut i: Int = 0;
+    while i < list_len(ls) {
+        let ln: String = str_trim(list_get(ls, i));
+        if chars_len(ln) > 0 { out = list_push(out, ln); }
+        i = i + 1;
+    }
+    return out;
+}
+
+fn cat_desc_field_ok(v: String) -> Bool {
+    return !str_contains(v, "\"") && !str_contains(v, "\\") &&
+        !str_contains(v, "\n") && !str_contains(v, "\r");
+}
+
+fn cat_desc_val_fn(fn_name: String, v: String) -> String {
+    let mut out: String = "pub fn " + fn_name + "() -> String {\n";
+    if chars_len(v) <= 90 {
+        return out + "    return \"" + v + "\";\n}\n\n";
+    }
+    out = out + "    let mut s: String = \"" + str_slice(v, 0, 90) + "\";\n";
+    let mut off: Int = 90;
+    while off < chars_len(v) {
+        let mut hi: Int = off + 90;
+        if hi > chars_len(v) { hi = chars_len(v); }
+        out = out + "    s = s + \"" + str_slice(v, off, hi) + "\";\n";
+        off = hi;
+    }
+    return out + "    return s;\n}\n\n";
 }
 
 pub fn cat_descriptor(name: String, layer: String, ver: String, caps: String, deps: String) -> String {
@@ -30,30 +60,11 @@ pub fn cat_descriptor(name: String, layer: String, ver: String, caps: String, de
         "//   1. cat_name/cat_layer/cat_version return the registered identity triple.\n" +
         "//   2. cat_caps/cat_deps return the granted capability and dependency sets.\n" +
         "//   3. cat_record joins the fields for cross-checks against the index row.\n\n";
-    let keys: List[String] = list_push(list_push(list_push(list_push(list_push(list_new(),
-        "cat_name"), "cat_layer"), "cat_version"), "cat_caps"), "cat_deps");
-    let vals: List[String] = list_push(list_push(list_push(list_push(list_push(list_new(),
-        name), layer), ver), caps), deps);
-    let mut i: Int = 0;
-    while i < list_len(keys) {
-        out = out + "pub fn " + list_get(keys, i) + "() -> String {\n";
-        let v: String = list_get(vals, i);
-        if chars_len(v) <= 90 {
-            out = out + "    return \"" + v + "\";\n";
-        } else {
-            out = out + "    let mut s: String = \"" + str_slice(v, 0, 90) + "\";\n";
-            let mut off: Int = 90;
-            while off < chars_len(v) {
-                let mut hi: Int = off + 90;
-                if hi > chars_len(v) { hi = chars_len(v); }
-                out = out + "    s = s + \"" + str_slice(v, off, hi) + "\";\n";
-                off = hi;
-            }
-            out = out + "    return s;\n";
-        }
-        out = out + "}\n\n";
-        i = i + 1;
-    }
+    out = out + cat_desc_val_fn("cat_name", name);
+    out = out + cat_desc_val_fn("cat_layer", layer);
+    out = out + cat_desc_val_fn("cat_version", ver);
+    out = out + cat_desc_val_fn("cat_caps", caps);
+    out = out + cat_desc_val_fn("cat_deps", deps);
     return out + "pub fn cat_record() -> String {\n    let mut r: String = cat_name() + \"|\" + cat_layer();\n" +
         "    r = r + \"|\" + cat_version() + \"|\" + cat_caps();\n    r = r + \"|\" + cat_deps();\n" +
         "    return r;\n}\n";
@@ -63,31 +74,33 @@ pub fn cat_index_ok(fs: &FsReadCap, lroot: String, row: String) -> Bool {
     let f: List[String] = cat_idx_fields(row);
     if list_len(f) != 5 && list_len(f) != 6 { return false; }
     let name: String = list_get(f, 0);
+    let ver: String = list_get(f, 1);
     let caps: String = list_get(f, 2);
     let deps: String = list_get(f, 3);
     let sha: String = list_get(f, 4);
+    if !cat_desc_field_ok(name) || !cat_desc_field_ok(ver) ||
+        !cat_desc_field_ok(caps) || !cat_desc_field_ok(deps) { return false; }
     let pkgs: List[String] = cat_pkgs(fs, lroot);
     let mut dir: String = "";
     let mut hits: Int = 0;
     let mut i: Int = 0;
     while i < list_len(pkgs) {
         let d: String = list_get(pkgs, i);
-        if cat_tail(d) == name {
-            dir = d;
-            hits = hits + 1;
-        }
+        if cat_tail(d) == name { dir = d; hits = hits + 1; }
         i = i + 1;
     }
     if hits != 1 { return false; }
     let mr: Result[String, String] = ooda_read_file(fs, dir + "/manifest");
     if mr.is_err() { return false; }
     let man: String = match mr { Ok(s) => s, Err(_) => "" };
-    if cat_field(man, "version") != list_get(f, 1) { return false; }
-    if cat_field(man, "caps") != caps || cat_field(man, "deps") != deps { return false; }
+    if cat_field(man, "version") != ver || cat_field(man, "caps") != caps || cat_field(man, "deps") != deps {
+        return false;
+    }
     if list_len(f) == 6 {
         if cat_field(man, "targets") != list_get(f, 5) { return false; }
-        let tp: Result[List[String], String] = cat_targets_parse(list_get(f, 5));
-        if tp.is_err() { return false; }
+        if cat_targets_parse(list_get(f, 5)).is_err() { return false; }
+    } else if cat_field(man, "targets") != "" {
+        return false;
     }
     if cat_field(man, "sha256") != sha || !cat_manifest_ok(fs, dir, man) { return false; }
     let pr: Result[String, String] = ooda_read_file(fs, dir + "/" + name + ".oo");
@@ -95,15 +108,26 @@ pub fn cat_index_ok(fs: &FsReadCap, lroot: String, row: String) -> Bool {
     let pay: String = match pr { Ok(s) => s, Err(_) => "" };
     let parts: List[String] = str_split(dir, "/");
     let layer: String = list_get(parts, list_len(parts) - 2);
-    return pay == cat_descriptor(name, layer, list_get(f, 1), caps, deps) && sha256_hex(pay) == sha;
+    return pay == cat_descriptor(name, layer, ver, caps, deps) && sha256_hex(pay) == sha;
 }
 
 pub fn cat_index_scan(fs: &FsReadCap, lroot: String, idx_src: String) -> Int {
     let rows: List[String] = cat_index_rows(idx_src);
+    let mut seen: List[String] = list_new();
     let mut ok: Int = 0;
     let mut i: Int = 0;
     while i < list_len(rows) {
-        if cat_index_ok(fs, lroot, list_get(rows, i)) { ok = ok + 1; }
+        let row: String = list_get(rows, i);
+        let f: List[String] = cat_idx_fields(row);
+        let name: String = if list_len(f) > 0 { list_get(f, 0) } else { "" };
+        let mut dup: Bool = false;
+        let mut j: Int = 0;
+        while j < list_len(seen) {
+            if list_get(seen, j) == name { dup = true; }
+            j = j + 1;
+        }
+        if !dup && cat_index_ok(fs, lroot, row) { ok = ok + 1; }
+        seen = list_push(seen, name);
         i = i + 1;
     }
     return ok;
@@ -126,97 +150,6 @@ pub fn cat_dirs_indexed(fs: &FsReadCap, lroot: String, idx_src: String) -> Int {
         i = i + 1;
     }
     return misses;
-}
-
-pub fn cat_groups_scan(fs: &FsReadCap, lroot: String, gsrc: String) -> Int {
-    let pkgs: List[String] = cat_pkgs(fs, lroot);
-    let glines: List[String] = str_split(gsrc, "\n");
-    let mut ok: Int = 0;
-    let mut i: Int = 0;
-    while i < list_len(pkgs) {
-        let d: String = list_get(pkgs, i);
-        let parts: List[String] = str_split(d, "/");
-        let layer: String = list_get(parts, list_len(parts) - 2);
-        let name: String = cat_tail(d);
-        let mut grp: String = "";
-        if layer == "core" { grp = "core"; }
-        if layer == "system" { grp = "system"; }
-        if layer == "apps" { grp = "apps"; }
-        if layer == "games" { grp = "games"; }
-        let mut j: Int = 0;
-        while j < list_len(glines) {
-            let ln: String = str_trim(list_get(glines, j));
-            if str_starts_with(ln, "@" + grp + " =") {
-                let cut: Int = str_index_of(ln, "=");
-                let mems: String = " " + str_trim(str_slice(ln, cut + 1, chars_len(ln))) + " ";
-                if str_contains(mems, " " + name + " ") { ok = ok + 1; }
-            }
-            j = j + 1;
-        }
-        i = i + 1;
-    }
-    return ok;
-}
-
-pub fn cat_sums_scan(idx_src: String, sums_src: String) -> Int {
-    let slines: List[String] = str_split(sums_src, "\n");
-    let hexset: String = "0123456789abcdef";
-    let hay: String = "\n" + idx_src;
-    let mut v: Int = 0;
-    let mut j: Int = 0;
-    while j < list_len(slines) {
-        let ln: String = str_trim(list_get(slines, j));
-        if chars_len(ln) > 0 {
-            let okshape: Bool = chars_len(ln) >= 68 &&
-                char_at(ln, 64) == " " && char_at(ln, 65) == " ";
-            let mut okhex: Bool = okshape;
-            let mut h: Int = 0;
-            while h < 64 {
-                if !str_contains(hexset, char_at(ln, h)) { okhex = false; }
-                h = h + 1;
-            }
-            if !okhex { v = v + 1; }
-            if okshape {
-                let asset: String = str_slice(ln, 66, chars_len(ln));
-                let mut base: String = str_slice(asset, 0, chars_len(asset));
-                if str_ends_with(base, ".sig") {
-                    base = str_slice(base, 0, chars_len(base) - 4);
-                }
-                let stem: String = cat_sums_asset_stem(base);
-                let aux: Bool = base == "ooda-os-x86_64.iso" ||
-                    base == "ooda-buildbox-x86_64.tar.gz" ||
-                    base == "openooda-codex-linux-x86_64.tar.gz" ||
-                    base == "openooda-linux-x86_64" ||
-                    base == "ooda-install-linux-x86_64" ||
-                    base == "ooda-install-openooda-x86_64" ||
-                    base == "ooda-install-windows-x86_64.exe" ||
-                    base == "cap_table.oot" ||
-                    asset == "release-cbom.oot" ||
-                    asset == "release-cbom.oot.cosig";
-                let mut hit: Bool = aux;
-                if !aux && chars_len(stem) > 0 &&
-                    str_contains(hay, "\n" + stem + "|") { hit = true; }
-                // Sibling persona assets (<pkg>-build|infer|sched, staged
-                // beside the main asset: multi-binary tools exec them) trace
-                // to the parent package row. Explicit suffix allowlist so no
-                // other dashed stem can piggyback on a package prefix.
-                if !hit && !aux && chars_len(stem) > 0 && cat_sib_traced(hay, stem) {
-                    hit = true;
-                }
-                if !hit { v = v + 1; }
-                let shay: String = sums_src + "\n";
-                let ndl: String = "  " + asset + "\n";
-                let first: Int = str_index_of(shay, ndl);
-                let mut second: Int = 0 - 1;
-                if first >= 0 {
-                    second = str_index_of(str_slice(shay, first + 1, chars_len(shay)), ndl);
-                }
-                if second >= 0 { v = v + 1; }
-            }
-        }
-        j = j + 1;
-    }
-    return v;
 }
 
 pub fn cat_sig_ok(pub_src: String, msg_src: String, sig_src: String) -> Bool {

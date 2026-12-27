@@ -11,7 +11,7 @@ BIN := bin/catalog
 TESTBIN := bin/test_functional
 TESTBIN2 := bin/test_refusal
 REPO_NAME := catalog
-VER := 2.13.5
+VER := $(strip $(file < VERSION))
 SRC := $(shell find . -name '*.oo' -not -path './.git/*' -not -path './bin/*' -not -path './dist/*' -not -path './.ooda-cache/*' | sort)
 
 OODA_RUNTIME_ROOT ?= $(HOME)/.openooda/bin
@@ -20,7 +20,7 @@ OODA_STANDARD_ROOT ?= $(HOME)/.openooda/ooda-standard
 export OODA_STANDARD_ROOT
 ENV := TMPDIR=$(TMPDIR) OODA_LOCAL_ONLY=1 OO_LIST_AMBIENT_QUOTA=$(OO_LIST_AMBIENT_QUOTA) OO_LINT_ROOTS=$(CURDIR) OODA_COMPILER=$(OODA_COMPILER) OODA_FS_READDIR=$(OODA_READDIR) OODA_FS_WRITEDIR=$(OODA_WRITEDIR) OODA_RUNTIME_ROOT=$(OODA_RUNTIME_ROOT) OODA_STANDARD_ROOT=$(OODA_STANDARD_ROOT)
 
-.PHONY: all build verify test det check sync cbom verify-cbom sums line-cap file-law academy density vocab shape link-law lint-oo-size clean
+.PHONY: all build verify test det check sync cbom verify-cbom line-cap file-law academy density vocab shape link-law lint-oo-size clean
 
 all: build verify test det
 
@@ -28,7 +28,7 @@ build: $(BIN)
 
 $(BIN): $(SRC)
 	@mkdir -p bin .ooda-cache/tmp
-	$(ENV) $(OODA_COMPILER) build --target x86_64-linux cli/main.oo -o $(BIN)
+	$(ENV) $(OODA_COMPILER) build --forbid-recursion --target x86_64-linux cli/main.oo -o $(BIN)
 	@chmod +x $(BIN)
 	@echo "built $(BIN)"
 
@@ -163,7 +163,8 @@ verify: line-cap file-law academy density vocab shape link-law lint-oo-size chec
 	@PATH=/nonexistent $(ENV) ./$(BIN) verify . | tee .ooda-cache/verify.out | grep -q "PASS: catalog verify" && echo "PASS: catalog verify ."
 
 sync: $(BIN)
-	@$(ENV) ./$(BIN) sync . && echo "PASS: catalog sync ."
+	@test -n "$(MINISIGN_KEY)" || { echo "FAIL: set MINISIGN_KEY=/path/to/openooda-registry.key"; exit 1; }
+	@$(ENV) ./$(BIN) sync . --key "$(MINISIGN_KEY)" && echo "PASS: catalog sync ."
 
 cbom:
 	@mkdir -p dist .ooda-cache/tmp
@@ -178,17 +179,17 @@ verify-cbom:
 
 test: $(BIN)
 	@mkdir -p .ooda-cache/tmp
-	@$(ENV) $(OODA_COMPILER) build --no-cache --target x86_64-linux tests/test_functional.oo -o $(TESTBIN) > /dev/null
-	@$(ENV) $(OODA_COMPILER) build --no-cache --target x86_64-linux tests/test_refusal.oo -o $(TESTBIN2) > /dev/null
+	@$(ENV) $(OODA_COMPILER) build --forbid-recursion --no-cache --target x86_64-linux tests/test_functional.oo -o $(TESTBIN) > /dev/null
+	@$(ENV) $(OODA_COMPILER) build --forbid-recursion --no-cache --target x86_64-linux tests/test_refusal.oo -o $(TESTBIN2) > /dev/null
 	@OODA_LEAK_CHECK=1 PATH=/nonexistent $(ENV) ./$(TESTBIN) | grep -q "PASS: functional" && echo "PASS: functional suite under PATH=/nonexistent + OODA_LEAK_CHECK=1"
 	@OODA_LEAK_CHECK=1 PATH=/nonexistent $(ENV) ./$(TESTBIN2) | grep -q "PASS: refusal" && echo "PASS: refusal suite under PATH=/nonexistent + OODA_LEAK_CHECK=1"
-	@PATH=/nonexistent $(ENV) ./$(BIN) verify . | grep -q "PASS: catalog verify (70 packages)" && echo "PASS: catalog verify ."
+	@PATH=/nonexistent $(ENV) ./$(BIN) verify . | grep -q "PASS: catalog verify (72 packages)" && echo "PASS: catalog verify ."
 	@rc=0; PATH=/nonexistent $(ENV) ./$(BIN) verify /nonexistent_refuse > /dev/null 2>&1 || rc=$$?; [ "$$rc" != "0" ] && echo "PASS: verify missing root refused"
 	@rc=0; PATH=/nonexistent $(ENV) ./$(BIN) sync . > /dev/null 2>&1 || rc=$$?; [ "$$rc" != "0" ] && echo "PASS: sync without --key refused"
 	@rc=0; PATH=/nonexistent $(ENV) ./$(BIN) bogusverb > /dev/null 2>&1 || rc=$$?; [ "$$rc" = "2" ] && echo "PASS: unknown verb refuses with exit 2"
 	@PATH=/nonexistent $(ENV) ./$(BIN) --help | grep -q "$(REPO_NAME) $(VER)" && echo "PASS: --help"
 	@PATH=/nonexistent $(ENV) ./$(BIN) about | grep -q "Binary       : catalog" && echo "PASS: about"
-	@./$(BIN) about | grep -q "Organization : openOODA" && echo "PASS: about org"
+	@PATH=/nonexistent $(ENV) ./$(BIN) about | grep -q "Organization : openOODA" && echo "PASS: about org"
 	@PATH=/nonexistent $(ENV) ./$(BIN) about --json | grep -q '"name":"catalog"' && echo "PASS: about --json"
 	@PATH=/nonexistent $(ENV) ./$(BIN) about --card=OOCARD1 | grep -q "^OOCARD1$$" && echo "PASS: about --card=OOCARD1"
 	@PATH=/nonexistent $(ENV) ./$(BIN) about --card OOCARD1 | grep -q "^OOCARD1$$" && echo "PASS: about --card OOCARD1"
@@ -209,8 +210,8 @@ test: $(BIN)
 
 
 det: $(BIN)
-	@$(ENV) $(OODA_COMPILER) build --deterministic --target x86_64-linux cli/main.oo -o .ooda-cache/det_a > /dev/null
-	@$(ENV) $(OODA_COMPILER) build --deterministic --target x86_64-linux cli/main.oo -o .ooda-cache/det_b > /dev/null
+	@$(ENV) $(OODA_COMPILER) build --forbid-recursion --deterministic --target x86_64-linux cli/main.oo -o .ooda-cache/det_a > /dev/null
+	@$(ENV) $(OODA_COMPILER) build --forbid-recursion --deterministic --target x86_64-linux cli/main.oo -o .ooda-cache/det_b > /dev/null
 	@cmp -s .ooda-cache/det_a .ooda-cache/det_b && sha256sum .ooda-cache/det_a && echo "PASS: deterministic build --deterministic (byte-identical)" || (echo "FAIL: nondeterministic build"; exit 1)
 
 clean:

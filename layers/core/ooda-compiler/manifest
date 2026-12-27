@@ -8,5 +8,4 @@ sha256=a4e36827f3c1601d60fa96ab822a40e0805124e01ffc09f5f5ca308b4b47aea3
 sig=
 targets=linux
 sha256.linux=85089aadf0077107f04616524b3045b37fbcf331070856e0cd9a0d137101c3c1
-sig.linux=1382c127e5074c03c7aad7d4b1aa0b1688fc775d3b191209978f374859cdf23b
 description=Native .oo language compiler targeting Linux x86_64 and x86_64-openooda via LLVM.

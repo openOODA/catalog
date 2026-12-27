@@ -30,14 +30,37 @@ pub fn cat_tail(path: String) -> String {
 }
 
 pub fn cat_body_sha(fs: &FsReadCap, dir: String, pay: String, sha: String) -> Bool {
-    if str_contains(pay, "..") || chars_len(sha) != 64 { return false; }
+    if str_contains(pay, "..") || str_contains(pay, "/") || chars_len(sha) != 64 { return false; }
+    if pay != cat_tail(dir) + ".oo" { return false; }
     let r: Result[String, String] = ooda_read_file(fs, dir + "/" + pay);
     if r.is_err() { return false; }
     let body: String = match r { Ok(s) => s, Err(_) => "" };
     return sha256_hex(body) == sha;
 }
 
+pub fn cat_has_dup_keys(man: String) -> Bool {
+    let ls: List[String] = str_split(man, "\n");
+    let mut seen: List[String] = list_new();
+    let mut i: Int = 0;
+    while i < list_len(ls) {
+        let ln: String = str_trim(list_get(ls, i));
+        let eq: Int = str_index_of(ln, "=");
+        if eq > 0 {
+            let k: String = str_slice(ln, 0, eq);
+            let mut j: Int = 0;
+            while j < list_len(seen) {
+                if list_get(seen, j) == k { return true; }
+                j = j + 1;
+            }
+            seen = list_push(seen, k);
+        }
+        i = i + 1;
+    }
+    return false;
+}
+
 pub fn cat_manifest_ok(fs: &FsReadCap, dir: String, man: String) -> Bool {
+    if cat_has_dup_keys(man) { return false; }
     let name: String = cat_field(man, "name");
     let pay: String = cat_field(man, "payload");
     let sha: String = cat_field(man, "sha256");
@@ -70,20 +93,9 @@ pub fn cat_pkgs(fs: &FsReadCap, root: String) -> List[String] {
         i = i + 1;
         if name != "." && name != ".." && !str_starts_with(name, ".") {
             let ldir: String = root + "/" + name;
-            if ooda_fs_is_dir(fs, ldir) { out = cat_layer_pkgs(fs, ldir, out); }
+            let allowed: Bool = name == "core" || name == "system" || name == "apps" || name == "games";
+            if ooda_fs_is_dir(fs, ldir) && allowed { out = cat_layer_pkgs(fs, ldir, out); }
         }
-    }
-    return out;
-}
-
-pub fn cat_index_rows(src: String) -> List[String] {
-    let mut out: List[String] = list_new();
-    let ls: List[String] = str_split(src, "\n");
-    let mut i: Int = 0;
-    while i < list_len(ls) {
-        let ln: String = str_trim(list_get(ls, i));
-        if chars_len(ln) > 0 { out = list_push(out, ln); }
-        i = i + 1;
     }
     return out;
 }

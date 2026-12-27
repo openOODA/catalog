@@ -1,0 +1,12 @@
+name=ooda-knowledge
+version=0.3.0
+caps=FsRead
+deps=ooda-standard
+payload=ooda-knowledge.oo
+commit=
+sha256=f68c460c66c889334948d04713122af3c5fb6f0225d7a61a9e7bd73c20065f7a
+sig=
+targets=openooda,linux
+sha256.openooda=dce2d589aaba19e2ef07169e64da5f20cf2d009d4c6b4b9a98966d9fc86d0c08
+sha256.linux=3403fd9448b976b1a84a7d36e9ce015efda20ec15717874f9040699cf699c159
+description=Pure-.oo 5-tier cartridge MMU, host-RAM warm cache, multi-cart router, O(V+E) OOEDGE1 traversal, and live .oodb verifier.

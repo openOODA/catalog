@@ -12,7 +12,7 @@ fn cat_about_card_text() -> String {
         "name=catalog\n" +
         "tagline=Canonical signed package index and @group profile verifier/sync for openOODA\n" +
         "intents=verify,sync,audit,index,groups,sums,sign\n" +
-        "verbs=verify,sync,theme,about\n" +
+        "verbs=verify,sync,theme,about,feedback\n" +
         "caps=FsRead,FsWrite\n" +
         "connects=ooda-standard,ooda-package,ooda-verify\n" +
         "example=catalog verify .";
@@ -22,27 +22,33 @@ fn cat_about_card_json() -> String {
     return "{\"schema\":\"OOCARD1\",\"name\":\"catalog\"," +
         "\"tagline\":\"Canonical signed package index and @group profile verifier/sync for openOODA\"," +
         "\"intents\":[\"verify\",\"sync\",\"audit\",\"index\",\"groups\",\"sums\",\"sign\"]," +
-        "\"verbs\":[\"verify\",\"sync\",\"theme\",\"about\"]," +
+        "\"verbs\":[\"verify\",\"sync\",\"theme\",\"about\",\"feedback\"]," +
         "\"caps\":[\"FsRead\",\"FsWrite\"]," +
         "\"connects\":[\"ooda-standard\",\"ooda-package\",\"ooda-verify\"]," +
         "\"example\":\"catalog verify .\"}";
 }
 
 fn cat_about_info_text() -> String {
-    return "catalog 2.13.5 (openOODA catalog)\n" +
+    return "catalog 2.15.0 (openOODA catalog)\n" +
         "Binary       : catalog\n" +
         "Organization : openOODA (https://github.com/openOODA/catalog)\n" +
         "Summary      : Signed package index & group profile verifier/sync\n" +
-        "Subcommands  : verify, sync, theme, about\n" +
+        "Subcommands  : verify, sync, theme, about, feedback\n" +
         "Capabilities : FsRead,FsWrite";
 }
 
 fn cat_about_info_json() -> String {
-    return "{\"name\":\"catalog\",\"version\":\"2.13.5\",\"organization\":\"openOODA\"," +
+    return "{\"name\":\"catalog\",\"version\":\"2.15.0\",\"organization\":\"openOODA\"," +
         "\"url\":\"https://github.com/openOODA/catalog\"," +
         "\"summary\":\"Signed package index & group profile verifier/sync\"," +
-        "\"subcommands\":[\"verify\",\"sync\",\"theme\",\"about\"]," +
+        "\"subcommands\":[\"verify\",\"sync\",\"theme\",\"about\",\"feedback\"]," +
         "\"capabilities\":[\"FsRead\",\"FsWrite\"]}";
+}
+
+fn cat_about_schema_ok(sch: String) -> Bool {
+    if sch == "OOCARD1" { return true; }
+    eprintln("ERR unknown card schema: " + sch);
+    return false;
 }
 
 pub fn cat_about_run(args: List[String]) -> Int {
@@ -57,18 +63,10 @@ pub fn cat_about_run(args: List[String]) -> Int {
             card = true;
             if i + 1 < list_len(args) && !str_starts_with(list_get(args, i + 1), "-") {
                 i = i + 1;
-                let sch: String = list_get(args, i);
-                if sch != "OOCARD1" {
-                    eprintln("ERR unknown card schema: " + sch);
-                    return 2;
-                }
+                if !cat_about_schema_ok(list_get(args, i)) { return 2; }
             }
         } else if str_starts_with(a, "--card=") {
-            let sch: String = str_slice(a, 7, chars_len(a));
-            if sch != "OOCARD1" {
-                eprintln("ERR unknown card schema: " + sch);
-                return 2;
-            }
+            if !cat_about_schema_ok(str_slice(a, 7, chars_len(a))) { return 2; }
             card = true;
         } else {
             eprintln("ERR unknown about argument: " + a);

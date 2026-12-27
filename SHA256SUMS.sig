@@ -1,4 +1,4 @@
-untrusted comment: signature from ooda-package
-RUQTNGSPbcScA2+5Fao6yg5Zm1bIm8FN7QKjfC8Or2HLjI/2CaNWVkBGGrliKd90oUoZJ4CpQAWyoV3u5QUTDox8An/W22au0Ag=
+untrusted comment: signature from catalog
+RUQTNGSPbcScA9MMi3/8vSH4zAZSh40MKkNh6B8SL463lYGy3twNp3rgwbtLMwwBsnCWxh0sQRw0BQHdXUyAK2yul3K5h2y/UwA=
 trusted comment: file:SHA256SUMS
-QZRGtTGYIO/qCY7nC6fh78qrA2XKWfbCMhbGuluImDhDSeLNFjT83vecMvYcULzB6/e7lENZBJG3uDvXRB/pCg==
+sqTthHRf5OKXty+5d52Mk2g3FzkjRBpWqnpAczewlXMPI6DCMVKfMo+s/3yZKwjwGraaxpzxOYB4Y/i4Lta3AA==

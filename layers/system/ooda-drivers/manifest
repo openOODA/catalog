@@ -8,7 +8,4 @@ sha256=16e0d0ceb53d6db0797226d78a7717d2a31cae3b7ad82f6db2198776745b7dfb
 sig=
 targets=openooda
 sha256.openooda=290f4b70aca65bbcf62623972ca9af35a5c66aa103e672d4bd1f612514f47946
-sig.openooda=efcfc22da8d0192b7bfeb216a3259d9a5852b465e43ac137e4c653a15ba29bec
-sig.linux=60c6150657959b273ccaca65bc1ccd77afe72557cb941428c69438fa4b47a900
-sig.windows=438b2184310a150f9dd5ad097f02ae18e7020f0e7ca0e10463c492a5e48a58d3
 description=Unified openOODA hardware driver suite covering I/O, accelerators, networking, cellular baseband modem, storage, and VirtIO

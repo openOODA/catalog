@@ -64,15 +64,43 @@ pub fn cat_targets_parse(csv: String) -> Result[List[String], String] {
     return Ok(out);
 }
 
+fn ct_has_orphan_target_keys(man: String, ts: List[String]) -> Bool {
+    let ls: List[String] = str_split(man, "\n");
+    let mut i: Int = 0;
+    while i < list_len(ls) {
+        let ln: String = str_trim(list_get(ls, i));
+        let is_sha: Bool = str_starts_with(ln, "sha256.");
+        let is_sig: Bool = str_starts_with(ln, "sig.");
+        if is_sha || is_sig {
+            let eq: Int = str_index_of(ln, "=");
+            if eq < 0 { return true; }
+            let start: Int = if is_sha { 7 } else { 4 };
+            let tgt: String = str_slice(ln, start, eq);
+            let mut found: Bool = false;
+            let mut j: Int = 0;
+            while j < list_len(ts) {
+                if list_get(ts, j) == tgt { found = true; }
+                j = j + 1;
+            }
+            if !found { return true; }
+        }
+        i = i + 1;
+    }
+    return false;
+}
+
 pub fn cat_targets_manifest_ok(man: String) -> Bool {
+    let has_t: Bool = str_contains("\n" + man, "\ntargets=");
     let csv: String = ct_field(man, "targets");
-    if csv == "" { return true; }
+    if !has_t { return !ct_has_orphan_target_keys(man, list_new()); }
+    if chars_len(str_trim(csv)) == 0 { return false; }
     let name: String = ct_field(man, "name");
     let ver: String = ct_field(man, "version");
     if name == "" || ver == "" { return false; }
     let pr: Result[List[String], String] = cat_targets_parse(csv);
     if pr.is_err() { return false; }
     let ts: List[String] = match pr { Ok(v) => v, Err(_) => list_new() };
+    if ct_has_orphan_target_keys(man, ts) { return false; }
     let mut i: Int = 0;
     while i < list_len(ts) {
         let t: String = list_get(ts, i);
