@@ -1,13 +1,13 @@
 name=ooda
-version=2.23.0
+version=2.24.0
 caps=FsRead,FsWrite,Process,Env,Time,Alloc,Thread
 deps=ooda-standard
 payload=ooda.oo
 commit=
-sha256=a9db3423657aedd7d5cb532306e04840710aada5985710f3d90545d1274749f0
+sha256=0cb6bc396ddc7c067cd1395ed996d8a2507819256e52b4f04d1f0fad2a618866
 sig=
 targets=openooda,linux,windows
-sha256.openooda=ba2af631721bf7ef37899bfb2dad18f334ed67bb931e9e646eb2768e38a8c51f
-sha256.linux=9336e680cb9377d897528f5bede879824b1e50b119938fa69c228cd9143959fe
+sha256.openooda=60643b53c4d229de0af5e817b2beb304129672c220709a593239898df0016381
+sha256.linux=03f45e6e0d473df93aefda188c1a2d10b164c839ad7849ce3324b948e07d5a68
 sha256.windows=376b81d2385de4e55e64863a662bb7e92707fe4301a50c88c807f19799d6c10a
 description=Flagship openOODA master CLI, workspace orchestrator, and constitutional quick-card runner.
