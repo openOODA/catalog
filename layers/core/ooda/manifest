@@ -9,5 +9,5 @@ sig=
 targets=openooda,linux,windows
 sha256.openooda=60643b53c4d229de0af5e817b2beb304129672c220709a593239898df0016381
 sha256.linux=03f45e6e0d473df93aefda188c1a2d10b164c839ad7849ce3324b948e07d5a68
-sha256.windows=376b81d2385de4e55e64863a662bb7e92707fe4301a50c88c807f19799d6c10a
+sha256.windows=99add48f60407b7fb119d4d76a75fdc18aa512f2987de059fd981e1a4352110b
 description=Flagship openOODA master CLI, workspace orchestrator, and constitutional quick-card runner.
