@@ -8,6 +8,6 @@ sha256=75932ffd9fc14f9be063201be0f7516b2250bbdb9daf23be19cadeafa94ec516
 sig=
 targets=openooda,linux,windows
 sha256.openooda=ca27e99c77b54999f628b545738a1cec6e0669fab7ba9ac3b9b8e4573fcb1321
-sha256.linux=12c81f4a1f215b44c254306f072c96aeaf39bb49b86dafc949496532b8bc76d2
+sha256.linux=258387f0ae24204c2f8fab7304be5648009ca24e836fd68a030acbed770c2f11
 sha256.windows=765cf0a25ef595db350f752cefe32567a810a2513eeb58bfd45d7c17b0383b52
 description=Pure .oo local LLM/VLM inference daemon, OOVFS-v2 NVMe VMO streamer, and TPM2 attested runner

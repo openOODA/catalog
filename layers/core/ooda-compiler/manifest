@@ -7,5 +7,5 @@ commit=
 sha256=a4e36827f3c1601d60fa96ab822a40e0805124e01ffc09f5f5ca308b4b47aea3
 sig=
 targets=linux
-sha256.linux=85089aadf0077107f04616524b3045b37fbcf331070856e0cd9a0d137101c3c1
+sha256.linux=bd86003ec0dc5d36589ee282b161920b7ac719e6125060b398da540888bbb09c
 description=Native .oo language compiler targeting Linux x86_64 and x86_64-openooda via LLVM.

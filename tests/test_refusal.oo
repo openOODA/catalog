@@ -12,6 +12,8 @@
 
 import "core/cat_manifest.oo";
 import "core/cat_index.oo";
+import "core/cat_groups.oo";
+import "core/cat_sums.oo";
 import "core/cat_targets.oo";
 
 fn t_expect(cond: Bool, label: String, p: Int) -> Int {

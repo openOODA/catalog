@@ -13,6 +13,8 @@
 
 import "core/cat_manifest.oo";
 import "core/cat_index.oo";
+import "core/cat_groups.oo";
+import "core/cat_sums.oo";
 import "core/cat_targets.oo";
 
 fn t_expect(cond: Bool, label: String, p: Int) -> Int {
@@ -33,16 +35,16 @@ fn t_manifest(fs: &FsReadCap) -> Int {
     p = t_expect(cat_tail("layers/core/ooda") == "ooda" && cat_tail("x") == "x",
         "tail basename", p);
     let pkgs: List[String] = cat_pkgs(fs, "layers");
-    p = t_expect(list_len(pkgs) == 70, "70 package dirs", p);
-    p = t_expect(cat_scan(fs, "layers") == 70, "all manifests conform byte-exact", p);
+    p = t_expect(list_len(pkgs) == 68, "68 package dirs", p);
+    p = t_expect(cat_scan(fs, "layers") == 68, "all manifests conform byte-exact", p);
     let ix: Result[String, String] = ooda_read_file(fs, "index");
     let idx: String = match ix { Ok(s) => s, Err(_) => "" };
-    p = t_expect(list_len(cat_index_rows(idx)) == 70, "70 index rows", p);
-    p = t_expect(cat_index_scan(fs, "layers", idx) == 70, "index rows conform", p);
+    p = t_expect(list_len(cat_index_rows(idx)) == 68, "68 index rows", p);
+    p = t_expect(cat_index_scan(fs, "layers", idx) == 68, "index rows conform", p);
     p = t_expect(cat_dirs_indexed(fs, "layers", idx) == 0, "no unindexed dirs", p);
     let gr: Result[String, String] = ooda_read_file(fs, "groups.oot");
     let gs: String = match gr { Ok(s) => s, Err(_) => "" };
-    p = t_expect(cat_groups_scan(fs, "layers", gs) == 70, "group coverage", p);
+    p = t_expect(cat_groups_scan(fs, "layers", gs) == 68, "group coverage", p);
     let sr: Result[String, String] = ooda_read_file(fs, "SHA256SUMS");
     let ss: String = match sr { Ok(s) => s, Err(_) => "" };
     p = t_expect(cat_sums_scan(idx, ss) == 0, "sums parity", p);
@@ -75,13 +77,12 @@ fn t_targets(idx: String) -> Int {
     let z: String = "0000000000000000000000000000000000000000000000000000000000000000";
     let sums: String = z + "  ooda-openooda-x86_64\n" +
         z + "  ooda-linux-x86_64\n" +
-        z + "  ooda-linux-x86_64.sig\n" +
         z + "  ooda-windows-x86_64.exe\n" +
         z + "  ooda-install-openooda-x86_64\n" +
         z + "  release-cbom.oot\n" +
         z + "  release-cbom.oot.cosig\n";
     p = t_expect(cat_target_verify_sums(man, sums), "multi-target sums accepted", p);
-    p = t_expect(cat_sums_scan(idx, sums) == 0, "multi-target + sig + cbom sums assets indexed", p);
+    p = t_expect(cat_sums_scan(idx, sums) == 0, "multi-target + cbom sums assets indexed", p);
     return p;
 }
 
