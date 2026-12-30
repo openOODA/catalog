@@ -1,0 +1,12 @@
+name=ooda-linux
+version=0.1.0
+caps=FsRead
+deps=ooda-standard
+payload=ooda-linux.oo
+commit=
+sha256=ddf2b06e5a5c3e0e7bd4ea08635075d473e6cf3c948830387688df6291864228
+sig=
+targets=openooda,linux
+sha256.openooda=c95153101f008bb289bf0353db544237b003ff67cfe0736efe140773a8d2eea0
+sha256.linux=2a72d284b4a415fbb2f48a2df12a0e1ece6c0f5275d2191403143ddcaad330be
+description=Atomic, immutable, LFS-from-source Linux builder in pure .oo with Server and Workstation variants, 11-partition A/B/C SafeMode GPT layout, and ML-DSA-87 manifest verification
