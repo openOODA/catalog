@@ -1,5 +1,5 @@
 name=ooda-ocode
-version=0.8.0
+version=0.12.6
 caps=FsRead,FsWrite,Process,Env,Time,Bind,Tcp
 deps=ooda-standard
 payload=ooda-ocode.oo
@@ -7,7 +7,7 @@ commit=
 sha256=23c75263c36e29f0699ba66b53930f76dd1f1e6acb2dba3cd216de1c0a09c932
 sig=
 targets=openooda,linux,windows
-sha256.openooda=2eeb5632105be2fa2c196d4ce1498cc3cd54ad498a673d8193f3cd6bcb31da76
-sha256.linux=0a8111ad92a835b3110758380ea898c52cc95c06d10d6635c10c51274e4aa6dc
-sha256.windows=52f6a63c603d56902e6c80e63c3484f133860e4df62dc6f8424153a945673b99
+sha256.openooda=4f118a23e3987f1d400ce208d4d07f4cdb7ccfd65dfd2e2f46ef299f8da7437f
+sha256.linux=692d27797616ea6b9966f7fa1c4059f9173f35f46ff07dc6e459fdbd8a62ac94
+sha256.windows=d51e769f0f22c30cac3c14b471d1a70130fd3206f8054e9d507a821c973b22d7
 description=Resident coding and operations agent daemon with durable memory, inference providers, a terminal UI, timers, heartbeat, and tiered authority
