@@ -1,7 +1,7 @@
 # catalog (openOODA) — Signed Package Index & Group Profiles
 
-Canonical signed registry of the openOODA 5-organization, 68-package set
-(`openOODA-core` 16, `openOODA-system` 27, `openOODA-apps` 18, `openOODA-games` 7), queried by
+Canonical signed registry of the openOODA 5-organization, 69-package set
+(`openOODA-core` 16, `openOODA-system` 29, `openOODA-apps` 18, `openOODA-games` 6), queried by
 [`ooda-package`](https://github.com/openOODA-core/ooda-package) resolve/install
 and mirrored onto the `openOODA/install@hub` release. `catalog` is an
 index/profile/manifest repository — it signs *package descriptors*, never
@@ -14,7 +14,7 @@ surface that binds them.
 `catalog` owns exactly these 17 root entries, and nothing else:
 
 - `AGENTS.md`, `README.md`, `LICENSE`, `Makefile`, `VERSION`, `ooda.pkg`, `anchor.oo` — repo surface.
-- `index` — one `name|version|caps|deps|sha256[|targets]` row per active package (68 rows).
+- `index` — one `name|version|caps|deps|sha256[|targets]` row per active package (69 rows).
 - `index.sig` — minisign Ed25519 signature over `index` (verified against `registry.pub`).
 - `SHA256SUMS.sig` — minisign Ed25519 signature over `SHA256SUMS` (verified against `registry.pub`).
 - `registry.pub` — registry verification public key (minisign).
@@ -71,6 +71,6 @@ files/dir + fns/file + params/fn, `16` min lines/file (import shims exempt),
 make build && make test            # bin/catalog + functional/refusal suites + verify
 make verify                        # full page/file/academy/shape/link/ooda-compiler + catalog gates
 make sync                          # regenerate descriptors/manifests/index/index.sig
-./bin/catalog verify .             # PASS: catalog verify (68 packages)
+./bin/catalog verify .             # PASS: catalog verify (69 packages)
 ~/.openooda/bin/ooda-verify cycle . --json   # quorum_mask=255 required
 ```
