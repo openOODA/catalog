@@ -10,4 +10,4 @@ targets=openooda,linux,windows
 sha256.openooda=8bd34b30cc42264b52e4b8e08fdcda0c95bf3e9a20ce184813e9d8d17a3c3bbe
 sha256.linux=6896669f5c9f04b19785e04ba28418b66fb5a30caed757748b3785d15c030484
 sha256.windows=772bf0f44aac0cd87522b6aa9156f37c0d021c28584a964f168707abcf13b500
-description=Pure-.oo 2D naval/space corsair game built on ooda-engine.
+description=Pure-.oo 2D naval/space corsair game built on ooda-simulation.

@@ -1,8 +1,8 @@
-name=ooda-ore
+name=ooda-loop
 version=1.2.0
 caps=FsRead,FsWrite,Env,Process,Gpu
 deps=ooda-standard
-payload=ooda-ore.oo
+payload=ooda-loop.oo
 commit=
 sha256=4b6ab96fd9dce45a8e77b6a138ef5971a94151c02d208648ecc76b625d2a4282
 sig=

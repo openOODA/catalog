@@ -1,8 +1,8 @@
-name=ooda-torch
+name=ooda-forge
 version=0.4.1
 caps=FsRead,FsWrite,Env,Gpu
 deps=ooda-standard
-payload=ooda-torch.oo
+payload=ooda-forge.oo
 commit=
 sha256=8e30e6d3f2528adddbcc1f05b211950754e8738ad9c1b3efd2f94203dd08c8b6
 sig=

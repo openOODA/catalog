@@ -1,8 +1,8 @@
-name=ooda-knowledge
+name=ooda-cartridge
 version=0.3.0
 caps=FsRead
 deps=ooda-standard
-payload=ooda-knowledge.oo
+payload=ooda-cartridge.oo
 commit=
 sha256=f68c460c66c889334948d04713122af3c5fb6f0225d7a61a9e7bd73c20065f7a
 sig=

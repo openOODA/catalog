@@ -1,6 +1,6 @@
-// # ooda-knowledge Catalog Descriptor (core)
+// # ooda-cartridge Catalog Descriptor (core)
 //
-// Logline: Canonical signed registry descriptor for ooda-knowledge in core.
+// Logline: Canonical signed registry descriptor for ooda-cartridge in core.
 // Setup: Emitted and re-derived by core/cat_index.oo; pure constant surface, zero caps.
 // Beats:
 //   1. cat_name/cat_layer/cat_version return the registered identity triple.
@@ -8,7 +8,7 @@
 //   3. cat_record joins the fields for cross-checks against the index row.
 
 pub fn cat_name() -> String {
-    return "ooda-knowledge";
+    return "ooda-cartridge";
 }
 
 pub fn cat_layer() -> String {
