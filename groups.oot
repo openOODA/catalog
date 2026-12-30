@@ -12,7 +12,7 @@
 # (layers/{core,system,apps,games}/) hold the package manifests; this file is
 # the install-time selection contract.
 
-@core = ooda ooda-bridge ooda-compiler ooda-database ooda-engine ooda-inference ooda-interface ooda-knowledge ooda-language ooda-ore ooda-package ooda-runtime ooda-sign ooda-standard ooda-torch ooda-verify ooda-version
+@core = ooda ooda-bridge ooda-compiler ooda-database ooda-engine ooda-inference ooda-knowledge ooda-language ooda-ore ooda-package ooda-runtime ooda-sign ooda-standard ooda-torch ooda-verify ooda-version
 @system = ooda-archive ooda-authority ooda-boot ooda-bus ooda-compositor ooda-connect ooda-realms ooda-dashboard ooda-tools ooda-drivers ooda-filesystem ooda-firewall ooda-firmware ooda-greeter ooda-hardware ooda-health ooda-kernel ooda-network ooda-panel ooda-portal ooda-screensaver ooda-settings ooda-os ooda-shell ooda-start ooda-theme ooda-vault ooda-web
 @apps = ooda-calculator ooda-calendar ooda-camera ooda-chat ooda-clock ooda-files ooda-flasher ooda-frame ooda-notepad ooda-passwords ooda-photos ooda-remote ooda-screenshot ooda-software ooda-studio ooda-terminal ooda-flathub ooda-ocode
 @games = ooda-capella ooda-corsair ooda-island ooda-parcel ooda-ski ooda-voxel
