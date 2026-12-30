@@ -9,5 +9,5 @@ sig=
 targets=openooda,linux,windows
 sha256.openooda=4fc65d1bd987d232a69ffdf3455766858df011be572b4556be1b9cbea9974787
 sha256.linux=9f65f2f98d69a28d0e177bb1ddf0ea68c0e5819810b6eecec65dbb96de9c9671
-sha256.windows=0513661bfd4038a069600ae9f0434a2ffe874bf1d0fb88e41bd6ac7c2de3a684
+sha256.windows=21018e13cef9b998e2143095ce8628a6d4220fb6d70d6aa8a682125a9992e6fb
 description=Capability-gated Model Context Protocol (MCP) broker and AI tool bridge.
