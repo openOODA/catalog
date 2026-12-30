@@ -34,7 +34,7 @@ ooda-island|0.2.6|FsRead,FsWrite,Fs,Process,Env,Ffi,Time,Alloc|ooda-standard|180
 ooda-kernel|0.35.7|FsReadCap,FsWriteCap,EnvCap,FrameCap,DmaCap,MmioCap,IrqCap|ooda-standard|570eb82d5aa8604851b4e3f2efbe5c5b529e7650577912100a5bc3db11e4a54f|openooda
 ooda-language|0.8.4|FsRead,FsWrite,Process,Env,CompilerRead|ooda-standard|c5fda7621f7a654cdea1db6e2cf61888807aa174f1e7eb783982dd8dc2411cd1|openooda,linux,windows
 ooda-linux|0.1.0|FsRead|ooda-standard|ddf2b06e5a5c3e0e7bd4ea08635075d473e6cf3c948830387688df6291864228|openooda,linux
-ooda-loop|1.2.0|FsRead,FsWrite,Env,Process,Gpu|ooda-standard|7abc4653be92da13c8431160e21deae3a351dc6a0b7305a74bce2f760032bde0|openooda,linux,windows
+ooda-loop|1.2.0|FsRead|ooda-standard|f74eaded0875123256a8ac979214d9bc57c594ba4fb7b63b2f8e764d589b2623|openooda,linux,windows
 ooda-network|0.15.7|Process,Bind,Tcp,Udp,FsRead,FsWrite,Env|ooda-standard|fa85e84c50eec29558051bf2ae735f69c76b1a3ff84d8fe9ecf08af345fe6878|openooda,linux
 ooda-notepad|0.6.10|Process,FsRead,FsWrite,Fs,Env,Time,Ffi|ooda-standard|80b23fcea664dd71f78def27734441575ce403d1060e10afd8ba19190adbb3ba|openooda,linux,windows
 ooda-ocode|0.8.0|FsRead,FsWrite,Process,Env,Time,Bind,Tcp|ooda-standard|23c75263c36e29f0699ba66b53930f76dd1f1e6acb2dba3cd216de1c0a09c932|openooda,linux,windows
