@@ -8,5 +8,5 @@ sha256=f4a2165febdfea7692f7d86131ed52edf9d5beb916337a3c10bc8d6d64aa0ccc
 sig=
 targets=openooda,linux
 sha256.openooda=618ca0268ebd26247cc2cc17ca9ae44c46a372caf2f1a50e81b39796508e3ff0
-sha256.linux=fa8bf7135869698cfdc2815f4e4871921f1a4cb78df441da96c39393677ce113
+sha256.linux=d076b8c317325df455222273a7e6d726cce89e665fac2b6fa371ff0cdd16b113
 description=Autonomous health watchdog, latency probes, telemetry metrics/spans, scrubbing, fencing, and process ops

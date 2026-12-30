@@ -7,5 +7,5 @@ commit=
 sha256=fc91eb2c7c6a3b128af3b00a3acb437752267241f81ea4271068e5ce2de46bea
 sig=
 targets=openooda
-sha256.openooda=aca82b54729f143646f0acb5c899b56946c9dc6c2a0247c91013de73c7ff5f82
+sha256.openooda=4bf19c5a2a19081a00564d41ee9cf7e5263afdaa836327f9b95ae285478380b4
 description=Pure native VMO tiling and floating compositor with 8-16ms input lane and isolated ooda-gateway-wayland

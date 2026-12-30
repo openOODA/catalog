@@ -8,5 +8,5 @@ sha256=74a17926eae8394da046ef0c24c3165c87dfca1a2a8ff4f53d35b6ed11f011ec
 sig=
 targets=openooda,linux
 sha256.openooda=172c20b1484d32292d64de86b2c4b88762daf9a4b553d1f355709abf444c717a
-sha256.linux=e83a6b43c8f4d6b97690fd2f551371b5ae75c2a8a75847837b102491ac7a2ecf
+sha256.linux=3f014255b1b252b00c2ad89f28b5bf7fea7bece9d4ec826d1c8c0c2cbc91ee05
 description=Pure-.oo terminal UI framework and layout engine for openOODA applications.

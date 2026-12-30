@@ -8,5 +8,5 @@ sha256=9823999e419f32fd6a99bf748c87c6e81136e02664d2556a70bfceb798bb999d
 sig=
 targets=openooda,linux
 sha256.openooda=8a39c14afc9863701391565448d1c8985761f87279365bb9092c49f345e2f230
-sha256.linux=df4c6d826cae9a9a79174712aa63864453f05b81c0039a956fda855ad6a7d51b
+sha256.linux=bf2e2b0d928f0b3de532681ddb2f66a8713d978403f9367fddaaea12e853bde1
 description=Live Capability Portal, Privacy HUD, OodaTunnel IPC broker, and isolated XDG gateway for openOODA-system

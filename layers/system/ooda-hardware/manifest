@@ -8,5 +8,5 @@ sha256=b649ae5b089476c14ee12bc0e8eadfc63f30d86a72da730441d930d3f338c41d
 sig=
 targets=openooda,linux
 sha256.openooda=e4a944a8ea2ea88c0152f8fbd9906d0d1022c7ccf5aa32af6b3a3c3abbbb3599
-sha256.linux=490deac57a5ec24aa5faa07c8da84bee6b69734b73a8b71704a5369b73ee8ac5
+sha256.linux=34d513c86691ce2d395aba94fcafe8eb626528c171f3d09f45ca5d07c2ecef49
 description=openOODA HAL (x86_64/ARM64/RISC-V) and FsReadCap hardware inventory (hw,audio,battery,bt,dmesg,lspci,lsusb,sensors)

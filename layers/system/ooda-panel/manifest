@@ -7,5 +7,5 @@ commit=
 sha256=9cbef3eafc0ccb618249eeff6ee030ee3692428d6bc2056201ad80e8669641fb
 sig=
 targets=openooda
-sha256.openooda=165a56d5ba24f83978579a475032e9087701b57acdd639391d1a0d17d5c79799
+sha256.openooda=8c6580e201984802863a1451a83f6db9492cacaa43f727296d7eacb4fd30cb20
 description=Native Wayland status panel, configurable layout studio GUI, DEC 2026 TUI, control daemon, and launcher HUD
