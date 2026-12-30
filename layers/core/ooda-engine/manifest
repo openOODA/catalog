@@ -1,10 +1,10 @@
 name=ooda-engine
 version=0.16.0
 caps=Process,Bind,Tcp,Fs,FsRead,FsWrite,Env,Gpu
-deps=ooda-standard
+deps=ooda-standard,ooda-cartridge
 payload=ooda-engine.oo
 commit=
-sha256=75932ffd9fc14f9be063201be0f7516b2250bbdb9daf23be19cadeafa94ec516
+sha256=c39024001323cff308c77e03fbc3eb7eb9c693480bd18248e2b4501b0f582f86
 sig=
 targets=openooda,linux,windows
 sha256.openooda=117b57656b2767af90e3b2cffe6f7cfca0a643d4c9fbf9b14fa8e874da5c9e6d

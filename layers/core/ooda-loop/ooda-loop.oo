@@ -20,7 +20,7 @@ pub fn cat_version() -> String {
 }
 
 pub fn cat_caps() -> String {
-    return "FsRead,FsWrite,Env,Process,Gpu";
+    return "FsRead";
 }
 
 pub fn cat_deps() -> String {

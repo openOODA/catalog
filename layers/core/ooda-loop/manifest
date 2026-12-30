@@ -1,10 +1,10 @@
 name=ooda-loop
 version=1.2.0
-caps=FsRead,FsWrite,Env,Process,Gpu
+caps=FsRead
 deps=ooda-standard
 payload=ooda-loop.oo
 commit=
-sha256=4b6ab96fd9dce45a8e77b6a138ef5971a94151c02d208648ecc76b625d2a4282
+sha256=f74eaded0875123256a8ac979214d9bc57c594ba4fb7b63b2f8e764d589b2623
 sig=
 targets=openooda,linux,windows
 sha256.openooda=e190107e41b7209efcf76ffbccf773488f3d7eede3e46aa3135281f9c00ca374

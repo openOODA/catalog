@@ -24,7 +24,7 @@ pub fn cat_caps() -> String {
 }
 
 pub fn cat_deps() -> String {
-    return "ooda-standard";
+    return "ooda-standard,ooda-cartridge";
 }
 
 pub fn cat_record() -> String {
