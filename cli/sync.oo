@@ -12,26 +12,48 @@ import "ooda-standard/sec/hash/sha256.oo";
 import "core/sign/minisign_sign.oo";
 import "core/cat_manifest.oo";
 import "core/cat_index.oo";
+import "core/cat_targets.oo";
 
-fn cat_manifest_text(name: String, ver: String, caps: String, deps: String,
-    sha: String, targets: String, oldman: String) -> String {
-    let mut out: String = "name=" + name + "\nversion=" + ver + "\ncaps=" + caps + "\ndeps=" + deps +
-        "\npayload=" + name + ".oo\ncommit=\nsha256=" + sha + "\nsig=\n";
-    if chars_len(targets) > 0 { out = out + "targets=" + targets + "\n"; }
-    let ls: List[String] = str_split(oldman, "\n");
+fn cat_sums_lookup(sums_src: String, asset: String) -> String {
+    if chars_len(asset) == 0 { return ""; }
+    let suf: String = "  " + asset;
+    let ls: List[String] = str_split(sums_src, "\n");
     let mut i: Int = 0;
     while i < list_len(ls) {
-        let ln: String = list_get(ls, i);
-        let keep_sha: Bool = str_starts_with(ln, "sha256.") && chars_len(ln) > 7;
-        if keep_sha { out = out + ln + "\n"; }
+        let ln: String = str_trim(list_get(ls, i));
+        if str_ends_with(ln, suf) && chars_len(ln) == 64 + chars_len(suf) {
+            let dig: String = str_slice(ln, 0, 64);
+            if cat_hex64_ok(dig) { return dig; }
+        }
         i = i + 1;
+    }
+    return "";
+}
+
+fn cat_manifest_text(name: String, ver: String, caps: String, deps: String,
+    sha: String, targets: String, oldman: String, sums_src: String) -> String {
+    let mut out: String = "name=" + name + "\nversion=" + ver + "\ncaps=" + caps + "\ndeps=" + deps +
+        "\npayload=" + name + ".oo\ncommit=\nsha256=" + sha + "\nsig=\n";
+    if chars_len(targets) > 0 {
+        out = out + "targets=" + targets + "\n";
+        let ts: List[String] = str_split(targets, ",");
+        let mut i: Int = 0;
+        while i < list_len(ts) {
+            let t: String = str_trim(list_get(ts, i));
+            let asset: String = cat_target_asset(name, t);
+            let mut dig: String = cat_sums_lookup(sums_src, asset);
+            if chars_len(dig) == 0 { dig = cat_field(oldman, "sha256." + t); }
+            if chars_len(dig) > 0 { out = out + "sha256." + t + "=" + dig + "\n"; }
+            i = i + 1;
+        }
     }
     let desc: String = cat_field(oldman, "description");
     if chars_len(desc) > 0 { out = out + "description=" + desc + "\n"; }
     return out;
 }
 
-fn cat_sync_pkg(fs: &FsReadCap, fw: &FsWriteCap, lroot: String, f: List[String]) -> String {
+fn cat_sync_pkg(fs: &FsReadCap, fw: &FsWriteCap, lroot: String,
+    f: List[String], sums_src: String) -> String {
     let name: String = list_get(f, 0);
     let ver: String = list_get(f, 1);
     let caps: String = list_get(f, 2);
@@ -55,7 +77,7 @@ fn cat_sync_pkg(fs: &FsReadCap, fw: &FsWriteCap, lroot: String, f: List[String])
     if w1.is_err() { return ""; }
     let targets: String = if list_len(f) == 6 { list_get(f, 5) } else { "" };
     let w2: Result[Void, String] = ooda_write_file(fw, dir + "/manifest",
-        cat_manifest_text(name, ver, caps, deps, sha, targets, oldman));
+        cat_manifest_text(name, ver, caps, deps, sha, targets, oldman, sums_src));
     if w2.is_err() { return ""; }
     let mut nr: String = name + "|" + ver + "|" + caps + "|" + deps + "|" + sha;
     if list_len(f) == 6 { nr = nr + "|" + list_get(f, 5); }
@@ -123,7 +145,7 @@ pub fn cat_sync_run(fs: &FsReadCap, fw: &FsWriteCap, root: String, sk_path: Stri
             eprintln("FAIL malformed index row " + i.to_string());
             return 1;
         }
-        let nr: String = cat_sync_pkg(fs, fw, root + "/layers", f);
+        let nr: String = cat_sync_pkg(fs, fw, root + "/layers", f, sums_src);
         if chars_len(nr) == 0 {
             eprintln("FAIL sync " + list_get(f, 0));
             return 1;
