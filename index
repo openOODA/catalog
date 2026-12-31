@@ -37,7 +37,7 @@ ooda-linux|0.1.1|FsRead|ooda-standard|fdd426072441065a8d6dde0ff46b3bb4a3d428e0dd
 ooda-loop|1.2.0|FsRead|ooda-standard|f74eaded0875123256a8ac979214d9bc57c594ba4fb7b63b2f8e764d589b2623|openooda,linux,windows
 ooda-network|0.15.7|Process,Bind,Tcp,Udp,FsRead,FsWrite,Env|ooda-standard|fa85e84c50eec29558051bf2ae735f69c76b1a3ff84d8fe9ecf08af345fe6878|openooda,linux
 ooda-notepad|0.6.10|Process,FsRead,FsWrite,Fs,Env,Time,Ffi|ooda-standard|80b23fcea664dd71f78def27734441575ce403d1060e10afd8ba19190adbb3ba|openooda,linux,windows
-ooda-ocode|0.12.8|FsRead,FsWrite,Process,Env,Time,Bind,Tcp|ooda-standard|8e9a9bad9458f94bb55630a97f391c5e23499bb748479b2ff1b5fdd7a42ebf95|openooda,linux,windows
+ooda-ocode|0.12.9|FsRead,FsWrite,Process,Env,Time,Bind,Tcp|ooda-standard|9821237230e7449a211ba657f241174fa8a8b390995be336b6d866b176ea2511|openooda,linux,windows
 ooda-os|0.9.9|FsRead,FsWrite,Process,Env,Time|ooda-standard|ecc07b2d6dffe825e219e08fc80e8eb33d25e9fc1c7802dd19479a10985fe1d2|openooda,linux,windows
 ooda-package|2.38.2|FsRead,FsWrite,Net,Process,Env,Ffi,Time|ooda-standard|446969af1acf3e0478a0625c4471f99a9ec8d7741ab90d9b79e13bdccfd2ad0e|openooda,linux,windows
 ooda-panel|1.9.5|Process,FsRead,FsWrite,Fs,Env,Bind,Time,Ffi|ooda-standard|9cbef3eafc0ccb618249eeff6ee030ee3692428d6bc2056201ad80e8669641fb|openooda
