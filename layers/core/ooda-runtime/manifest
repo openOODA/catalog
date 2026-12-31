@@ -7,5 +7,5 @@ commit=
 sha256=3c95fb75e1a9fdc3381bc0555f25175509c64693a1dc1cfccaddc58f0f136da5
 sig=
 targets=linux
-sha256.linux=df8108b0e8c38cf6f173ed5294eebdc552b8aebaef7032a9926e9e2e866f5b80
+sha256.linux=0975ce25408af00114834ede37394032f42f37cef9a285cb6cd32b85f420d9d0
 description=Zero-ambient-authority native runtime library (libooda-runtime.a) with capability locks and 27-syscall ABI.
