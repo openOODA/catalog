@@ -10,4 +10,4 @@ targets=openooda,linux,windows
 sha256.openooda=c6c082d74f395075592fe448c5c5ab21d39d2133e1bd72b589d17a9d37f77cd4
 sha256.linux=03528e75676d9bfa235fa2b20206a24bb1e6fec50376a81b59531e3646d65b57
 sha256.windows=ec8c700060627c8fb5720323ae282e705c35c035f2052a235f521cb69a3393da
-description=virtual machine manager UI over compute cells minting FrameCap for openOODA-apps apps layer
+description=virtual machine manager UI over compute cells minting FrameCap for openOODA-private apps layer

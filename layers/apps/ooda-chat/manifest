@@ -10,4 +10,4 @@ targets=openooda,linux,windows
 sha256.openooda=c9f8c528eebfcbaa972cee15558c8ea875ab481bad5eb3932b6213e8d9a5d70c
 sha256.linux=5f083cc4b9437bebc0275e20f0723df8f7905696ec66fa5be8e6e5b293bb4520
 sha256.windows=9c9599cf3fea793e4ef71166f7a29a8548b243a37c5b0368a6682d930d997524
-description=chat client with room ring and seals minting FrameCap for openOODA-apps apps layer
+description=chat client with room ring and seals minting FrameCap for openOODA-private apps layer

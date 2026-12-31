@@ -1,8 +1,8 @@
 # catalog (openOODA) — Signed Package Index & Group Profiles
 
-Canonical signed registry of the openOODA 5-organization, 70-package set
-(`openOODA-core` 16, `openOODA-system` 29, `openOODA-apps` 19, `openOODA-games` 6), queried by
-[`ooda-package`](https://github.com/openOODA-core/ooda-package) resolve/install
+Canonical signed registry of the openOODA 70-package set in the openOODA-private
+org (`@core` 16, `@system` 29, `@apps` 19, `@games` 6), queried by
+[`ooda-package`](https://github.com/openOODA-private/ooda-package) resolve/install
 and mirrored onto the `openOODA/install@hub` release. `catalog` is an
 index/profile/manifest repository — it signs *package descriptors*, never
 package implementations. Real package source lives in the per-org sibling
