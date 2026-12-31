@@ -1,0 +1,13 @@
+name=ooda-facts
+version=0.6.0
+caps=FsRead
+deps=ooda-standard
+payload=ooda-facts.oo
+commit=
+sha256=f5d36682c6dbbc51d9bace62143a039f81e51c3df50700199991391a46698bf4
+sig=
+targets=openooda,linux,windows
+sha256.openooda=0a2f70ab11f932b50eb6bfe42612cb453692927efbc82e46ebb47fd7b09261cb
+sha256.linux=30d41b8a6d01d59535f43de038627402812939ae4d687f596e67d08e2fa6ec6e
+sha256.windows=6d6c6b258edf0cbc7e1507a1f87c96324023324fd202632d5f15b9ba327a333c
+description=Pure-.oo 5-tier facts MMU, host-RAM warm cache, multi-fact router, O(V+E) OOEDGE1 traversal, and live .oodb verifier.

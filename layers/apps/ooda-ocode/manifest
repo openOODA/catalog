@@ -1,10 +1,10 @@
 name=ooda-ocode
-version=0.12.6
+version=0.12.7
 caps=FsRead,FsWrite,Process,Env,Time,Bind,Tcp
 deps=ooda-standard
 payload=ooda-ocode.oo
 commit=
-sha256=7fc1f0022c8a0d2667b480d66d67ba654b8b4e6e6d04c8f47f16e2f42490cec5
+sha256=a469216d04775474297cd3b3670b7ab3d867158f3e008e4302fcff54ebf3c413
 sig=
 targets=openooda,linux,windows
 sha256.openooda=4f118a23e3987f1d400ce208d4d07f4cdb7ccfd65dfd2e2f46ef299f8da7437f

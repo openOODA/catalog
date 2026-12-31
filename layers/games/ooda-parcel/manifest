@@ -7,5 +7,5 @@ commit=
 sha256=ba145e01c0a85bfcb8b6ccd6c8511325d9b6d9cf812aaf6213406a16fc4d18ba
 sig=
 targets=linux
-sha256.linux=b33260dadea29d269bf511fc0eaf6b4bc5b4a81175cb3cec62cc4072bb0e473b
+sha256.linux=5a57e10106684b91260e7f32d9c373fd59572cb94f7b53bf5d5c5a251a4e36de
 description=Parcel Run: Golden Hour Shift - top-down 2.5D suburban drone delivery with a tethered parcel and a golden hour diorama

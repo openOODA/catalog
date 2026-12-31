@@ -1,10 +1,10 @@
 name=ooda-dashboard
-version=1.2.2
+version=1.2.3
 caps=Tcp,Bind,FsRead,FsWrite,Fs,Process,Env,Ffi,Rand,Time
 deps=ooda-standard
 payload=ooda-dashboard.oo
 commit=
-sha256=f182570e5ff3d09ba5dbff140d702a8708df4ec608bc1174be9300a517957736
+sha256=c2ba44080191f64425e380cb4ca267972b01d937278a0d9f5e1cc3551741406e
 sig=
 targets=openooda,linux,windows
 sha256.openooda=35d58a640f8d3fdd7babcd09d244b1fbbf02dc53b348f93c26aeb086956dd74c
