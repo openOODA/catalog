@@ -98,6 +98,24 @@ fn t_target_refusals(idx: String) -> Int {
         cat_sums_scan(idx, stale_dat) > 0 &&
         cat_sums_scan(idx, self_sig) > 0;
     p = t_expect(bad_ret, "stale container/realm/data and self SHA256SUMS.sig refused", p);
+    let scr_base: String = "name=ooda-screensaver\nversion=6.0.3\ntargets=windows\n" +
+        "sha256.windows=" + z + "\n";
+    p = t_expect(!cat_targets_manifest_ok(scr_base), "missing screensaver scr digest refused", p);
+    let ordinary: String = base + "targets=windows\nsha256.windows=" + z +
+        "\nsha256.windows_scr=" + z + "\n";
+    p = t_expect(!cat_targets_manifest_ok(ordinary), "scr digest on ordinary package refused", p);
+    let scr_man: String = scr_base + "sha256.windows_scr=" + z + "\n";
+    let fz: String = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff";
+    let scr_bad_sums: String = z + "  ooda-screensaver-windows-x86_64.exe\n" +
+        fz + "  ooda-screensaver-windows-x86_64.scr\n";
+    p = t_expect(!cat_target_verify_sums(scr_man, scr_bad_sums), "stale scr sums refused", p);
+    let ordinary_scr: String = z + "  ooda-windows-x86_64.scr\n";
+    p = t_expect(cat_sums_scan(idx, ordinary_scr) > 0, "scr sums on ordinary package refused", p);
+    let target_idx: String = "ooda|1.0.0|FsRead|ooda-standard|" + z + "|linux\n";
+    let undeclared: String = z + "  ooda-openooda-x86_64\n";
+    p = t_expect(cat_sums_scan(target_idx, undeclared) > 0, "undeclared target sums refused", p);
+    let declared: String = z + "  ooda-linux-x86_64\n";
+    p = t_expect(cat_sums_scan(target_idx, declared) == 0, "declared target sums accepted", p);
     return p;
 }
 
@@ -105,10 +123,10 @@ pub fn main(fs: &FsReadCap, _args: List[String]) -> Result[Int, String] {
     let ix: Result[String, String] = ooda_read_file(fs, "index");
     let idx: String = match ix { Ok(s) => s, Err(_) => "" };
     let p: Int = t_refuse(fs) + t_target_refusals(idx);
-    if p == 19 {
-        println("PASS: refusal suite (19/19 assertions)");
+    if p == 25 {
+        println("PASS: refusal suite (25/25 assertions)");
         return Ok(0);
     }
-    println("FAIL: refusal suite (" + p.to_string() + "/19 assertions)");
+    println("FAIL: refusal suite (" + p.to_string() + "/25 assertions)");
     return Ok(2);
 }

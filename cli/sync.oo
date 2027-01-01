@@ -47,6 +47,12 @@ fn cat_manifest_text(name: String, ver: String, caps: String, deps: String,
             i = i + 1;
         }
     }
+    if name == "ooda-screensaver" && str_contains("," + targets + ",", ",windows,") {
+        let asset: String = cat_target_asset(name, "windows_scr");
+        let mut dig: String = cat_sums_lookup(sums_src, asset);
+        if chars_len(dig) == 0 { dig = cat_field(oldman, "sha256.windows_scr"); }
+        if chars_len(dig) > 0 { out = out + "sha256.windows_scr=" + dig + "\n"; }
+    }
     let desc: String = cat_field(oldman, "description");
     if chars_len(desc) > 0 { out = out + "description=" + desc + "\n"; }
     return out;
@@ -76,8 +82,12 @@ fn cat_sync_pkg(fs: &FsReadCap, fw: &FsWriteCap, lroot: String,
     let w1: Result[Void, String] = ooda_write_file(fw, dir + "/" + name + ".oo", pay);
     if w1.is_err() { return ""; }
     let targets: String = if list_len(f) == 6 { list_get(f, 5) } else { "" };
-    let w2: Result[Void, String] = ooda_write_file(fw, dir + "/manifest",
-        cat_manifest_text(name, ver, caps, deps, sha, targets, oldman, sums_src));
+    let next: String = cat_manifest_text(name, ver, caps, deps, sha, targets, oldman, sums_src);
+    if name == "ooda-screensaver" && str_contains("," + targets + ",", ",windows,") &&
+        !cat_hex64_ok(cat_field(next, "sha256.windows_scr")) {
+        return "";
+    }
+    let w2: Result[Void, String] = ooda_write_file(fw, dir + "/manifest", next);
     if w2.is_err() { return ""; }
     let mut nr: String = name + "|" + ver + "|" + caps + "|" + deps + "|" + sha;
     if list_len(f) == 6 { nr = nr + "|" + list_get(f, 5); }

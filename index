@@ -11,7 +11,7 @@ ooda-capella|0.1.5|FsWrite,Fs,Process,Env,Ffi,Time,Thread|ooda-standard|1cd3fb2f
 ooda-chat|0.5.4|FsRead,FsWrite,Process,Env,Frame|ooda-standard|e54980770b65c7eed742a09a4671ebda6dedf68db357f44ef7000ecb406ab1a3|openooda,linux,windows
 ooda-clock|0.1.8|FsRead,FsWrite,Fs,Process,Env,Time,Ffi|ooda-standard|26c73f81eb8740e90f47130ed982ae2246e628c39a543759831b77553a7ec48d|openooda,linux,windows
 ooda-compiler|0.56.0|FsRead,FsWrite,Process,Env,Arena,Thread,Rand,CompilerRead|ooda-standard|901204460bced2d47f0c1773a811ce8ac6b6762d11d3ef11deefb1b2a5fd849b|openooda,linux,windows
-ooda-compositor|1.17.1|Process,FsRead,FsWrite,Env,Bind,Fs,Ffi,Gpu|ooda-standard|fc91eb2c7c6a3b128af3b00a3acb437752267241f81ea4271068e5ce2de46bea|openooda
+ooda-compositor|1.17.1|Process,FsRead,FsWrite,Env,Bind,Fs,Ffi,Gpu|ooda-standard|fc91eb2c7c6a3b128af3b00a3acb437752267241f81ea4271068e5ce2de46bea|openooda,linux
 ooda-connect|0.15.1|FsRead,FsWrite,Tcp,Bind,Process,Rand,Env|ooda-standard|2c64264808a832ca278bf132c0a4760b489d4e4069c1123f32e2e36eeb7f0bb5|openooda,linux,windows
 ooda-corsair|0.1.0|FsRead,FsWrite,Process,Env|ooda-standard|10a8cbcebf0470ff363e3ff4aa0274fd7e8eefd7eccf8a395e4e64b706cebcf7|openooda,linux,windows
 ooda-dashboard|1.2.3|Tcp,Bind,FsRead,FsWrite,Fs,Process,Env,Ffi,Rand,Time|ooda-standard|c2ba44080191f64425e380cb4ca267972b01d937278a0d9f5e1cc3551741406e|openooda,linux,windows
@@ -25,7 +25,7 @@ ooda-firewall|0.13.5|FsRead,FsWrite,Process,Env,Time,Net,Alloc|ooda-standard|df6
 ooda-firmware|0.3.3|FsRead,FsWrite,Process,Env,Time|ooda-standard|cafe39fc4b65537d56ff0380ffc28c7237814cb0f211f7287666574c4f884efa|openooda
 ooda-flasher|0.6.2|FsRead,FsWrite,Fs,Tcp,Process,Env,Frame,Ffi|ooda-standard|072555b1045e14c1dd8c957a08c8a3de5aaec9d4301ef2c162fa8bea7a59242b|openooda,linux,windows
 ooda-flathub|0.2.0|FsRead,FsWrite,Process,Env|ooda-standard|156b09d593134c7fe3624bd339e68bb3513af0efccfbbfa2566d612f59ce5243
-ooda-forge|0.4.1|FsRead,FsWrite,Env,Gpu|ooda-standard|19da610b058357231b5c6880ec08bcfbd06684b5ca1559eca5b36dcee25960dc|openooda,linux
+ooda-forge|0.4.1|FsRead,FsWrite,Env,Gpu|ooda-standard|19da610b058357231b5c6880ec08bcfbd06684b5ca1559eca5b36dcee25960dc|openooda,linux,windows
 ooda-frame|0.11.1|FsRead,FsWrite,Fs,Process,Env,Ffi|ooda-standard|ad45aa6a0dfb8ed6cb167ffcc860346854c747b2a39bff61b769a3825f5a3723|openooda,linux,windows
 ooda-greeter|0.1.0|FsRead,FsWrite,Fs,Bind,Env,Ffi,Tpm|ooda-standard|79880d0c21cf5e4c965c3985ca1dc6c1899fd4cd8a0ec2a21ee23344d26a86c7|openooda,linux
 ooda-hardware|0.16.1|FsReadCap,FsWriteCap,EnvCap,RandCap,FrameCap,DmaCap,MmioCap,IrqCap|ooda-standard|b649ae5b089476c14ee12bc0e8eadfc63f30d86a72da730441d930d3f338c41d|openooda,linux
@@ -41,13 +41,13 @@ ooda-ocode|0.13.0|FsRead,FsWrite,Process,Env,Time,Bind,Tcp|ooda-standard|5d69f0b
 ooda-os|0.9.9|FsRead,FsWrite,Process,Env,Time|ooda-standard|ecc07b2d6dffe825e219e08fc80e8eb33d25e9fc1c7802dd19479a10985fe1d2|openooda,linux,windows
 ooda-package|2.38.2|FsRead,FsWrite,Net,Process,Env,Ffi,Time|ooda-standard|446969af1acf3e0478a0625c4471f99a9ec8d7741ab90d9b79e13bdccfd2ad0e|openooda,linux,windows
 ooda-panel|1.9.5|Process,FsRead,FsWrite,Fs,Env,Bind,Time,Ffi|ooda-standard|9cbef3eafc0ccb618249eeff6ee030ee3692428d6bc2056201ad80e8669641fb|openooda
-ooda-parcel|0.1.2|FsRead,FsWrite,Fs,Process,Env,Ffi,Time,Alloc|ooda-standard|ba145e01c0a85bfcb8b6ccd6c8511325d9b6d9cf812aaf6213406a16fc4d18ba|linux
+ooda-parcel|0.1.2|FsRead,FsWrite,Fs,Process,Env,Ffi,Time,Alloc|ooda-standard|ba145e01c0a85bfcb8b6ccd6c8511325d9b6d9cf812aaf6213406a16fc4d18ba|openooda,linux
 ooda-passwords|0.5.7|FsRead,FsWrite,Fs,Process,Env,Time,Frame,Ffi|ooda-standard|535b4950854d4cf1898d1a4fe9bb6833e0d2f4a66fc88a7fc250598c297fdfaa|openooda,linux,windows
 ooda-photos|0.8.1|FsRead,FsWrite,Fs,Process,Env,Frame,Ffi|ooda-standard|294e076bb90aa085ee4264c385f9283bb1260307c3821ce59f9e3cc5e8a06772|openooda,linux,windows
 ooda-portal|1.2.1|FsRead,FsWrite,Fs,Env,Bind,Time,Ffi|ooda-standard|9823999e419f32fd6a99bf748c87c6e81136e02664d2556a70bfceb798bb999d|openooda,linux
 ooda-realms|0.19.1|Process,FsRead,FsWrite,Env,Time|ooda-standard|057559efcbd9c88f223edfae77831339d4af21d503e6d207c858a440ce8200d7|openooda,linux
 ooda-remote|0.5.7|FsRead,FsWrite,Process,Env,Frame|ooda-standard|0e51f00068f4a5141e022825c3510a89b9b7aea976654639a206b64748144da5|openooda,linux,windows
-ooda-runtime|6.21.0|FsRead,Env|ooda-standard|c2a5c493dcc470e947bb8b96215a22258adfc7d57526d6626b8e64dd03ba588f|linux
+ooda-runtime|6.21.0|FsRead,Env|ooda-standard|c2a5c493dcc470e947bb8b96215a22258adfc7d57526d6626b8e64dd03ba588f|openooda,linux,windows
 ooda-screensaver|6.0.3|FsRead,FsWrite,Fs,Process,Bind,Time,Ffi,Arena,Gpu|ooda-standard|26bd268574dd907927214533bc5da0b8c8fd9196dad43ab70e4d9035c83e0bce|openooda,linux,windows
 ooda-screenshot|0.2.6|FsRead,FsWrite,Fs,Process,Env,Time,Ffi|ooda-standard|407f69082c2bfd2f750b3c6db434b4c1df53dc10e5a943e2c73cdba160e8f83b|openooda,linux,windows
 ooda-settings|1.4.0|FsRead,FsWrite,Fs,Process,Env,Ffi|ooda-standard|b13c92e815c9c8c20089b28ae2ba2bdd143cbdc2c227dc4beafd91ce7228c8b4|openooda

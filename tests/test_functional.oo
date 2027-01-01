@@ -66,6 +66,15 @@ fn t_multi_man() -> String {
         "sha256.windows=" + z + "\n";
 }
 
+fn t_scr_man() -> String {
+    let z: String = "0000000000000000000000000000000000000000000000000000000000000000";
+    return "name=ooda-screensaver\nversion=6.0.3\ntargets=openooda,linux,windows\n" +
+        "sha256.openooda=" + z + "\n" +
+        "sha256.linux=" + z + "\n" +
+        "sha256.windows=" + z + "\n" +
+        "sha256.windows_scr=" + z + "\n";
+}
+
 fn t_targets(idx: String) -> Int {
     let mut p: Int = 0;
     let a_ok: Bool = cat_target_asset("ooda", "openooda") == "ooda-openooda-x86_64" &&
@@ -83,6 +92,17 @@ fn t_targets(idx: String) -> Int {
         z + "  release-cbom.oot.cosig\n";
     p = t_expect(cat_target_verify_sums(man, sums), "multi-target sums accepted", p);
     p = t_expect(cat_sums_scan(idx, sums) == 0, "multi-target + cbom sums assets indexed", p);
+    let scr_man: String = t_scr_man();
+    let scr_asset: String = "ooda-screensaver-windows-x86_64.scr";
+    p = t_expect(cat_target_asset("ooda-screensaver", "windows_scr") == scr_asset &&
+        cat_target_asset("ooda", "windows_scr") == "", "scr target oracle is screensaver-only", p);
+    p = t_expect(cat_targets_manifest_ok(scr_man), "dual Windows digest manifest accepted", p);
+    let scr_sums: String = z + "  ooda-screensaver-openooda-x86_64\n" +
+        z + "  ooda-screensaver-linux-x86_64\n" +
+        z + "  ooda-screensaver-windows-x86_64.exe\n" +
+        z + "  " + scr_asset + "\n";
+    p = t_expect(cat_target_verify_sums(scr_man, scr_sums) && cat_sums_scan(idx, scr_sums) == 0,
+        "dual Windows sums accepted", p);
     return p;
 }
 
@@ -90,10 +110,10 @@ pub fn main(fs: &FsReadCap, _args: List[String]) -> Result[Int, String] {
     let ix: Result[String, String] = ooda_read_file(fs, "index");
     let idx: String = match ix { Ok(s) => s, Err(_) => "" };
     let p: Int = t_manifest(fs) + t_targets(idx);
-    if p == 15 {
-        println("PASS: functional suite (15/15 assertions)");
+    if p == 18 {
+        println("PASS: functional suite (18/18 assertions)");
         return Ok(0);
     }
-    println("FAIL: functional suite (" + p.to_string() + "/15 assertions)");
+    println("FAIL: functional suite (" + p.to_string() + "/18 assertions)");
     return Ok(2);
 }

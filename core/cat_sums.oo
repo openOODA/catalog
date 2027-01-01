@@ -38,6 +38,30 @@ fn cat_sums_aux(asset: String) -> Bool {
         asset == "release-cbom.oot.cosig";
 }
 
+fn cat_sums_target_ok(hay: String, stem: String, asset: String) -> Bool {
+    if str_starts_with(asset, "libooda-runtime") { return true; }
+    let mut target: String = "";
+    if str_ends_with(asset, "-openooda-x86_64") || str_ends_with(asset, "-openooda-x86_64.tar.gz") {
+        target = "openooda";
+    }
+    if str_ends_with(asset, "-linux-x86_64") || str_ends_with(asset, "-linux-x86_64.tar.gz") {
+        target = "linux";
+    }
+    if str_ends_with(asset, "-windows-x86_64.exe") || str_ends_with(asset, "-windows-x86_64.scr") ||
+        str_ends_with(asset, "-windows-x86_64.tar.gz") {
+        target = "windows";
+    }
+    if target == "" { return true; }
+    let needle: String = "\n" + stem + "|";
+    if !str_contains(hay, needle) { return true; }
+    let after: String = list_get(str_split(hay, needle), 1);
+    let row: String = stem + "|" + list_get(str_split(after, "\n"), 0);
+    let fields: List[String] = str_split(row, "|");
+    if list_len(fields) != 6 { return true; }
+    let csv: String = list_get(fields, 5);
+    return str_contains("," + csv + ",", "," + target + ",");
+}
+
 fn cat_sums_seen(seen: List[String], asset: String) -> Bool {
     let mut i: Int = 0;
     while i < list_len(seen) {
@@ -85,7 +109,7 @@ pub fn cat_sums_scan(idx_src: String, sums_src: String) -> Int {
         let stem: String = cat_sums_asset_stem(asset);
         let mut hit: Bool = cat_sums_aux(asset);
         if !hit && chars_len(stem) > 0 && str_contains(hay, "\n" + stem + "|") {
-            hit = true;
+            hit = cat_sums_target_ok(hay, stem, asset);
         }
         if !hit && chars_len(stem) > 0 && cat_sib_traced(hay, stem) { hit = true; }
         if !hit { v = v + 1; }

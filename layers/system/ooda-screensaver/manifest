@@ -10,4 +10,5 @@ targets=openooda,linux,windows
 sha256.openooda=2bec44891d4123af86060d06f0a8b1cf05390dee61ca676332251f8bd2dcc95d
 sha256.linux=c2802865e5ba7384da36158468a9c2360f5c33c199d8c2b824efa99e32ab6edb
 sha256.windows=519670715fa37cf3934ebd03e435ada4d06676b5674b3e46f96252e2b1c805d8
+sha256.windows_scr=3049b42621c0e05797a21422ec50208c013b215ba32cf81d3b000bbd4650e107
 description=Capability-secured 51-scene 8-bit ASCII screensaver, display-matched Wayland daemon, and session-lock engine

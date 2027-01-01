@@ -8,7 +8,8 @@
 //   1. ct_field scans key=value lines locally; cat_hex64_ok enforces lowercase 64-hex digests.
 //   2. cat_target_asset is the canonical per-target asset oracle.
 //   3. cat_targets_parse admits only unique openooda, linux, and windows target tokens.
-//   4. cat_targets_manifest_ok + cat_target_verify_sums fail closed on missing, malformed, or stale data.
+//   4. cat_targets_manifest_ok + cat_target_verify_sums fail closed on missing, malformed, or stale data,
+//      including the screensaver's independent windows_scr digest and .scr sums binding.
 //   5. cat_sums_asset_stem strips only the authorized target suffixes and libooda-runtime archive shape.
 
 fn ct_field(src: String, key: String) -> String {
@@ -39,6 +40,9 @@ pub fn cat_target_asset(name: String, tgt: String) -> String {
     if tgt == "openooda" { return name + "-openooda-x86_64"; }
     if tgt == "linux" { return name + "-linux-x86_64"; }
     if tgt == "windows" { return name + "-windows-x86_64.exe"; }
+    if tgt == "windows_scr" && name == "ooda-screensaver" {
+        return name + "-windows-x86_64.scr";
+    }
     return "";
 }
 
@@ -82,6 +86,13 @@ fn ct_has_orphan_target_keys(man: String, ts: List[String]) -> Bool {
                 if list_get(ts, j) == tgt { found = true; }
                 j = j + 1;
             }
+            if !found && tgt == "windows_scr" {
+                let name: String = ct_field(man, "name");
+                let csv: String = ct_field(man, "targets");
+                if name == "ooda-screensaver" && str_contains("," + csv + ",", ",windows,") {
+                    found = true;
+                }
+            }
             if !found { return true; }
         }
         i = i + 1;
@@ -108,6 +119,9 @@ pub fn cat_targets_manifest_ok(man: String) -> Bool {
         if !cat_hex64_ok(tsha) { return false; }
         i = i + 1;
     }
+    if name == "ooda-screensaver" && str_contains("," + csv + ",", ",windows,") {
+        if !cat_hex64_ok(ct_field(man, "sha256.windows_scr")) { return false; }
+    }
     return true;
 }
 
@@ -128,6 +142,11 @@ pub fn cat_target_verify_sums(man: String, sums_src: String) -> Bool {
         if !str_contains(hay, "\n" + tsha + "  " + asset + "\n") { return false; }
         i = i + 1;
     }
+    if name == "ooda-screensaver" && str_contains("," + csv + ",", ",windows,") {
+        let asset: String = cat_target_asset(name, "windows_scr");
+        let tsha: String = ct_field(man, "sha256.windows_scr");
+        if !str_contains(hay, "\n" + tsha + "  " + asset + "\n") { return false; }
+    }
     return true;
 }
 
@@ -145,6 +164,7 @@ pub fn cat_sums_asset_stem(asset: String) -> String {
         return str_slice(asset, 0, chars_len(asset) - 19);
     }
     if str_ends_with(asset, "-windows-x86_64.scr") {
+        if !str_starts_with(asset, "ooda-screensaver-") { return ""; }
         return str_slice(asset, 0, chars_len(asset) - 19);
     }
     if str_ends_with(asset, "-openooda-x86_64") {
