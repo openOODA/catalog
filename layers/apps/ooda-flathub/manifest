@@ -6,4 +6,7 @@ payload=ooda-flathub.oo
 commit=
 sha256=156b09d593134c7fe3624bd339e68bb3513af0efccfbbfa2566d612f59ce5243
 sig=
+targets=openooda,linux
+sha256.openooda=a01a4ab49a3280ac64e93caaa68a6f2f5dcf4d42d0f99c93291a53c6e9e61f08
+sha256.linux=4349e71b387a3813309448ba183c3d5f45483787824aab1fe5ea965ccff0f3ea
 description=Standalone Flathub, AppStream, Flatseal-lite, and Bazaar (io.github.kolunmi.Bazaar) CLI for Linux

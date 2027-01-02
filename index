@@ -24,7 +24,7 @@ ooda-filesystem|0.13.6|Process,FsRead,FsWrite,Env,Time,Rand|ooda-standard|90c406
 ooda-firewall|0.13.5|FsRead,FsWrite,Process,Env,Time,Net,Alloc|ooda-standard|df675be167abba8e1ad74946b9b0ba157ccde3b8903b9511371e0165ccb357cf|openooda,linux
 ooda-firmware|0.3.3|FsRead,FsWrite,Process,Env,Time|ooda-standard|cafe39fc4b65537d56ff0380ffc28c7237814cb0f211f7287666574c4f884efa|openooda
 ooda-flasher|0.6.2|FsRead,FsWrite,Fs,Tcp,Process,Env,Frame,Ffi|ooda-standard|072555b1045e14c1dd8c957a08c8a3de5aaec9d4301ef2c162fa8bea7a59242b|openooda,linux,windows
-ooda-flathub|0.2.0|FsRead,FsWrite,Process,Env|ooda-standard|156b09d593134c7fe3624bd339e68bb3513af0efccfbbfa2566d612f59ce5243
+ooda-flathub|0.2.0|FsRead,FsWrite,Process,Env|ooda-standard|156b09d593134c7fe3624bd339e68bb3513af0efccfbbfa2566d612f59ce5243|openooda,linux
 ooda-forge|0.4.1|FsRead,FsWrite,Env,Gpu|ooda-standard|19da610b058357231b5c6880ec08bcfbd06684b5ca1559eca5b36dcee25960dc|openooda,linux,windows
 ooda-frame|0.11.1|FsRead,FsWrite,Fs,Process,Env,Ffi|ooda-standard|ad45aa6a0dfb8ed6cb167ffcc860346854c747b2a39bff61b769a3825f5a3723|openooda,linux,windows
 ooda-greeter|0.1.0|FsRead,FsWrite,Fs,Bind,Env,Ffi,Tpm|ooda-standard|79880d0c21cf5e4c965c3985ca1dc6c1899fd4cd8a0ec2a21ee23344d26a86c7|openooda,linux
