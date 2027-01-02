@@ -11,7 +11,7 @@ cli_about_card_eq|about --card=OOCARD1|0|OOCARD1|error
 cli_about_card_json|about --card --json|0|"schema":"OOCARD1"|error
 cli_about_card_bogus|about --card BOGUS|2|ERR unknown card schema|OOCARD1
 cli_about_unknown|about --unknown-flag|2|ERR unknown about argument|OOCARD1
-cli_verify|verify .|0|PASS: catalog verify (69 packages)|FAIL
+cli_verify|verify .|0|PASS: catalog verify (68 packages)|FAIL
 cli_verify_missing|verify /nonexistent_refuse|2|FAIL index unreadable|PASS
 cli_theme_dark|theme ooda-dark|0|catalog|ERR
 cli_theme_unknown|theme nosuchtheme|2|ERR unknown theme|catalog

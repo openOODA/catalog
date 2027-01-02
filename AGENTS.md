@@ -1,7 +1,7 @@
 # catalog (openOODA) — Signed Package Index & Group Profiles
 
-Canonical signed registry of the openOODA 69-package set in the openOODA-private
-org (`@core` 16, `@system` 29, `@apps` 18, `@games` 6), queried by
+Canonical signed registry of the openOODA 68-package set in the openOODA-private
+org (`@core` 16, `@system` 29, `@apps` 17, `@games` 6), queried by
 [`ooda-package`](https://github.com/openOODA-private/ooda-package) resolve/install
 and mirrored onto the `openOODA/install@hub` release. `catalog` is an
 index/profile/manifest repository — it signs *package descriptors*, never
@@ -14,7 +14,7 @@ surface that binds them.
 `catalog` owns exactly these 17 root entries, and nothing else:
 
 - `AGENTS.md`, `README.md`, `LICENSE`, `Makefile`, `VERSION`, `ooda.pkg`, `anchor.oo` — repo surface.
-- `index` — one `name|version|caps|deps|sha256[|targets]` row per active package (69 rows).
+- `index` — one `name|version|caps|deps|sha256[|targets]` row per active package (68 rows).
 - `index.sig` — minisign Ed25519 signature over `index` (verified against `registry.pub`).
 - `SHA256SUMS.sig` — minisign Ed25519 signature over `SHA256SUMS` (verified against `registry.pub`).
 - `registry.pub` — registry verification public key (minisign).

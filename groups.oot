@@ -4,7 +4,7 @@
 #
 # One group per line: `@name = pkg pkg pkg ...`. `@all` expands to every
 # product package across the 4 package groups (@core, @system, @apps,
-# @games; 69 packages total). `@desktop` / `@workstation` install the full
+# @games; 68 packages total). `@desktop` / `@workstation` install the full
 # OS + userland stack.
 # ooda-install and ooda-package expand these names against the release pool at
 # https://github.com/openOODA/install/releases/latest/download/ — group
